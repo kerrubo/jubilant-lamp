@@ -8,8 +8,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <meta name="theme-color" content="#00a862">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
@@ -119,19 +117,21 @@
 .plan.on{border:2px solid var(--g)}
 .plan h3{font-size:20px}
 .plan .amt{font:600 30px "Space Grotesk",sans-serif;white-space:nowrap}
+.plan .amt s.was{font-size:18px;color:var(--mute);font-weight:500}.plan .amt small{font-size:16px}
 .plan ul{margin:0;padding-left:1.1em;color:var(--mute);display:grid;gap:4px}
 .tag{font-size:13px;font-weight:600;color:var(--gd)}
 </style>
 <section class="band price" id="pricing">
   <div class="in">
     <h2>Pricing</h2>
-    <p class="mute">Everything is free while we are in beta. Paid plans with M-Pesa payment are coming.</p>
+    <p class="mute">Build your logframe free. Pay only when you need the donor-ready files. Early bird launch prices are half the regular price.</p>
     <p class="note">Tip: software and M&amp;E tool costs can often be included in the M&amp;E or indirect cost lines of a donor budget. Plan for it at proposal stage.</p>
     <div class="plans">
-      <div class="plan on"><span class="tag">Available now</span><h3>Beta</h3><div class="amt">Free</div><ul><li>Full logframe builder</li><li>Indicator tracking table</li><li>Copy to Word and Excel</li></ul><a class="btn pri" href="generator.html">Start building</a></div>
-      <div class="plan"><span class="tag">Coming soon</span><h3>Per project</h3><div class="amt">KSh 500</div><ul><li>Everything in Beta</li><li>Word and Excel downloads</li><li>Indicator reference sheets</li><li>No LogframeKit credit on diagrams and downloads</li></ul></div>
-      <div class="plan"><span class="tag">Coming soon</span><h3>Consultant</h3><div class="amt">KSh 3,000 / month</div><ul><li>Unlimited projects</li><li>Saved projects</li><li>Your organisation's logo on exports</li><li>No LogframeKit credit on diagrams and downloads</li></ul></div>
+      <div class="plan"><h3>Free</h3><div class="amt">KSh 0</div><div class="mute">$0</div><ul><li>Build and edit a logframe or theory of change</li><li>Indicator suggestions and tracking table on screen</li><li>Quality check</li><li>One saved project</li><li>Theory of change diagrams with a small LogframeKit credit</li></ul><a class="btn" href="generator.html">Start building</a></div>
+      <div class="plan on"><span class="tag">Early bird · most popular</span><h3>30-Day Proposal Pass</h3><div class="amt"><s class="was">KSh 1,000</s> KSh 500</div><div class="mute"><s>$14</s> $7 · one payment, no renewal</div><ul><li>Word, Excel and PDF downloads, formatted for donors</li><li>Copy the finished tables</li><li>Keep many projects</li><li>EU, FCDO and USAID formats</li><li>Remove the LogframeKit credit</li><li>30 days of Pro</li></ul><a class="btn pri" href="generator.html" data-unlock="">Get the pass</a></div>
+      <div class="plan"><span class="tag">Early bird</span><h3>Monthly</h3><div class="amt"><s class="was">KSh 1,000</s> KSh 500<small> / month</small></div><div class="mute"><s>$15</s> $9 / month</div><ul><li>Everything in the pass</li><li>Card: renews automatically, cancel any time</li><li>M-Pesa: pay each month, no automatic charges</li><li>Keep the early bird price while you stay subscribed</li></ul><a class="btn" href="generator.html" data-unlock="">Start monthly</a></div>
     </div>
+    <p class="note">Pay with M-Pesa or card through Paystack. Your licence key appears right after payment and is emailed to you. <a href="refund-policy.html">7-day refund on your first purchase</a>.</p>
   </div>
 </section>
 
@@ -155,10 +155,12 @@ details p{margin-top:8px;color:var(--mute)}
 
 <footer class="band foot">
   <span>© <span id="yr"></span> LogframeKit</span>
-  <span><a href="privacy.html">Privacy</a> · <a href="guides.html">Guides</a> · <a href="how-to-write-a-logframe.html">Guide</a> · <a href="indicators.html">Indicators</a> · Contact: hello@example.com</span>
+  <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund-policy.html">Refunds</a> · <a href="guides.html">Guides</a> · <a href="how-to-write-a-logframe.html">How to write a logframe</a> · <a href="indicators.html">Indicators</a> · Contact: <a href="mailto:support@yourdomain.com" data-contact>support@yourdomain.com</a></span>
 </footer>
 
 <script src="assets/common.js"></script>
+<script src="assets/license.js"></script>
+<script src="assets/pro.js"></script>
 <script>
 {
   document.getElementById('yr').textContent = new Date().getFullYear();

@@ -1,3 +1,14 @@
+/* Fonts are served from this site (no Google Fonts), so visitors' IP addresses are not sent to third parties. Inter and Space Grotesk: SIL Open Font License. */
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/space-grotesk-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/space-grotesk-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/space-grotesk-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Shared styles for every page.
    VOICE: calm, professional tool for CBO and NGO staff
    IDEA: the logframe annex of a donor proposal
@@ -63,3 +74,36 @@ td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
 .inapp p{margin:0;max-width:80ch}
 .inapp .btn,.inapp button{min-height:38px;font-size:14px;background:#fff;color:#2b2100;border-color:#d9b44a}
 .inapp .btn{background:#2b2100;color:#fff4d6;border-color:#2b2100}
+/* Pro window and badge */
+.probadge{min-height:34px;padding:0 12px;font-size:14px;border-radius:999px;border-color:var(--g);color:var(--gd)}
+.probadge.on{background:var(--mist)}
+dialog.pro{border:1px solid var(--line);border-radius:14px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink)}
+dialog.pro::backdrop{background:rgb(0 0 0 / .45)}
+.pro-in{padding:20px;display:grid;gap:14px}
+.pro-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pro-head h2{margin:0;font:600 22px "Space Grotesk",sans-serif}
+.pro-x{min-height:40px;padding:0 12px}
+.pro-why{margin:0;padding:10px 12px;border-radius:8px;background:var(--mist);font-weight:500}
+.pro-st{padding:12px;border-radius:8px;border:1px solid var(--line);display:grid;gap:10px;margin:0}
+.pro-st.ok{border-color:var(--g);background:var(--mist)}
+.pro-st.warn{border-color:#c98a00;background:light-dark(#fff7e0,#2a2108)}
+.pro-st .row{display:flex;flex-wrap:wrap;gap:8px}
+.pro-tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line)}
+.pro-tabs button{border:0;border-radius:0;background:none;min-height:40px;padding:0 10px;color:var(--mute)}
+.pro-tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -2px var(--g)}
+.pro-body{display:grid;gap:12px}
+.pro-body label{display:grid;gap:6px;font-weight:600}
+.pro-cur{display:flex;flex-wrap:wrap;gap:8px}
+.pro-cur button[aria-pressed=true]{border-color:var(--g);background:var(--mist)}
+.pro-early{margin:0;font-weight:600;color:var(--gd)}
+.pro-plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.pro-plans{grid-template-columns:minmax(0,1fr)}}
+.pro-plan{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;align-content:start}
+.pro-plan h3{margin:0;font-size:17px}
+.pro-plan ul{margin:0;padding-left:1.1em;color:var(--mute);font-size:14px}
+.pro-amt{font-size:15px}.pro-amt strong{font:600 26px "Space Grotesk",sans-serif}.pro-amt s{color:var(--mute)}
+.pro-method{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:grid;gap:4px;font-size:14px}
+.pro-method label{display:flex;gap:8px;align-items:center;font-weight:400}
+.pro-method input{width:auto;min-height:0}
+.pro-msg{margin:0;min-height:1.3em;font-weight:500}.pro-msg.bad{color:#c0392b}
+.lock{font-size:12px;margin-left:6px;opacity:.75}

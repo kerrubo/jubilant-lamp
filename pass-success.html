@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment received | LogframeKit</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon-192.png">
+<meta name="theme-color" content="#00a862">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.done{max-width:720px;margin-inline:auto;display:grid;gap:16px}
+.done h1{font-size:clamp(28px,4vw,40px)}
+.keybox{font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;background:var(--mist);border:1px solid var(--g);border-radius:10px;padding:14px;word-break:break-all;user-select:all}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--g);border-radius:50%;animation:s 1s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><i>LK</i>LogframeKit<small>Logframes and theories of change</small></a>
+  <nav><a href="index.html">Home</a><a href="generator.html">Logframe builder</a><a href="theory-of-change.html">Theory of change</a><a href="guides.html">Guides</a></nav>
+</header>
+<main class="band"><div class="done" id="out" aria-live="polite">
+  <h1>Checking your payment…</h1>
+  <p><span class="spin"></span>This takes a few seconds. If you paid with M-Pesa, approve the request on your phone.</p>
+</div></main>
+<footer class="band foot">
+  <span>© <span id="yr"></span> LogframeKit</span>
+  <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund-policy.html">Refunds</a> · Contact: <a href="mailto:support@yourdomain.com" data-contact>support@yourdomain.com</a></span>
+</footer>
+<script src="assets/common.js"></script>
+<script src="assets/license.js"></script>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+(async () => {
+  const out = document.getElementById('out'), esc = LF.esc;
+  const q = new URLSearchParams(location.search);
+  let pending = {}; try { pending = JSON.parse(localStorage.getItem('lfk-pending')) || {}; } catch (e) {}
+  const ref = q.get('reference') || q.get('trxref') || pending.ref || '';
+  const back = /^\/[\w./-]*$/.test(pending.back || '') && pending.back !== '/pass-success.html' ? pending.back : '/generator.html';
+  const date = ts => new Date(ts * 1000).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
+  const help = `<p class="note">Your Paystack reference is <strong>${esc(ref || 'in your Paystack receipt')}</strong>. Keep it: you can use it to recover your key any time with <a href="generator.html#recover">Recover my key</a>. Problems? Email <a href="mailto:support@yourdomain.com" data-contact>support@yourdomain.com</a>.</p>`;
+  if (!ref) { out.innerHTML = `<h1>No payment reference</h1><p>We could not find a payment reference on this page. If you have paid, use <a href="generator.html#recover">Recover my key</a> with the reference from your Paystack receipt.</p>`; return; }
+  for (let i = 0; i < 40; i++) {     // about 2 minutes, for M-Pesa prompts that take a while
+    let r, j = {};
+    try { r = await fetch('/api/license?reference=' + encodeURIComponent(ref), {cache: 'no-store'}); j = await r.json().catch(() => ({})); } catch (e) { r = null; }
+    if (r && r.ok && j.key) {
+      const a = await LFL.activate(j.key);
+      try { localStorage.removeItem('lfk-pending'); } catch (e) {}
+      const plan = j.plan === 'monthly' ? 'Early Bird Monthly' : '30-Day Proposal Pass';
+      const renew = j.plan === 'monthly' ? (j.renews ? 'Your card renews automatically each month. Cancel any time from your Paystack email.' : 'M-Pesa plans do not renew automatically. Pay again before the end date to keep Pro; unused days carry over.') : 'The pass does not renew.';
+      out.innerHTML = `<h1>Thank you! Pro is on.</h1>
+        <p><strong>${plan}</strong>, active until <strong>${date(j.exp)}</strong>. ${renew}</p>
+        <p>Your licence key${j.email ? ` (also emailed to ${esc(j.email)})` : ''}:</p>
+        <div class="keybox" id="key">${esc(j.key)}</div>
+        <div class="row"><button type="button" class="pri" id="copy">Copy key</button><a class="btn" href="${esc(back)}">Back to my project</a></div>
+        <p class="note">${a.ok ? 'Pro is already switched on in this browser.' : 'Pro could not be switched on automatically. Copy the key, open the builder, click Unlock Pro, choose "I have a key" and paste it.'} To use Pro on another phone or computer, paste the same key there.</p>${help}`;
+      document.getElementById('copy').onclick = e => navigator.clipboard.writeText(j.key).then(() => e.target.textContent = 'Copied', () => e.target.textContent = 'Select the key and copy it');
+      return;
+    }
+    if (r && r.status === 202) { out.querySelector('p').innerHTML = '<span class="spin"></span>Waiting for your payment to be confirmed. If you paid with M-Pesa, check your phone for the PIN prompt.'; }
+    else if (r && r.status !== 502 && r.status !== 503) { out.innerHTML = `<h1>We could not issue a key</h1><p>${esc(j.error || 'Something went wrong.')}</p>${help}`; return; }
+    await new Promise(ok => setTimeout(ok, 3000));
+  }
+  out.innerHTML = `<h1>Still waiting for confirmation</h1><p>Your payment has not been confirmed yet. If money left your account, your key will be emailed to you once Paystack confirms it, usually within minutes. You can also <a href="pass-success.html?reference=${encodeURIComponent(ref)}">check again</a>.</p>${help}`;
+})();
+</script>
+</body>
+</html>

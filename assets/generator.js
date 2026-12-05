@@ -106,6 +106,22 @@ async function createProject(data, msg) {
   setForm(); await flush(); await drawList();
   if (msg) toast(msg);
 }
+/* ---------- Pro features ---------- */
+// Pro check: true when a verified licence is active; otherwise explains why in the Pro window.
+const pro = (reason, opts) => window.LFPRO ? LFPRO.need(reason, opts) : LF.paid();
+// The free plan keeps one project. Imports are always allowed so nobody is locked out of their own data.
+async function newProject(data, msg) {
+  if (!LF.paid() && (await LFS.list()).length >= 1) {
+    pro('projects', {extra: {label: 'Use it in my current project instead (you can undo)', run: () => replaceCurrent(data, msg)}});
+    return false;
+  }
+  return createProject(data, msg);
+}
+function replaceCurrent(data, msg) {
+  const snap = snapshot();
+  P = LFP.normalize(data); P.note = ''; setForm(); touch();
+  toast((msg || 'Opened.').replace(/ as a new project\.?.*$/, ' in your current project.'), restore(snap));
+}
 
 /* ---------- structure helpers ---------- */
 const two = () => P.olv === 'two';
@@ -432,9 +448,12 @@ function drawTpls() { $('#tpls').innerHTML = Object.entries(TOC.TPL).map(([k, v]
 function drawToc() { if (TOCDATA) $('#tocsvg').innerHTML = TOC.draw(TOCDATA, tocT, tocP, {credit: credit()}); }
 // "Made with LogframeKit" credit: always on unless a paid plan is active.
 function credit() { const c = $('#credit'); return !(LF.paid() && c && !c.checked); }
-(() => { const c = $('#credit'); if (!c) return;
-  if (LF.paid()) { c.disabled = false; $('#creditnote').textContent = 'Untick to remove the credit from diagrams and downloads.'; }
-  c.addEventListener('change', () => drawToc()); })();
+function drawCredit() { const c = $('#credit'); if (!c) return;
+  c.disabled = !LF.paid(); if (!LF.paid()) c.checked = true;
+  $('#creditnote').innerHTML = LF.paid() ? 'Untick to remove the credit from diagrams and downloads.' : 'Removing the credit is part of <a href="#" data-unlock="credit">LogframeKit Pro</a>.';
+  drawToc(); }
+on('#credit', 'change', () => drawToc());
+window.addEventListener('lfk-plan', () => { drawCredit(); if (P) gen(); });
 function savePref() { try { localStorage.setItem('lfk-toc', JSON.stringify({t: tocT, p: tocP})); } catch (e) {} }
 $('#tocpal').innerHTML = Object.entries(TOC.PAL).map(([k, v]) => `<option value="${k}">${esc(v.name)}</option>`).join('');
 $('#tocpal').value = tocP;
@@ -519,7 +538,7 @@ async function buildModel() {
 }
 let exporting = false;
 async function runExport(kind, label) {
-  if (exporting) return;
+  if (exporting || !pro('export')) return;
   exporting = true; flash(`Preparing ${label}…`);
   try { await LFX[kind](await buildModel()); flash(`${label} downloaded.`); }
   catch (e) { console.error(e); flash(`The ${label} could not be made. Check your internet connection and try again.`); }
@@ -544,6 +563,7 @@ $('#f').addEventListener('input', e => {
   else if (f === 'o') { const o = findOc(t.closest('[data-oc]').dataset.oc); if (o) o.o = t.value; }
   else if (f === 'lto') { const o = findOc(t.closest('[data-oc]').dataset.oc); if (o) o.lto = t.value; drawStructure(); }
   else if (f === 't' || f === 'acts') { const {q} = findOut(t.closest('[data-out]').dataset.out); if (q) q[f] = t.value; }
+  else if (t.id === 'fmt' && MODE !== 'toc' && t.value !== 'std' && !LF.paid()) { t.value = P.fmt in FMT && P.fmt !== 'std' ? P.fmt : 'std'; pro('format'); return; }
   else if (t.id === 'olv' || t.id === 'fmt') { P[t.id] = t.value;
     if (t.id === 'olv' && t.value === 'two' && !P.ltos.length) { P.ltos.push(LFP.newLto('')); P.ocs.forEach(o => o.lto = P.ltos[0].id); }
     drawStructure(); }
@@ -558,14 +578,14 @@ $('#addoc').addEventListener('click', () => {
   P.ocs.push(LFP.newOc('', lastLto)); drawStructure(); gen(); touch();
   const c = $(`[data-oc="${P.ocs[P.ocs.length - 1].id}"] textarea[data-f="o"]`); if (c) c.focus();
 });
-$('#sample').addEventListener('click', () => createProject(sample(), 'Sample opened as a new project. Your other projects are unchanged.'));
+$('#sample').addEventListener('click', () => newProject(sample(), 'Sample opened as a new project. Your other projects are unchanged.'));
 $('#clear').addEventListener('click', () => {
   const snap = snapshot();
   P = LFP.blank({sector: P.sector, fmt: P.fmt}); setForm(); touch();
   toast('Form cleared.', restore(snap));
 });
-$('#pnew').addEventListener('click', () => createProject(LFP.blank({sector: P ? P.sector : 'wash'})));
-$('#pdup').addEventListener('click', async () => { const d = JSON.parse(snapshot()); d.title = (d.title || 'Untitled project') + ' (copy)'; await createProject(d, 'Copy created.'); });
+$('#pnew').addEventListener('click', () => newProject(LFP.blank({sector: P ? P.sector : 'wash'})));
+$('#pdup').addEventListener('click', async () => { const d = JSON.parse(snapshot()); d.title = (d.title || 'Untitled project') + ' (copy)'; await newProject(d, 'Copy created.'); });
 $('#pdel').addEventListener('click', async () => {
   const gone = await LFS.del(cur), list = await LFS.list();
   if (list.length) await openProject(list[0].id); else await createProject(LFP.blank());
@@ -578,8 +598,8 @@ on('#pfile', 'change', e => { const f = e.target.files[0]; e.target.value = ''; 
 on('#dlw', 'click', () => runExport('word', 'Word file'));
 on('#dlx', 'click', () => runExport('excel', 'Excel file'));
 on('#dlp', 'click', () => runExport('pdf', 'PDF'));
-on('#cpy', 'click', () => copy('#mx'));
-on('#cpy2', 'click', () => copy('#tt'));
+on('#cpy', 'click', () => pro('copy') && copy('#mx'));
+on('#cpy2', 'click', () => pro('copy') && copy('#tt'));
 on('#resetedits', 'click', () => { const snap = snapshot(); P.edits = {}; gen(); touch(); toast('Table edits undone.', restore(snap)); });
 on('#mx', 'input', e => { const td = e.target.closest('td[data-k]'); if (td) onCellInput(td); });
 on('#tt', 'input', e => { const td = e.target.closest('td[data-k]'); if (td) onCellInput(td); });
@@ -589,24 +609,27 @@ on('#cpys', 'click', async () => {
 });
 
 /* ---------- start ---------- */
-Promise.all([LF.lib(), LFS.init()]).then(async ([d]) => {
+Promise.all([LF.lib(), LFS.init(), window.LFL && LFL.ready]).then(async ([d]) => {
   SECT = d.sectors; LIB = d.lib;
   for (const v of Object.values(LIB)) for (const lv of ['goal', 'outcome', 'output']) v[lv].forEach(it => BYID[it.id] = it);
   $('#sector').innerHTML = Object.entries(SECT).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('');
   $('#fmt').innerHTML = Object.entries(FMT).map(([k, v]) => `<option value="${k}">${esc(v.name)}</option>`).join('');
   const want = location.hash.slice(1);
-  if (LIB[want]) { history.replaceState(null, '', location.pathname); return createProject(LFP.blank({sector: want})); }
+  drawCredit();
+  // A sector or example link opens as a new project (or, on the free plan with a project already saved, offers to).
+  let pending = null, pmsg = '';
+  if (LIB[want]) { history.replaceState(null, '', location.pathname); pending = LFP.blank({sector: want}); }
   if (want.startsWith('ex-')) {
     history.replaceState(null, '', location.pathname);
     try {
       const e = (await (await fetch('data/toc-examples.json')).json())[want.slice(3)];
       if (e) { tocT = e.tpl; tocP = e.pal; $('#tocpal').value = tocP; savePref(); drawTpls();
-        const p = LFP.normalize(e.project); p.note = ''; return createProject(p, 'Example opened as a new project. Edit it to make it yours.'); }
+        pending = LFP.normalize(e.project); pending.note = ''; pmsg = 'Example opened as a new project. Edit it to make it yours.'; }
     } catch (err) {}
   }
   const last = LFS.current(), all = await LFS.list();
-  if (last && await openProject(last)) return;
-  if (all.length) return openProject(all[0].id);
-  return createProject(sample());
+  if (!all.length) return createProject(pending || sample(), pmsg);
+  if (!(last && await openProject(last))) await openProject(all[0].id);
+  if (pending) return newProject(pending, pmsg);
 }).catch(err => { console.error(err); $('#qlist').innerHTML = '<li class="bad"><div><strong>The builder could not start.</strong><small>Please refresh the page.</small></div></li>'; });
 }

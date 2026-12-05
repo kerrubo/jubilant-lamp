@@ -2,9 +2,10 @@
 window.LF = {
   esc: s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
   CP: 'Common practice',
-  // Paid plan flag. Payments are not live yet: this returns false for everyone until the
-  // M-Pesa payment step sets a verified plan. Do not unlock features any other way.
-  paid() { try { return localStorage.getItem('lfk-plan') === 'paid'; } catch (e) { return false; } },
+  // True only while a genuine, unexpired licence key is active. Set by assets/license.js after
+  // checking the key's signature; nothing else should change it.
+  _paid: false,
+  paid() { return this._paid === true; },
   // Loads a script once (used for the export libraries, which are only needed on download).
   load(src) {
     this._loads = this._loads || {};

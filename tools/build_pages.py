@@ -13,6 +13,11 @@ SITE_URL = ""  # e.g. "https://logframekit.com"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "data" / "indicators.json").read_text(encoding="utf-8"))
 EXAMPLES = json.loads((ROOT / "data" / "toc-examples.json").read_text(encoding="utf-8"))
+EMAIL = json.loads((ROOT / "tools" / "site_config.json").read_text(encoding="utf-8"))["email"]
+
+
+def out(fname, text):
+    (ROOT / fname).write_text(text.replace("__EMAIL__", EMAIL), encoding="utf-8")
 
 PAGES = {
     "wash": ("wash-indicators.html", "WASH indicators",
@@ -71,8 +76,6 @@ def page(key, fname, title, intro):
 {canonical}<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <meta name="theme-color" content="#00a862">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 .head{{background:var(--mist);border-bottom:1px solid var(--line)}}
@@ -106,7 +109,7 @@ def page(key, fname, title, intro):
 </div></main>
 <footer class="band foot">
   <span>© <span id="yr"></span> LogframeKit</span>
-  <span><a href="privacy.html">Privacy</a> · <a href="guides.html">Guides</a> · <a href="generator.html">Logframe builder</a> · <a href="theory-of-change.html">Theory of change</a></span>
+  <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund-policy.html">Refunds</a> · <a href="guides.html">Guides</a> · <a href="generator.html">Logframe builder</a> · <a href="theory-of-change.html">Theory of change</a> · Contact: <a href="mailto:__EMAIL__" data-contact>__EMAIL__</a></span>
 </footer>
 <script src="assets/common.js"></script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
@@ -129,8 +132,6 @@ def head(title, desc, fname, extra=""):
 {canonical}<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <meta name="theme-color" content="#00a862">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 {extra}</head>
 <body>
@@ -143,7 +144,7 @@ def head(title, desc, fname, extra=""):
 
 FOOT = """<footer class="band foot">
   <span>© <span id="yr"></span> LogframeKit</span>
-  <span><a href="privacy.html">Privacy</a> · <a href="guides.html">Guides</a> · <a href="generator.html">Logframe builder</a> · <a href="theory-of-change.html">Theory of change</a></span>
+  <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund-policy.html">Refunds</a> · <a href="guides.html">Guides</a> · <a href="generator.html">Logframe builder</a> · <a href="theory-of-change.html">Theory of change</a> · Contact: <a href="mailto:__EMAIL__" data-contact>__EMAIL__</a></span>
 </footer>
 <script src="assets/common.js"></script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
@@ -267,17 +268,17 @@ def examples_index():
 
 
 for key, (fname, title, intro) in PAGES.items():
-    (ROOT / fname).write_text(page(key, fname, title, intro), encoding="utf-8")
+    out(fname, page(key, fname, title, intro))
     print("wrote", fname)
 
 for key, ex in EXAMPLES.items():
-    (ROOT / ex["page"]).write_text(example_page(key, ex), encoding="utf-8")
+    out(ex["page"], example_page(key, ex))
     print("wrote", ex["page"])
-(ROOT / "theory-of-change-examples.html").write_text(examples_index(), encoding="utf-8")
+out("theory-of-change-examples.html", examples_index())
 print("wrote theory-of-change-examples.html")
 
 if SITE_URL:
-    urls = ["", "generator.html", "theory-of-change.html", "guides.html", "how-to-write-a-logframe.html", "how-to-write-a-theory-of-change.html",
+    urls = ["", "generator.html", "theory-of-change.html", "terms.html", "refund-policy.html", "privacy.html", "guides.html", "how-to-write-a-logframe.html", "how-to-write-a-theory-of-change.html",
             "theory-of-change-vs-logframe.html", "theory-of-change-examples.html", "indicators.html", "privacy.html"] + [p[0] for p in PAGES.values()] + [x["page"] for x in EXAMPLES.values()]
     body = "".join(f"<url><loc>{SITE_URL}/{u}</loc></url>" for u in urls)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>\n', encoding="utf-8")

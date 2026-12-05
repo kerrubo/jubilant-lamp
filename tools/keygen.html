@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Licence signing key generator | LogframeKit owner tool</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:30px auto;padding:0 16px;color:#0b0b10}textarea{width:100%;font:13px monospace;padding:10px}button{font:600 16px system-ui;padding:10px 18px;border-radius:8px;border:1px solid #00a862;background:#00a862;cursor:pointer}.warn{background:#fff7e0;border:1px solid #c98a00;padding:12px;border-radius:8px}</style>
+</head>
+<body>
+<h1>Licence signing key generator</h1>
+<p>For the site owner only. This page makes a new private signing key <strong>inside your browser</strong>. Nothing is sent anywhere.</p>
+<ol>
+  <li>Click the button below.</li>
+  <li>Copy the long text that appears.</li>
+  <li>In Netlify, open your site, go to <strong>Site configuration → Environment variables</strong>, add a variable named <code>LICENSE_PRIVATE_KEY</code>, paste the text as its value, and mark it as secret if offered.</li>
+  <li>Close this page. Do not save the key anywhere else, email it or put it in GitHub.</li>
+</ol>
+<p class="warn">Make the key <strong>once</strong>. If you change it later, every licence key already sold stops working until customers recover their key with their Paystack reference.</p>
+<p><button id="go">Make a new key</button></p>
+<textarea id="out" rows="6" readonly placeholder="Your key appears here"></textarea>
+<script>
+document.getElementById('go').onclick = async () => {
+  const kp = await crypto.subtle.generateKey({name: 'ECDSA', namedCurve: 'P-256'}, true, ['sign', 'verify']);
+  const der = new Uint8Array(await crypto.subtle.exportKey('pkcs8', kp.privateKey));
+  const b64 = btoa(String.fromCharCode(...der)).match(/.{1,64}/g).join('\n');
+  const pem = `-----BEGIN PRIVATE KEY-----\n${b64}\n-----END PRIVATE KEY-----\n`;
+  document.getElementById('out').value = btoa(pem);   // one line, safe to paste into Netlify
+  document.getElementById('out').select();
+};
+</script>
+</body>
+</html>

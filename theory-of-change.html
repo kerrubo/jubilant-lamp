@@ -11,8 +11,6 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <meta name="theme-color" content="#00a862">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 .wrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start;max-width:1600px;margin-inline:auto}
@@ -174,7 +172,7 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
     </div>
     <div class="tocwrap" id="tocsvg"></div>
     <label class="row" style="font-weight:400;gap:10px"><input type="checkbox" id="credit" checked disabled style="width:auto;min-height:0"> Show "Made with LogframeKit" on diagrams</label>
-    <p class="note" id="creditnote">Removing the credit is part of the paid plans, coming soon.</p>
+    <p class="note" id="creditnote">Removing the credit is part of <a href="#" data-unlock="credit">LogframeKit Pro</a>.</p>
 
     <p class="note">PNG is ready to insert in Word, PowerPoint or Canva. SVG stays sharp at any size and can be edited in Illustrator, Inkscape or PowerPoint (Insert → Pictures, then "Convert to shape").</p>
     <h2>Theory of change statement</h2>
@@ -227,20 +225,22 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
     <h2>Questions</h2>
     <div>
       <details><summary>What is a theory of change?</summary><p>It explains how and why your activities are expected to lead to a long-term change, step by step, and names the assumptions that must hold along the way. Read <a href="how-to-write-a-theory-of-change.html">how to write a theory of change</a>.</p></details>
-      <details><summary>Is it really free?</summary><p>Yes, everything is free during the beta. Diagrams carry a small "Made with LogframeKit" credit, which paid plans will be able to remove.</p></details>
+      <details><summary>Is it really free?</summary><p>Yes. Building a theory of change, choosing a diagram style and downloading the diagram as PNG or SVG are free. Free diagrams carry a small "Made with LogframeKit" credit. <a href="index.html#pricing">LogframeKit Pro</a> removes the credit and adds Word, Excel and PDF logframe downloads.</p></details>
       <details><summary>Do I need a logframe as well?</summary><p>Only if your donor asks for one. Many do. See <a href="theory-of-change-vs-logframe.html">theory of change vs logframe</a>.</p></details>
       <details><summary>Where is my work saved?</summary><p>In your own browser, on your device. Use "Save to file" to keep a copy or move it to another computer.</p></details>
     </div>
   </div>
 </section>
 
-<div id="toast" class="toast" role="status" aria-live="polite" hidden><span></span><button type="button">Undo</button></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund-policy.html">Refunds</a> · </span><button type="button">Undo</button></div>
 <footer class="band foot">
   <span>© <span id="yr"></span> LogframeKit</span>
-  <span><a href="privacy.html">Privacy</a> · <a href="guides.html">Guides</a> · <a href="how-to-write-a-logframe.html">How to write a logframe</a> · <a href="indicators.html">Indicators</a></span>
+  <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund-policy.html">Refunds</a> · <a href="guides.html">Guides</a> · <a href="how-to-write-a-logframe.html">How to write a logframe</a> · <a href="indicators.html">Indicators</a> · Contact: <a href="mailto:support@yourdomain.com" data-contact>support@yourdomain.com</a></span>
 </footer>
 
 <script src="assets/common.js"></script>
+<script src="assets/license.js"></script>
+<script src="assets/pro.js"></script>
 <script src="assets/project.js"></script>
 <script src="assets/store.js"></script>
 <script src="assets/toc.js"></script>

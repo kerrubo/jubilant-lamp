@@ -1,0 +1,9 @@
+{
+  "_help": "Edit these, then run: python3 tools/build_legal.py  (rebuilds terms, refund policy and privacy pages and updates the contact email on every page)",
+  "legal_name": "LogframeKit",
+  "trading_name": "LogframeKit",
+  "location": "Nairobi, Kenya",
+  "email": "support@yourdomain.com",
+  "updated": "5 December 2026",
+  "refund_days": 7
+}

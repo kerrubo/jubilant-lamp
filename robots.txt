@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /pass-success.html
+Disallow: /tools/
+Disallow: /api/

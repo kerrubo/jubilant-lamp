@@ -1,0 +1,10 @@
+{
+  "name": "logframekit",
+  "private": true,
+  "type": "module",
+  "description": "LogframeKit website and payment functions",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0",
+    "nodemailer": "^6.9.16"
+  }
+}

@@ -1,57 +1,57 @@
 # LogframeKit website
 
-A static website: no server and no database. Every file in this folder is served as it is.
-Hosted on Netlify from the GitHub repository `kerrubo/jubilant-lamp` (branch `main`): every change pushed to `main` goes live within a minute.
+A static website plus a few small Netlify Functions for payments. There is no database: projects are saved in each visitor's browser, and Pro licence keys are digitally signed so the server does not need to store them.
+Hosted on Netlify from the GitHub repository `kerrubo/jubilant-lamp` (branch `main`): every change pushed to `main` goes live within a minute or two.
+
+**Switching on payments:** follow [SETUP-PAYMENTS.md](SETUP-PAYMENTS.md).
 
 ## What's in the folder
 
 | File | What it is |
 |---|---|
 | `index.html` | Home page: features, sectors, pricing, questions |
-| `theory-of-change.html` | Theory of change only (same builder code in "toc" mode: diagram, statement, quality check, own assumptions). Projects are shared with the logframe builder |
-| `generator.html` + `assets/generator.js` | The logframe builder (projects, donor formats, quality check, theory of change, Word and Excel downloads) |
-| `how-to-write-a-logframe.html` | Logframe guide |
-| `how-to-write-a-theory-of-change.html` | Theory of change guide |
-| `theory-of-change-vs-logframe.html` | Comparison page (theory of change, logframe, logic model, results framework) |
-| `guides.html` | Guides hub (in the top menu) |
-| `theory-of-change-examples.html`, `theory-of-change-example-*.html` | Seven illustrative examples, **generated** from `data/toc-examples.json` by `tools/build_pages.py` |
-| `data/toc-examples.json` | The example projects. A link such as `theory-of-change.html#ex-wash` opens an example as a new project |
-| `assets/examples/*.png`, `*.svg` | Example diagrams, drawn by `tools/render_examples.py` (needs Playwright and Pillow) |
-| `indicators.html` | Searchable indicator bank |
-| `*-indicators.html` | One page per sector, **generated** from `data/indicators.json` by `tools/build_pages.py` (do not edit by hand) |
-| `privacy.html` | Privacy notice |
-| `data/indicators.json` | **The indicator library.** Edit this file to add or change indicators, then run the build script |
-| `tools/build_pages.py` | Rebuilds the sector pages and `sitemap.xml` |
-| `assets/toc.js` | Draws the theory of change graphics and exports them as PNG/SVG |
-| `assets/site.css`, `assets/common.js` | Shared styles and helpers |
-| `assets/vendor/xlsx.full.min.js` | SheetJS 0.18.5 (Apache 2.0 licence), used for Excel downloads |
-| `manifest.webmanifest`, `sw.js`, `assets/icon-*.png` | Desktop/phone app install and offline use |
-| `robots.txt` | Lets search engines crawl the site |
+| `generator.html` + `assets/generator.js` | The logframe builder |
+| `theory-of-change.html` | Theory of change only (same builder code in "toc" mode). Projects are shared with the logframe builder |
+| `assets/project.js` | Project format (version 2, stable IDs), upgrades old saves and backup files |
+| `assets/store.js` | Saves projects in the browser (IndexedDB, falling back to localStorage), handles several open tabs and full storage |
+| `assets/export.js` + `assets/vendor/` | Word (.docx), Excel (.xlsx) and PDF downloads (docx, ExcelJS, jsPDF + AutoTable, loaded only when needed) |
+| `assets/toc.js` | Draws the theory of change diagrams and exports PNG/SVG |
+| `assets/license.js` | Checks licence keys in the browser with the site's public key; `LF.paid()` is true only for a genuine, unexpired key |
+| `assets/pro.js` | The "Unlock Pro" window (buy, "I have a key", "Recover my key") and the header badge |
+| `pass-success.html` | Page Paystack returns to after payment: shows the key and switches Pro on |
+| `netlify/functions/` | Payment functions: `checkout`, `license` (issue/recover), `license-refresh`, `license-status`, `license-config`, `paystack-webhook`, `admin-revoke` |
+| `netlify/lib/` | Shared server code: plans and prices (`plans.mjs`), Paystack calls, key signing, email (Resend or SMTP), refund list |
+| `terms.html`, `refund-policy.html`, `privacy.html` | Policy pages, **generated** by `tools/build_legal.py` from `tools/site_config.json` |
+| `tools/site_config.json` | Business name, contact email, refund days. Edit, then run `python3 tools/build_legal.py` |
+| `tools/keygen.html` | Owner tool: makes the private signing key in your browser (see SETUP-PAYMENTS.md) |
+| `how-to-write-a-logframe.html`, `how-to-write-a-theory-of-change.html`, `theory-of-change-vs-logframe.html`, `guides.html` | Guides |
+| `theory-of-change-examples.html`, `theory-of-change-example-*.html` | Examples, **generated** from `data/toc-examples.json` by `tools/build_pages.py` |
+| `indicators.html`, `*-indicators.html` | Indicator bank; sector pages **generated** from `data/indicators.json` |
+| `data/indicators.json` | **The indicator library.** Every indicator has a permanent `id` (e.g. `wash.o3`); never reuse or change an id |
+| `assets/fonts/` | Inter and Space Grotesk, served from the site (no Google Fonts) |
+| `_headers` | Security headers (content security policy and others) |
+| `netlify.toml`, `package.json` | Netlify settings and the functions' dependencies |
+| `manifest.webmanifest`, `sw.js`, `assets/icon-*.png` | App install and offline use |
 
-## Builder features
+## Free and Pro
 
-- **My projects:** several projects saved in the browser; duplicate, delete, and "Save to file" / "Open file" to move a project between devices.
-- **Outcome levels:** "Outcomes only", or "Long-term and intermediate outcomes" (list long-term outcomes, then link each intermediate outcome to one with "Contributes to"). Numbering becomes Long-term outcome 1 → Intermediate outcome 1.1 → Output 1.1.1. Each donor format has its own names for the extra level (e.g. US-style: IR → Sub-IR → Output).
-- **Donor formats:** standard logframe, EU logframe matrix, FCDO-style (with milestones), US-style results framework.
-- **Quality check:** flags outcomes written as activities, outputs that read like outcomes, outcomes without outputs, activities without outputs, too many outcomes or outputs, missing goal, location or beneficiaries, repeated statements.
-- **Theory of change:** four drawn templates (results chain, outcome tree, logic model, staircase pathway) in four colour schemes (LogframeKit green, donor blue, warm earth, black and white for printing), downloadable as PNG or SVG (`assets/toc.js`), plus an "if… then…" statement.
-- **Credit:** diagrams and Word files carry "Made with LogframeKit". Removing it is a paid-plan feature: `LF.paid()` in `assets/common.js` must return true, which only the future M-Pesa payment step should set.
-- **Downloads:** Word (.doc, landscape, includes logframe, theory of change and tracking table) and Excel (.xlsx, two sheets). Cell edits made on screen are included.
-- Opening `generator.html#wash` (or any sector key) starts a new project in that sector.
+| Free | Pro (30-Day Proposal Pass or Monthly) |
+|---|---|
+| Build and edit, indicators, tracking table and quality check on screen | Word, Excel and PDF downloads |
+| One saved project (imports always allowed, so nobody is locked out of their data) | Many projects |
+| Standard format | EU, FCDO and USAID formats |
+| Theory of change diagrams (PNG/SVG) with the credit | Copy the finished tables; remove the credit |
+
+Prices live in `netlify/lib/plans.mjs` (amounts in cents/kobo-style subunits: KES 500 = 50000). The shown prices on the home page and in `assets/pro.js` must match.
+The paywall runs in the browser: a determined technical person could bypass it with developer tools. Signed keys stop the easy tricks (editing saved settings, sharing made-up keys); that is the normal trade-off for a tool that keeps users' data on their own device.
 
 ## Before going live
 
-1. Replace `hello@example.com` in `index.html` and `privacy.html` with the real contact email.
-2. When the domain is live, set `SITE_URL` in `tools/build_pages.py` and run `python3 tools/build_pages.py` to create `sitemap.xml` and canonical links. Add `Sitemap: https://YOURDOMAIN/sitemap.xml` to `robots.txt`.
-3. Register the domain in Google Search Console and submit the sitemap.
-
-## Custom domain
-
-In Netlify: **Domain management → Add a domain**. Buying through Netlify sets up DNS and https automatically. https is needed for app install to work.
+See SETUP-PAYMENTS.md. Also: set `SITE_URL` in `tools/build_pages.py` once the domain is live and rerun it (sitemap and canonical links), add `Sitemap: https://YOURDOMAIN/sitemap.xml` to `robots.txt`, and submit the sitemap in Google Search Console.
 
 ## Releasing changes
 
-When you change any file, raise `VERSION` in `sw.js` (e.g. `lf-v7` → `lf-v8`) so visitors who installed the app receive the new copy.
+When you change any file, raise `VERSION` in `sw.js` (e.g. `lf-v10` → `lf-v11`) so visitors who installed the app receive the new copy.
 
 ## Adding indicators
 
@@ -82,5 +82,5 @@ Edit `data/toc-examples.json`, then run `python3 tools/render_examples.py` (redr
 
 ## Still to do
 
-- M-Pesa payments (Safaricom Daraja API). Needs a Safaricom paybill or till number and Daraja app credentials, and a small Netlify Function to keep the keys secret.
+- Have a Kenyan advocate review the terms, refund policy and privacy notice.
 - Indicator library review and expansion (IASC humanitarian registry, full SDG list).

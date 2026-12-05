@@ -1,0 +1,61 @@
+# Switching on payments (Paystack)
+
+Until these steps are done the site works as normal, and the "Unlock Pro" window says payments open soon. Test everything with Paystack **test** keys first, then switch to live keys.
+
+## 1. Paystack account
+
+1. Sign up at paystack.com and choose Kenya. Complete the business verification (business or personal ID, KRA PIN, bank or M-Pesa settlement details). Live payments only work after Paystack approves the account.
+2. Make sure **M-Pesa** and **cards** are enabled under Settings → Preferences → Payment channels. To accept dollars, ask Paystack to enable **USD** for your account.
+
+## 2. Monthly plans (card renewals)
+
+In Paystack: **Products → Plans → Create plan**
+- "Early Bird Monthly KES": KES 500, interval Monthly. Copy its code (starts with `PLN_`).
+- "Early Bird Monthly USD": USD 9, interval Monthly (only once USD is enabled).
+
+M-Pesa monthly payments do not need a plan: they are one-off payments that add 30 days.
+
+## 3. Your private signing key
+
+Open `https://YOUR-SITE/tools/keygen.html`, click **Make a new key** and copy the text. Make this key once only: changing it later stops existing customers' keys until they recover them.
+
+## 4. Netlify environment variables
+
+Netlify → your site → **Site configuration → Environment variables → Add a variable**. Mark secrets as secret.
+
+| Name | Value |
+|---|---|
+| `PAYSTACK_SECRET_KEY` | Paystack → Settings → API Keys & Webhooks → Secret key (`sk_test_…` first, later `sk_live_…`) |
+| `LICENSE_PRIVATE_KEY` | The text from keygen.html |
+| `PAYSTACK_PLAN_MONTHLY_KES` | The KES plan code (`PLN_…`) |
+| `PAYSTACK_PLAN_MONTHLY_USD` | The USD plan code (leave out until USD is enabled) |
+| `SITE_URL` | Your site address without a slash at the end, e.g. `https://logframekit.com` |
+| `EMAIL_FROM` | e.g. `LogframeKit <support@yourdomain.com>` |
+| `RESEND_API_KEY` | From resend.com after verifying your domain (simplest option) |
+| *or* `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Your email provider's SMTP settings, instead of Resend |
+| `ADMIN_TOKEN` | Optional: a long random password for the manual "switch off a key" call |
+
+After adding them, go to **Deploys → Trigger deploy → Deploy site** so the functions pick them up.
+
+## 5. Webhook
+
+Paystack → Settings → API Keys & Webhooks → **Webhook URL**: `https://YOUR-SITE/api/paystack-webhook` (set it for both test and live mode). The webhook emails keys, handles card renewals and switches off keys when you refund a payment from the Paystack dashboard.
+
+## 6. Test
+
+1. Open the site, click **Unlock Pro**, buy the pass with a Paystack test card (Paystack shows test card numbers on the checkout page in test mode).
+2. You should land on the "Pro is on" page with a key, and receive the email.
+3. Try **Recover my key** in another browser with the reference (`lfk_…`).
+4. Refund the test payment in Paystack and check the key stops working within a day (or straight away after reopening the Pro window and choosing "Remove", then recovering: recovery refuses refunded payments).
+
+Then replace the test secret key with the live one, update the webhook in live mode, redeploy, and make one small real M-Pesa payment yourself.
+
+## 7. Contact email and policies
+
+Edit `tools/site_config.json` (contact email, business or legal name), run `python3 tools/build_legal.py`, and commit. Have the terms, refund policy and privacy notice checked by a Kenyan advocate before launch. If you register as a data controller with the ODPC or register for VAT, update the pages.
+
+## Refunds and support
+
+- Refund from the Paystack dashboard: the key is switched off automatically by the webhook.
+- To switch off a key manually: `curl -X POST https://YOUR-SITE/api/admin/revoke -H "Authorization: Bearer YOUR_ADMIN_TOKEN" -H "content-type: application/json" -d '{"reference":"lfk_…"}'`
+- A customer who lost their key: they use **Recover my key** with the Paystack reference from their receipt. You can find it in Paystack → Transactions by searching their email.
