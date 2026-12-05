@@ -12,6 +12,7 @@
   "wash": {
    "goal": [
     {
+     "id": "wash.g1",
      "t": "% of population in {l} using safely managed drinking water services",
      "src": "SDG 6.1.1",
      "kw": [
@@ -26,6 +27,7 @@
      "f": "Baseline, endline"
     },
     {
+     "id": "wash.g2",
      "t": "% of population in {l} using safely managed sanitation and a handwashing facility with soap and water",
      "src": "SDG 6.2.1",
      "kw": [
@@ -41,6 +43,7 @@
      "f": "Baseline, endline"
     },
     {
+     "id": "wash.g3",
      "t": "% reduction in children under 5 in {l} with diarrhoea in the last 2 weeks",
      "src": "DHS/MICS",
      "kw": [
@@ -58,6 +61,7 @@
    ],
    "outcome": [
     {
+     "id": "wash.o1",
      "t": "% of {g} using at least basic drinking water services (within 30 minutes round trip)",
      "src": "JMP service ladder",
      "kw": [
@@ -73,6 +77,7 @@
      "f": "Annually"
     },
     {
+     "id": "wash.o2",
      "t": "% of {g} using at least basic sanitation services",
      "src": "JMP service ladder",
      "kw": [
@@ -87,6 +92,7 @@
      "f": "Annually"
     },
     {
+     "id": "wash.o3",
      "t": "% of {g} with a handwashing facility with soap and water at home",
      "src": "SDG 6.2.1b / JMP",
      "kw": [
@@ -102,6 +108,7 @@
      "f": "Annually"
     },
     {
+     "id": "wash.o4",
      "t": "% of caregivers practising handwashing with soap at critical times",
      "src": "Common practice",
      "kw": [
@@ -118,6 +125,7 @@
      "f": "Baseline, midline, endline"
     },
     {
+     "id": "wash.o5",
      "t": "% of {g} treating drinking water appropriately",
      "src": "DHS/MICS",
      "kw": [
@@ -133,6 +141,7 @@
      "f": "Annually"
     },
     {
+     "id": "wash.o6",
      "t": "# of villages certified Open Defecation Free",
      "src": "Kenya MoH CLTS protocol",
      "kw": [
@@ -147,6 +156,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "wash.o7",
      "t": "% of water points functional 12 months after construction",
      "src": "Common practice",
      "kw": [
@@ -162,6 +172,7 @@
      "f": "Bi-annually"
     },
     {
+     "id": "wash.o8",
      "t": "% of schools with basic drinking water, sanitation and hygiene services",
      "src": "SDG 4.a.1 / JMP WinS",
      "kw": [
@@ -176,6 +187,7 @@
    ],
    "output": [
     {
+     "id": "wash.p1",
      "t": "# of people gaining access to a basic drinking water service",
      "src": "F: HL.8.1-1",
      "kw": [
@@ -192,6 +204,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "wash.p2",
      "t": "# of people gaining access to a basic sanitation service",
      "src": "F: HL.8.2-2",
      "kw": [
@@ -206,6 +219,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "wash.p3",
      "t": "# of water points constructed or rehabilitated",
      "src": "Common practice",
      "kw": [
@@ -225,6 +239,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "wash.p4",
      "t": "# of water management committees trained",
      "src": "Common practice",
      "kw": [
@@ -241,6 +256,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "wash.p5",
      "t": "# of {g} reached with hygiene promotion",
      "src": "WASH cluster",
      "kw": [
@@ -256,6 +272,7 @@
      "f": "Monthly"
     },
     {
+     "id": "wash.p6",
      "t": "# of hygiene kits distributed",
      "src": "WASH cluster",
      "kw": [
@@ -270,6 +287,7 @@
      "f": "Monthly"
     },
     {
+     "id": "wash.p7",
      "t": "# of villages triggered through CLTS",
      "src": "Kenya MoH CLTS protocol",
      "kw": [
@@ -293,6 +311,7 @@
   "edu": {
    "goal": [
     {
+     "id": "edu.g1",
      "t": "% of children and young people in {l} reaching minimum proficiency in reading and mathematics",
      "src": "SDG 4.1.1",
      "kw": [
@@ -308,6 +327,7 @@
      "f": "Baseline, midline, endline"
     },
     {
+     "id": "edu.g2",
      "t": "Completion rate for primary and lower secondary education in {l}",
      "src": "SDG 4.1.2",
      "kw": [
@@ -324,6 +344,7 @@
    ],
    "outcome": [
     {
+     "id": "edu.o1",
      "t": "% of Grade 6 (or equivalent) children who can read and understand a story",
      "src": "WV CWB",
      "kw": [
@@ -338,6 +359,7 @@
      "f": "Baseline, endline"
     },
     {
+     "id": "edu.o2",
      "t": "% of learners reaching grade-level reading proficiency by the end of Grade 2",
      "src": "F: ES.1-1 (adapted)",
      "kw": [
@@ -353,6 +375,7 @@
      "f": "Annually"
     },
     {
+     "id": "edu.o3",
      "t": "Participation rate in organised learning one year before primary entry age",
      "src": "SDG 4.2.2",
      "kw": [
@@ -369,6 +392,7 @@
      "f": "Annually"
     },
     {
+     "id": "edu.o4",
      "t": "Average daily attendance rate in target schools",
      "src": "Common practice",
      "kw": [
@@ -383,6 +407,7 @@
      "f": "Termly"
     },
     {
+     "id": "edu.o5",
      "t": "% of teachers applying learner-centred methods in observed lessons",
      "src": "Common practice",
      "kw": [
@@ -398,6 +423,7 @@
      "f": "Termly"
     },
     {
+     "id": "edu.o6",
      "t": "Dropout rate among learners in target schools (maximum)",
      "src": "Common practice",
      "kw": [
@@ -412,6 +438,7 @@
      "p": 5
     },
     {
+     "id": "edu.o7",
      "t": "% of target schools offering basic services (water, sanitation, electricity, adapted infrastructure)",
      "src": "SDG 4.a.1",
      "kw": [
@@ -427,6 +454,7 @@
      "f": "Annually"
     },
     {
+     "id": "edu.o8",
      "t": "% of parents actively engaged in school management (BOM/PA)",
      "src": "Common practice",
      "kw": [
@@ -444,6 +472,7 @@
    ],
    "output": [
     {
+     "id": "edu.p1",
      "t": "# of teachers trained",
      "src": "Common practice",
      "kw": [
@@ -457,6 +486,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "edu.p2",
      "t": "# of learners receiving learning materials",
      "src": "Common practice",
      "kw": [
@@ -472,6 +502,7 @@
      "f": "Termly"
     },
     {
+     "id": "edu.p3",
      "t": "# of classrooms constructed or rehabilitated",
      "src": "Common practice",
      "kw": [
@@ -486,6 +517,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "edu.p4",
      "t": "# of learners enrolled in remedial or reading clubs",
      "src": "Common practice",
      "kw": [
@@ -501,6 +533,7 @@
      "f": "Termly"
     },
     {
+     "id": "edu.p5",
      "t": "# of parents reached through school-community dialogues",
      "src": "Common practice",
      "kw": [
@@ -516,6 +549,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "edu.p6",
      "t": "# of girls receiving menstrual hygiene support",
      "src": "Common practice",
      "kw": [
@@ -540,6 +574,7 @@
   "health": {
    "goal": [
     {
+     "id": "health.g1",
      "t": "% reduction in stunting prevalence among children under 5 in {l}",
      "src": "SDG 2.2.1 / WV CWB",
      "kw": [
@@ -555,6 +590,7 @@
      "chg": true
     },
     {
+     "id": "health.g2",
      "t": "% of births in {l} attended by skilled health personnel",
      "src": "SDG 3.1.2",
      "kw": [
@@ -570,6 +606,7 @@
      "f": "Annually"
     },
     {
+     "id": "health.g3",
      "t": "% reduction in the under-5 mortality rate in {l}",
      "src": "SDG 3.2.1",
      "kw": [
@@ -587,6 +624,7 @@
    ],
    "outcome": [
     {
+     "id": "health.o1",
      "t": "Coverage of essential vaccines (DPT3 and measles) among children 12–59 months",
      "src": "WV CWB / SDG 3.b.1",
      "kw": [
@@ -601,6 +639,7 @@
      "f": "Annually"
     },
     {
+     "id": "health.o2",
      "t": "% of children 6–23 months receiving a minimum acceptable diet",
      "src": "WHO/UNICEF IYCF",
      "kw": [
@@ -616,6 +655,7 @@
      "f": "Baseline, midline, endline"
     },
     {
+     "id": "health.o3",
      "t": "% of infants 0–5 months exclusively breastfed",
      "src": "WHO/UNICEF IYCF",
      "kw": [
@@ -629,6 +669,7 @@
      "f": "Annually"
     },
     {
+     "id": "health.o4",
      "t": "% of pregnant women attending at least 4 ANC visits",
      "src": "WHO / KHIS",
      "kw": [
@@ -644,6 +685,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "health.o5",
      "t": "% of children under 5 with diarrhoea who received ORS and zinc",
      "src": "WV CWB / MICS",
      "kw": [
@@ -659,6 +701,7 @@
      "f": "Annually"
     },
     {
+     "id": "health.o6",
      "t": "% of children under 5 with pneumonia symptoms taken to an appropriate health provider",
      "src": "WV CWB / MICS",
      "kw": [
@@ -674,6 +717,7 @@
      "f": "Annually"
     },
     {
+     "id": "health.o7",
      "t": "% of households where all children under 5 slept under an insecticide-treated net",
      "src": "WV CWB",
      "kw": [
@@ -689,6 +733,7 @@
      "f": "Annually"
     },
     {
+     "id": "health.o8",
      "t": "% of women 15–49 whose family planning need is met with modern methods",
      "src": "SDG 3.7.1",
      "kw": [
@@ -705,6 +750,7 @@
    ],
    "output": [
     {
+     "id": "health.p1",
      "t": "# of community health promoters trained",
      "src": "Common practice",
      "kw": [
@@ -721,6 +767,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "health.p2",
      "t": "# of caregivers reached with nutrition counselling",
      "src": "Nutrition cluster",
      "kw": [
@@ -736,6 +783,7 @@
      "f": "Monthly"
     },
     {
+     "id": "health.p3",
      "t": "# of children 6–59 months screened for acute malnutrition (MUAC)",
      "src": "Nutrition cluster",
      "kw": [
@@ -750,6 +798,7 @@
      "f": "Monthly"
     },
     {
+     "id": "health.p4",
      "t": "# of outreach or mobile clinics conducted",
      "src": "Common practice",
      "kw": [
@@ -764,6 +813,7 @@
      "f": "Monthly"
     },
     {
+     "id": "health.p5",
      "t": "# of health facilities supplied with essential equipment",
      "src": "Common practice",
      "kw": [
@@ -778,6 +828,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "health.p6",
      "t": "# of people reached with health education messages",
      "src": "Common practice",
      "kw": [
@@ -802,6 +853,7 @@
   "liv": {
    "goal": [
     {
+     "id": "liv.g1",
      "t": "% of households in {l} with an acceptable Food Consumption Score",
      "src": "WFP FCS",
      "kw": [
@@ -816,6 +868,7 @@
      "f": "Baseline, midline, endline"
     },
     {
+     "id": "liv.g2",
      "t": "Percentage-point reduction in households in {l} below the poverty line",
      "src": "Common practice",
      "kw": [
@@ -831,6 +884,7 @@
      "chg": true
     },
     {
+     "id": "liv.g3",
      "t": "Percentage-point reduction in youth (15–24) in {l} not in education, employment or training",
      "src": "SDG 8.6.1",
      "kw": [
@@ -848,6 +902,7 @@
    ],
    "outcome": [
     {
+     "id": "liv.o1",
      "t": "% increase in average monthly income of {g}",
      "src": "Common practice",
      "kw": [
@@ -862,6 +917,7 @@
      "chg": true
     },
     {
+     "id": "liv.o2",
      "t": "% of {g} running a profitable enterprise 12 months after support",
      "src": "Common practice",
      "kw": [
@@ -876,6 +932,7 @@
      "f": "Annually"
     },
     {
+     "id": "liv.o3",
      "t": "% of savings group members with active savings",
      "src": "Common practice",
      "kw": [
@@ -892,6 +949,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "liv.o4",
      "t": "% of trained youth employed or self-employed",
      "src": "Common practice",
      "kw": [
@@ -907,6 +965,7 @@
      "f": "6 and 12 months after training"
     },
     {
+     "id": "liv.o5",
      "t": "% of {g} with an account at a bank, financial institution or mobile-money provider",
      "src": "SDG 8.10.2",
      "kw": [
@@ -922,6 +981,7 @@
      "f": "Annually"
     },
     {
+     "id": "liv.o6",
      "t": "% of female participants in programmes to increase access to productive economic resources",
      "src": "F: GNDR-2",
      "kw": [
@@ -938,6 +998,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "liv.o7",
      "t": "% of women participating in household financial decisions",
      "src": "Common practice",
      "kw": [
@@ -954,6 +1015,7 @@
    ],
    "output": [
     {
+     "id": "liv.p1",
      "t": "# of {g} trained in business skills",
      "src": "Common practice",
      "kw": [
@@ -969,6 +1031,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "liv.p2",
      "t": "# of savings groups formed and functional",
      "src": "Common practice",
      "kw": [
@@ -983,6 +1046,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "liv.p3",
      "t": "# of youth completing vocational training or apprenticeship",
      "src": "Common practice",
      "kw": [
@@ -998,6 +1062,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "liv.p4",
      "t": "# of {g} receiving start-up kits or grants",
      "src": "Common practice",
      "kw": [
@@ -1014,6 +1079,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "liv.p5",
      "t": "# of market linkages established",
      "src": "Common practice",
      "kw": [
@@ -1029,6 +1095,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "liv.p6",
      "t": "# of {g} reached with financial literacy training",
      "src": "Common practice",
      "kw": [
@@ -1052,6 +1119,7 @@
   "peace": {
    "goal": [
     {
+     "id": "peace.g1",
      "t": "% reduction in conflict-related deaths per 100,000 population in {l}",
      "src": "SDG 16.1.2",
      "kw": [
@@ -1068,6 +1136,7 @@
      "chg": true
     },
     {
+     "id": "peace.g2",
      "t": "% of residents of {l} who feel safe walking alone around their area after dark",
      "src": "SDG 16.1.4",
      "kw": [
@@ -1082,6 +1151,7 @@
      "f": "Baseline, midline, endline"
     },
     {
+     "id": "peace.g3",
      "t": "Percentage-point increase in the Social Cohesion Index score for {l} (trust, peace, identity, diversity, prosperity, equity)",
      "src": "KIPPRA / NCIC SCI",
      "kw": [
@@ -1098,6 +1168,7 @@
      "chg": true
     },
     {
+     "id": "peace.g4",
      "t": "% reduction in violent conflict incidents reported in {l}",
      "src": "Common practice",
      "kw": [
@@ -1116,6 +1187,7 @@
    ],
    "outcome": [
     {
+     "id": "peace.o1",
      "t": "% of {g} reporting trust in members of other communities",
      "src": "KIPPRA SCI (trust)",
      "kw": [
@@ -1131,6 +1203,7 @@
      "f": "Baseline, midline, endline"
     },
     {
+     "id": "peace.o2",
      "t": "% of people in target areas who collaborate with members of groups they are in conflict with",
      "src": "CRS SCIB",
      "kw": [
@@ -1146,6 +1219,7 @@
      "f": "Baseline, endline"
     },
     {
+     "id": "peace.o3",
      "t": "% of participants who feel welcome in mixed or pluralistic communities",
      "src": "CRS SCIB",
      "kw": [
@@ -1162,6 +1236,7 @@
      "f": "Baseline, endline"
     },
     {
+     "id": "peace.o4",
      "t": "% of victims of violence who reported to authorities or recognised conflict resolution mechanisms",
      "src": "SDG 16.3.1",
      "kw": [
@@ -1177,6 +1252,7 @@
      "f": "Baseline, endline"
     },
     {
+     "id": "peace.o5",
      "t": "% of reported disputes resolved through local peace structures",
      "src": "Common practice",
      "kw": [
@@ -1193,6 +1269,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "peace.o6",
      "t": "% of divisive issues resolved through joint action",
      "src": "CRS SCIB",
      "kw": [
@@ -1209,6 +1286,7 @@
      "f": "Bi-annually"
     },
     {
+     "id": "peace.o7",
      "t": "% of people who trust key public institutions to act justly",
      "src": "CRS SCIB",
      "kw": [
@@ -1225,6 +1303,7 @@
      "f": "Baseline, endline"
     },
     {
+     "id": "peace.o8",
      "t": "% of people who believe decision-making is inclusive and responsive",
      "src": "SDG 16.7.2",
      "kw": [
@@ -1240,6 +1319,7 @@
      "f": "Baseline, endline"
     },
     {
+     "id": "peace.o9",
      "t": "% reduction in people who felt discriminated against or harassed in the past 12 months",
      "src": "SDG 16.b.1",
      "kw": [
@@ -1257,6 +1337,7 @@
      "chg": true
     },
     {
+     "id": "peace.o10",
      "t": "% of people who believe public resources are equitably allocated",
      "src": "CRS SCIB",
      "kw": [
@@ -1272,6 +1353,7 @@
      "f": "Baseline, endline"
     },
     {
+     "id": "peace.o11",
      "t": "% of conflict-affected group members who say their grievances were addressed",
      "src": "CRS SCIB",
      "kw": [
@@ -1286,6 +1368,7 @@
      "f": "Annually"
     },
     {
+     "id": "peace.o12",
      "t": "% of women, minorities and youth who feel their interests are fairly represented in local governance bodies",
      "src": "CRS SCIB",
      "kw": [
@@ -1302,6 +1385,7 @@
      "f": "Baseline, endline"
     },
     {
+     "id": "peace.o13",
      "t": "% of {g} who know where to report early warning signs of conflict",
      "src": "Common practice",
      "kw": [
@@ -1319,6 +1403,7 @@
    ],
    "output": [
     {
+     "id": "peace.p1",
      "t": "# of new groups or initiatives created dedicated to resolving the conflict or its drivers",
      "src": "F: PS.6.2-1",
      "kw": [
@@ -1335,6 +1420,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "peace.p2",
      "t": "# of events, trainings or activities implemented to build support for peace or reconciliation",
      "src": "F: PS.6.2-3",
      "kw": [
@@ -1351,6 +1437,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "peace.p3",
      "t": "# of people who participated in events, trainings or activities to build support for peace",
      "src": "F: PS.6.2-4",
      "kw": [
@@ -1367,6 +1454,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "peace.p4",
      "t": "# of peace committee members trained in conflict resolution",
      "src": "Common practice",
      "kw": [
@@ -1382,6 +1470,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "peace.p5",
      "t": "# of public gatherings in which members of different social groups participate",
      "src": "CRS SCIB",
      "kw": [
@@ -1399,6 +1488,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "peace.p6",
      "t": "# of community natural resource management structures with representation from all affected groups",
      "src": "CRS SCIB",
      "kw": [
@@ -1416,6 +1506,7 @@
      "f": "Bi-annually"
     },
     {
+     "id": "peace.p7",
      "t": "# of early warning reports submitted and acted on",
      "src": "Common practice",
      "kw": [
@@ -1431,6 +1522,7 @@
      "f": "Monthly"
     },
     {
+     "id": "peace.p8",
      "t": "# of people reached through peace messaging (radio, sports, arts)",
      "src": "Common practice",
      "kw": [
@@ -1447,6 +1539,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "peace.p9",
      "t": "# of women in leadership of peace structures",
      "src": "Common practice",
      "kw": [
@@ -1470,6 +1563,7 @@
   "cp": {
    "goal": [
     {
+     "id": "cp.g1",
      "t": "% reduction in children 1–17 in {l} who experienced physical punishment or psychological aggression by caregivers in the past month",
      "src": "SDG 16.2.1",
      "kw": [
@@ -1486,6 +1580,7 @@
      "chg": true
     },
     {
+     "id": "cp.g2",
      "t": "% reduction in women aged 20–24 in {l} married before age 18",
      "src": "SDG 5.3.1",
      "kw": [
@@ -1501,6 +1596,7 @@
      "chg": true
     },
     {
+     "id": "cp.g3",
      "t": "% reduction in girls and women 15–49 in {l} who have undergone FGM",
      "src": "SDG 5.3.2",
      "kw": [
@@ -1516,6 +1612,7 @@
      "chg": true
     },
     {
+     "id": "cp.g4",
      "t": "% of children under 5 in {l} whose births are registered",
      "src": "SDG 16.9.1 / WV CWB",
      "kw": [
@@ -1532,6 +1629,7 @@
    ],
    "outcome": [
     {
+     "id": "cp.o1",
      "t": "% of child protection cases referred and receiving appropriate services",
      "src": "CPMS / CPIMS",
      "kw": [
@@ -1547,6 +1645,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "cp.o2",
      "t": "% of caregivers using positive discipline",
      "src": "Common practice",
      "kw": [
@@ -1562,6 +1661,7 @@
      "f": "Baseline, endline"
     },
     {
+     "id": "cp.o3",
      "t": "% of children who know how to report abuse",
      "src": "Common practice",
      "kw": [
@@ -1577,6 +1677,7 @@
      "f": "Annually"
     },
     {
+     "id": "cp.o4",
      "t": "% of community members who reject harmful practices (FGM, child marriage)",
      "src": "Common practice",
      "kw": [
@@ -1592,6 +1693,7 @@
      "f": "Baseline, endline"
     },
     {
+     "id": "cp.o5",
      "t": "% of child protection committees meeting functionality standards",
      "src": "CPMS",
      "kw": [
@@ -1607,6 +1709,7 @@
      "f": "Bi-annually"
     },
     {
+     "id": "cp.o6",
      "t": "% of reintegrated children still in family care after 6 months",
      "src": "Common practice",
      "kw": [
@@ -1622,6 +1725,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "cp.o7",
      "t": "% increase in mean asset score reported by adolescents 12–18 (Developmental Assets Profile)",
      "src": "WV CWB",
      "kw": [
@@ -1641,6 +1745,7 @@
    ],
    "output": [
     {
+     "id": "cp.p1",
      "t": "# of caregivers trained in positive parenting",
      "src": "Common practice",
      "kw": [
@@ -1655,6 +1760,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "cp.p2",
      "t": "# of child protection committee members trained",
      "src": "Common practice",
      "kw": [
@@ -1669,6 +1775,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "cp.p3",
      "t": "# of children reached through child rights clubs",
      "src": "Common practice",
      "kw": [
@@ -1684,6 +1791,7 @@
      "f": "Termly"
     },
     {
+     "id": "cp.p4",
      "t": "# of cases documented in CPIMS",
      "src": "CPIMS",
      "kw": [
@@ -1699,6 +1807,7 @@
      "f": "Monthly"
     },
     {
+     "id": "cp.p5",
      "t": "# of community dialogues on harmful practices",
      "src": "Common practice",
      "kw": [
@@ -1714,6 +1823,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "cp.p6",
      "t": "# of children receiving psychosocial support",
      "src": "CPMS",
      "kw": [
@@ -1737,6 +1847,7 @@
   "agri": {
    "goal": [
     {
+     "id": "agri.g1",
      "t": "% reduction in moderate or severe food insecurity in {l} (FIES)",
      "src": "SDG 2.1.2",
      "kw": [
@@ -1753,6 +1864,7 @@
      "chg": true
     },
     {
+     "id": "agri.g2",
      "t": "% of households in {l} with an acceptable Food Consumption Score",
      "src": "WFP FCS",
      "kw": [
@@ -1766,6 +1878,7 @@
      "f": "Baseline, midline, endline"
     },
     {
+     "id": "agri.g3",
      "t": "Average household dietary diversity score in {l} (food groups, out of 12)",
      "src": "FANTA HDDS",
      "kw": [
@@ -1783,6 +1896,7 @@
    ],
    "outcome": [
     {
+     "id": "agri.o1",
      "t": "% increase in average yield per acre of target crops",
      "src": "SDG 2.3.1 (adapted)",
      "kw": [
@@ -1798,6 +1912,7 @@
      "chg": true
     },
     {
+     "id": "agri.o2",
      "t": "# of farmers applying improved management practices or technologies",
      "src": "F: EG.3.2-24",
      "kw": [
@@ -1813,6 +1928,7 @@
      "f": "Annually"
     },
     {
+     "id": "agri.o3",
      "t": "% of farmers adopting at least 3 climate-smart practices",
      "src": "Common practice",
      "kw": [
@@ -1828,6 +1944,7 @@
      "f": "Annually"
     },
     {
+     "id": "agri.o4",
      "t": "% of farmers selling through collective marketing",
      "src": "Common practice",
      "kw": [
@@ -1843,6 +1960,7 @@
      "f": "Each season"
     },
     {
+     "id": "agri.o5",
      "t": "% reduction in post-harvest losses among target farmers",
      "src": "Common practice",
      "kw": [
@@ -1858,6 +1976,7 @@
      "chg": true
     },
     {
+     "id": "agri.o6",
      "t": "% of households with a reduced Coping Strategies Index score",
      "src": "WFP rCSI",
      "kw": [
@@ -1872,6 +1991,7 @@
      "f": "Bi-annually"
     },
     {
+     "id": "agri.o7",
      "t": "% of women 15–49 achieving minimum dietary diversity",
      "src": "FAO MDD-W",
      "kw": [
@@ -1886,6 +2006,7 @@
      "f": "Baseline, endline"
     },
     {
+     "id": "agri.o8",
      "t": "% of farmers accessing extension services",
      "src": "Common practice",
      "kw": [
@@ -1901,6 +2022,7 @@
    ],
    "output": [
     {
+     "id": "agri.p1",
      "t": "# of farmers trained in good agricultural practices",
      "src": "Common practice",
      "kw": [
@@ -1915,6 +2037,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "agri.p2",
      "t": "# of farmers receiving certified seed and inputs",
      "src": "Common practice",
      "kw": [
@@ -1929,6 +2052,7 @@
      "f": "Each season"
     },
     {
+     "id": "agri.p3",
      "t": "# of demonstration plots established",
      "src": "Common practice",
      "kw": [
@@ -1943,6 +2067,7 @@
      "f": "Each season"
     },
     {
+     "id": "agri.p4",
      "t": "# of farmer groups linked to markets",
      "src": "Common practice",
      "kw": [
@@ -1957,6 +2082,7 @@
      "f": "Quarterly"
     },
     {
+     "id": "agri.p5",
      "t": "# of hermetic storage bags distributed",
      "src": "Common practice",
      "kw": [
@@ -1971,6 +2097,7 @@
      "f": "Each season"
     },
     {
+     "id": "agri.p6",
      "t": "# of lead farmers and extension agents trained",
      "src": "Common practice",
      "kw": [

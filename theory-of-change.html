@@ -37,6 +37,19 @@ tr.oc1 td{background:color-mix(in srgb,var(--mist) 55%,transparent)}
 tr.io td{background:color-mix(in srgb,var(--mist) 25%,transparent)}
 tr.act td{color:var(--mute)}
 #ltobox[hidden]{display:none}
+.oc .rowh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.oc .rowh h3,.oc .rowh b{font:600 16px "Space Grotesk",sans-serif}
+.mv{display:flex;gap:4px;flex-wrap:wrap}
+.mv button{min-height:34px;min-width:34px;padding:0 8px;font-size:14px}
+.outs{display:grid;gap:10px;border-left:3px solid var(--mist);padding-left:10px}
+.out{display:grid;gap:8px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--card)}
+.out .rowh b{font-size:14px}
+label.sub{font-size:13px}
+button.add{justify-self:start;min-height:38px;font-size:14px}
+.ltos{display:grid;gap:10px}
+.lto{display:grid;gap:6px;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--card)}
+td.edited{box-shadow:inset 3px 0 0 #e0a100}
+
 td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
 .mx{min-width:1000px}
 @media(max-width:600px){.mx{min-width:0}}
@@ -81,13 +94,16 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
       <button type="button" id="pnew">New</button>
       <button type="button" id="pdup">Duplicate</button>
       <button type="button" id="pdel">Delete</button>
-      <button type="button" id="pexp">Save to file</button>
-      <button type="button" id="pimp">Open file</button>
+    </div>
+    <div id="savebar" class="savebar" role="status" aria-live="polite">Loading your projects…</div>
+    <div class="backup">
+      <button type="button" id="pexp" class="pri">Export project backup (.json)</button>
+      <button type="button" id="pimp">Import project (.json)</button>
+      <button type="button" id="pexpall" class="linkish">Back up all projects</button>
       <input type="file" id="pfile" accept=".json,application/json" hidden>
     </div>
-    <p class="note" id="pnote">Projects save automatically in this browser.</p>
   </div>
-  <div class="row"><button type="button" id="sample">Load sample</button><button type="button" id="clear">Clear form</button></div>
+  <div class="row"><button type="button" id="sample">Open the sample project</button><button type="button" id="clear">Clear form</button></div>
   <label>Project title<input id="title"></label>
   <label>Organisation<input id="org"></label>
   <div class="two">
@@ -102,7 +118,10 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
   <label>Goal (long-term impact)<textarea id="goal"></textarea></label>
   <label>Outcome levels<select id="olv"><option value="one">Outcomes only</option><option value="two">Long-term and intermediate outcomes</option></select></label>
   <div id="ltobox" class="oc" hidden>
-    <label>Long-term outcomes <span class="hint">one per line: the lasting changes your intermediate outcomes add up to</span><textarea id="lto"></textarea></label>
+    <h3>Long-term outcomes</h3>
+    <p class="hint">The lasting changes your intermediate outcomes add up to.</p>
+    <div id="ltos" class="ltos"></div>
+    <button type="button" id="addlto" class="add">+ Add long-term outcome</button>
   </div>
   <div id="ocs" style="display:grid;gap:12px"></div>
   <button type="button" id="addoc">+ Add outcome</button>
@@ -215,12 +234,15 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
   </div>
 </section>
 
+<div id="toast" class="toast" role="status" aria-live="polite" hidden><span></span><button type="button">Undo</button></div>
 <footer class="band foot">
   <span>© <span id="yr"></span> LogframeKit</span>
   <span><a href="privacy.html">Privacy</a> · <a href="guides.html">Guides</a> · <a href="how-to-write-a-logframe.html">How to write a logframe</a> · <a href="indicators.html">Indicators</a></span>
 </footer>
 
 <script src="assets/common.js"></script>
+<script src="assets/project.js"></script>
+<script src="assets/store.js"></script>
 <script src="assets/toc.js"></script>
 <script src="assets/generator.js"></script>
 </body>

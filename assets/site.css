@@ -44,3 +44,16 @@ th{background:var(--ink);color:var(--bg);text-align:left;font-weight:600;padding
 td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
 .src{display:inline-block;font-size:12px;font-weight:600;color:var(--gd);white-space:nowrap}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}
+
+/* save status and undo toast (builder pages) */
+.savebar{font-size:13.5px;line-height:1.45;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
+.savebar.ok{border-left:4px solid var(--g)}
+.savebar.warn{border-left:4px solid #e0a100;background:color-mix(in srgb,#e0a100 10%,var(--bg))}
+.savebar.bad{border-left:4px solid #d64545;background:color-mix(in srgb,#d64545 10%,var(--bg))}
+.savebar button{min-height:32px;padding:0 10px;font-size:13px;margin-top:4px}
+.backup{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.backup .pri{font-size:14px;min-height:40px}
+.linkish{border:0;background:none;color:var(--gd);text-decoration:underline;padding:0 4px;min-height:40px;font-weight:500}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;display:flex;gap:14px;align-items:center;max-width:min(560px,calc(100vw - 24px));background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14px}
+.toast[hidden]{display:none}
+.toast button{min-height:36px;background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 50%,transparent)}
