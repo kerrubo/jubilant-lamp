@@ -20,6 +20,8 @@ a{color:var(--gd)}
 /* site header and footer */
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
 .brand{font:600 19px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand small{font:500 13px Inter,sans-serif;color:var(--mute);padding-left:10px;margin-left:2px;border-left:1px solid var(--line)}
+@media(max-width:700px){.brand small{display:none}}
 .brand i{width:22px;height:22px;border-radius:5px;background:var(--g);display:inline-grid;place-items:center;font-style:normal;color:#04170d;font-size:13px}
 .top nav{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;font-weight:500}
 .top nav a{color:var(--ink);text-decoration:none;padding:6px 0}

@@ -1,7 +1,7 @@
 {
   "name": "LogframeKit",
   "short_name": "LogframeKit",
-  "description": "Build donor-ready logframes with standard indicators.",
+  "description": "Logframes and theories of change, ready in minutes.",
   "start_url": "generator.html",
   "scope": "./",
   "display": "standalone",

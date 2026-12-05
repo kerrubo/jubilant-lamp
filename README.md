@@ -10,7 +10,13 @@ Hosted on Netlify from the GitHub repository `kerrubo/jubilant-lamp` (branch `ma
 | `index.html` | Home page: features, sectors, pricing, questions |
 | `theory-of-change.html` | Theory of change only (same builder code in "toc" mode: diagram, statement, quality check, own assumptions). Projects are shared with the logframe builder |
 | `generator.html` + `assets/generator.js` | The logframe builder (projects, donor formats, quality check, theory of change, Word and Excel downloads) |
-| `how-to-write-a-logframe.html` | Step-by-step guide, the main page for Google search traffic |
+| `how-to-write-a-logframe.html` | Logframe guide |
+| `how-to-write-a-theory-of-change.html` | Theory of change guide |
+| `theory-of-change-vs-logframe.html` | Comparison page (theory of change, logframe, logic model, results framework) |
+| `guides.html` | Guides hub (in the top menu) |
+| `theory-of-change-examples.html`, `theory-of-change-example-*.html` | Seven illustrative examples, **generated** from `data/toc-examples.json` by `tools/build_pages.py` |
+| `data/toc-examples.json` | The example projects. A link such as `theory-of-change.html#ex-wash` opens an example as a new project |
+| `assets/examples/*.png`, `*.svg` | Example diagrams, drawn by `tools/render_examples.py` (needs Playwright and Pillow) |
 | `indicators.html` | Searchable indicator bank |
 | `*-indicators.html` | One page per sector, **generated** from `data/indicators.json` by `tools/build_pages.py` (do not edit by hand) |
 | `privacy.html` | Privacy notice |
@@ -45,7 +51,7 @@ In Netlify: **Domain management → Add a domain**. Buying through Netlify sets 
 
 ## Releasing changes
 
-When you change any file, raise `VERSION` in `sw.js` (e.g. `lf-v6` → `lf-v7`) so visitors who installed the app receive the new copy.
+When you change any file, raise `VERSION` in `sw.js` (e.g. `lf-v7` → `lf-v8`) so visitors who installed the app receive the new copy.
 
 ## Adding indicators
 
@@ -69,6 +75,10 @@ Each indicator in `data/indicators.json` looks like this:
 - `d` disaggregation, `s` data source or tool, `f` collection frequency
 
 After editing, run `python3 tools/build_pages.py` so the sector pages match.
+
+## Changing the theory of change examples
+
+Edit `data/toc-examples.json`, then run `python3 tools/render_examples.py` (redraws the diagrams) and `python3 tools/build_pages.py` (rebuilds the pages).
 
 ## Still to do
 

@@ -1,0 +1,117 @@
+{
+ "wash": {
+  "page": "theory-of-change-example-wash.html",
+  "name": "Water, sanitation and hygiene (WASH)",
+  "tpl": "chain", "pal": "navy",
+  "intro": "A community water and hygiene project. It shows how building water points only leads to better health when communities can maintain them and households change hygiene habits.",
+  "project": {
+   "title": "Safe Water for Nyakach", "org": "Illustrative example", "sector": "wash", "fmt": "std",
+   "loc": "Nyakach, Kisumu County", "dur": "3 years", "grp": "households", "ben": "6000",
+   "goal": "Improved health of households in Nyakach", "olv": "one", "lto": "",
+   "asm": "Groundwater yield is sufficient at drilling sites\nCommunities contribute to operation and maintenance\nHouseholds value safe water and hygiene\nNo major disease outbreak or displacement",
+   "ocs": [
+    {"o": "Increased use of safe drinking water among households", "p": "Water points constructed and rehabilitated\nWater management committees trained in maintenance", "a": "Drill and equip boreholes\nRehabilitate broken water points\nTrain committees on operation, maintenance and tariffs", "l": "0"},
+    {"o": "Improved hygiene and sanitation practices", "p": "Households reached with hygiene promotion\nVillages triggered through community-led total sanitation", "a": "Train community health promoters in hygiene promotion\nConduct household hygiene visits\nCarry out CLTS triggering and follow-up", "l": "0"}
+   ]
+  }
+ },
+ "edu": {
+  "page": "theory-of-change-example-education.html",
+  "name": "Education",
+  "tpl": "tree", "pal": "green",
+  "intro": "An early grade reading project. It shows how teacher training, reading materials and parent involvement combine to improve how well children read.",
+  "project": {
+   "title": "Reading for All, Kilifi", "org": "Illustrative example", "sector": "edu", "fmt": "std",
+   "loc": "Kilifi County", "dur": "3 years", "grp": "learners", "ben": "8000",
+   "goal": "Improved learning outcomes for children in public primary schools in Kilifi County", "olv": "one", "lto": "",
+   "asm": "Teachers remain in post through the school year\nThe school calendar is not disrupted by strikes or floods\nParents have time to support children's reading\nThe county education office supports the approach",
+   "ocs": [
+    {"o": "Improved early grade reading skills", "p": "Teachers trained in phonics-based reading instruction\nReading clubs established in target schools\nSchools supplied with levelled readers", "a": "Train lower primary teachers\nSet up and mentor reading clubs\nProcure and distribute reading books", "l": "0"},
+    {"o": "Increased parental support for children's learning", "p": "Parents reached through school-community reading days\nParents' associations trained to follow learning progress", "a": "Hold termly reading days\nTrain parents' association members", "l": "0"}
+   ]
+  }
+ },
+ "health": {
+  "page": "theory-of-change-example-health-nutrition.html",
+  "name": "Health and nutrition",
+  "tpl": "logic", "pal": "earth",
+  "intro": "A child nutrition project in an arid county. It links community counselling and screening to better feeding practices, earlier treatment and less malnutrition.",
+  "project": {
+   "title": "Healthy Start, Turkana", "org": "Illustrative example", "sector": "health", "fmt": "std",
+   "loc": "Turkana Central", "dur": "2 years", "grp": "caregivers", "ben": "5000",
+   "goal": "Reduced child malnutrition in Turkana Central", "olv": "one", "lto": "",
+   "asm": "Nutrition supplies are available at health facilities\nCaregivers can access affordable nutritious foods\nNo prolonged drought or displacement\nThe county health department supports community health promoters",
+   "ocs": [
+    {"o": "Improved infant and young child feeding practices", "p": "Caregivers reached with nutrition counselling\nMother-to-mother support groups formed", "a": "Train community health promoters in feeding counselling\nRun monthly support group sessions\nHold cooking demonstrations", "l": "0"},
+    {"o": "Increased early detection and treatment of acute malnutrition", "p": "Children screened for malnutrition (MUAC) each month\nCases referred to outpatient therapeutic programmes", "a": "Conduct monthly MUAC screening\nStrengthen referral links with health facilities", "l": "0"}
+   ]
+  }
+ },
+ "liv": {
+  "page": "theory-of-change-example-livelihoods.html",
+  "name": "Livelihoods and youth employment",
+  "tpl": "stairs", "pal": "green",
+  "intro": "A youth skills and enterprise project. It shows the steps from training and finance to jobs, businesses and higher incomes, and what must hold at each step.",
+  "project": {
+   "title": "Youth Enterprise Mombasa", "org": "Illustrative example", "sector": "liv", "fmt": "std",
+   "loc": "Mombasa County", "dur": "3 years", "grp": "young people", "ben": "1500",
+   "goal": "Increased incomes and economic resilience of young people in Mombasa", "olv": "one", "lto": "",
+   "asm": "Youth can attend training without losing income\nLocal businesses are willing to host apprentices\nMarket demand exists for the trades offered\nStable economic conditions",
+   "ocs": [
+    {"o": "Increased youth employment and self-employment", "p": "Youth trained in technical and business skills\nYouth placed in apprenticeships", "a": "Deliver six-month vocational training\nPlace graduates with local businesses\nProvide business skills training", "l": "0"},
+    {"o": "Improved access to finance for youth enterprises", "p": "Youth savings groups formed\nYouth linked to start-up grants and loans", "a": "Form and train savings groups\nLink groups to microfinance and county youth funds", "l": "0"}
+   ]
+  }
+ },
+ "peace": {
+  "page": "theory-of-change-example-peacebuilding.html",
+  "name": "Peacebuilding and social cohesion",
+  "tpl": "tree", "pal": "green",
+  "intro": "A community peacebuilding project with two outcome levels. Intermediate outcomes such as trust and stronger peace committees build towards long-term peaceful coexistence and conflict prevention.",
+  "project": {
+   "title": "Amani Witu Peace Project", "org": "Illustrative example", "sector": "peace", "fmt": "std",
+   "loc": "Witu, Lamu County", "dur": "2 years", "grp": "community members", "ben": "5000",
+   "goal": "Reduced inter-communal violence and stronger social cohesion in Witu", "olv": "two",
+   "lto": "Sustained peaceful coexistence between farming and pastoralist communities\nEffective local systems for preventing violent conflict",
+   "asm": "The security situation allows access to communities\nCommunity and county leaders stay committed to dialogue\nNo major political triggers such as election violence\nPressure on land and water does not worsen sharply",
+   "ocs": [
+    {"o": "Improved trust and collaboration between farming and pastoralist communities", "p": "Inter-community dialogue forums and joint events held\nGrazing and water committees formed with all groups represented", "a": "Hold monthly dialogue forums\nOrganise joint sports and cultural days\nForm grazing and water committees", "l": "0"},
+    {"o": "Strengthened local structures to prevent and resolve disputes", "p": "Peace committee members trained in mediation\nCommunity early warning system set up", "a": "Train peace committees in mediation\nSet up early warning focal points and an SMS line", "l": "1"},
+    {"o": "Increased participation of women and youth in peace structures", "p": "Women and youth trained in leadership and mediation", "a": "Run leadership training for women and youth\nMentor new peace committee members", "l": "1"}
+   ]
+  }
+ },
+ "cp": {
+  "page": "theory-of-change-example-child-protection.html",
+  "name": "Child protection",
+  "tpl": "logic", "pal": "navy",
+  "intro": "A child protection project working with families, schools and community structures to reduce violence against children, FGM and child marriage.",
+  "project": {
+   "title": "Safe Children Narok", "org": "Illustrative example", "sector": "cp", "fmt": "std",
+   "loc": "Narok County", "dur": "3 years", "grp": "families", "ben": "4000",
+   "goal": "Reduced violence against children and harmful practices in Narok County", "olv": "one", "lto": "",
+   "asm": "Families are willing to take part and report cases\nCommunity and religious leaders support change\nGovernment children's services are functional\nChildren can attend school safely",
+   "ocs": [
+    {"o": "Increased use of positive discipline by parents and caregivers", "p": "Parents and caregivers trained in positive parenting\nCommunity dialogues held on violence against children", "a": "Run positive parenting sessions\nHold dialogues with elders and religious leaders", "l": "0"},
+    {"o": "Reduced acceptance of FGM and child marriage", "p": "Girls and boys reached through child rights clubs\nAlternative rites of passage ceremonies held", "a": "Set up child rights clubs in schools\nOrganise alternative rites of passage with communities", "l": "0"},
+    {"o": "Improved response to child protection cases", "p": "Child protection committees trained\nCases documented and referred through CPIMS", "a": "Train child protection committee members\nSupport case management and referrals", "l": "0"}
+   ]
+  }
+ },
+ "agri": {
+  "page": "theory-of-change-example-agriculture.html",
+  "name": "Agriculture and food security",
+  "tpl": "chain", "pal": "earth",
+  "intro": "A climate-smart agriculture project for smallholder farmers. It connects farmer training and inputs to better yields, market access and household food security.",
+  "project": {
+   "title": "Resilient Farms Makueni", "org": "Illustrative example", "sector": "agri", "fmt": "std",
+   "loc": "Makueni County", "dur": "3 years", "grp": "farmers", "ben": "3000",
+   "goal": "Improved food security of smallholder farming households in Makueni County", "olv": "one", "lto": "",
+   "asm": "Farmers can access credit for inputs\nThe county agriculture office supports extension\nRainfall stays within the normal range\nInput and output prices remain stable",
+   "ocs": [
+    {"o": "Increased adoption of climate-smart farming practices", "p": "Farmers trained through farmer field schools\nDemonstration plots established\nFarmers supplied with drought-tolerant seed", "a": "Run farmer field schools\nSet up demonstration plots\nDistribute certified seed", "l": "0"},
+    {"o": "Improved access to markets for farmer groups", "p": "Farmer groups linked to buyers\nHermetic storage bags distributed", "a": "Broker contracts with buyers\nTrain groups in collective marketing\nDistribute storage bags", "l": "0"}
+   ]
+  }
+ }
+}

@@ -423,6 +423,18 @@ LF.lib().then(d => {
   all = store.all();
   const want = location.hash.slice(1);
   if (LIB[want]) { createProject({...BLANK(), sector: want}); history.replaceState(null, '', location.pathname); return; }
+  if (want.startsWith('ex-')) {
+    // Opens an illustrative example (from the theory of change example pages) as a new project.
+    fetch('data/toc-examples.json').then(r => r.json()).then(ex => {
+      const e = ex[want.slice(3)];
+      history.replaceState(null, '', location.pathname);
+      if (!e) { const last = store.cur(); if (last && all[last]) openProject(last); else createProject({...SAMPLE}); return; }
+      tocT = e.tpl; tocP = e.pal; $('#tocpal').value = tocP; savePref(); drawTpls();
+      createProject(JSON.parse(JSON.stringify(e.project)));
+      flash('Example opened as a new project. Edit it to make it yours.');
+    }).catch(() => createProject({...SAMPLE}));
+    return;
+  }
   const last = store.cur();
   if (last && all[last]) openProject(last);
   else if (Object.keys(all).length) openProject(Object.keys(all)[0]);

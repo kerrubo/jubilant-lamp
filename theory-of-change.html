@@ -48,13 +48,31 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
 [role=tabpanel]{display:grid;gap:16px}
 [role=tabpanel][hidden]{display:none}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"LogframeKit theory of change maker","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free online tool to draw theory of change diagrams: results chain, outcome tree, logic model and staircase pathway, with PNG and SVG download."}
+</script>
 </head>
 <body data-mode="toc">
 <header class="top">
-  <a class="brand" href="index.html"><i>LK</i>LogframeKit</a>
-  <nav><a href="index.html">Home</a><a href="generator.html">Logframe builder</a><a href="theory-of-change.html" aria-current="page">Theory of change</a><a href="how-to-write-a-logframe.html">How to write a logframe</a><a href="indicators.html">Indicators</a><a href="index.html#pricing">Pricing</a></nav>
+  <a class="brand" href="index.html"><i>LK</i>LogframeKit<small>Logframes and theories of change</small></a>
+  <nav><a href="index.html">Home</a><a href="generator.html">Logframe builder</a><a href="theory-of-change.html" aria-current="page">Theory of change</a><a href="guides.html">Guides</a><a href="indicators.html">Indicators</a><a href="index.html#pricing">Pricing</a></nav>
 </header>
 
+<section class="band tochero">
+  <div class="in">
+    <h1>Free theory of change maker</h1>
+    <p>Draw a clear theory of change diagram in minutes. Type your goal, outcomes and activities, pick a template (results chain, outcome tree, logic model or staircase pathway) and download it as an image for your proposal or presentation. No sign-up, and it works on your phone.</p>
+    <p class="links"><a href="theory-of-change-examples.html">See examples</a> · <a href="how-to-write-a-theory-of-change.html">How to write a theory of change</a></p>
+  </div>
+</section>
+<style>
+.tochero{background:var(--g);color:#04170d;padding-block:clamp(22px,3vw,40px)}
+.tochero .in{max-width:1240px;margin-inline:auto;display:grid;gap:10px}
+.tochero h1{font-size:clamp(30px,4.2vw,46px)}
+.tochero p{max-width:72ch;font-size:17px}
+.tochero a{color:#04170d;font-weight:600}
+.out h2#ptitle{font-size:clamp(24px,2.8vw,32px)}
+</style>
 <main class="band wrap">
 <form id="f" autocomplete="off">
   <div class="proj">
@@ -92,7 +110,7 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
 </form>
 
 <section class="out" aria-live="polite">
-  <div><h1 id="ptitle">Your theory of change</h1><div class="meta" id="meta"></div></div>
+  <div><h2 id="ptitle">Your theory of change</h2><div class="meta" id="meta"></div></div>
   <p class="mute">Describe your goal, the changes you expect and what you will do. Pick a diagram style, then download it as an image for your proposal or presentation. <span class="msg" id="msg"></span></p>
   <div class="tabs" role="tablist">
     <button role="tab" aria-selected="true" aria-controls="t-toc" id="b-toc">Diagram</button>
@@ -149,9 +167,57 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
 </section>
 </main>
 
+<style>
+.land .in{max-width:1240px;margin-inline:auto;display:grid;gap:22px}
+.land h2{font-size:clamp(24px,3vw,34px)}
+.tgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:760px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.tgrid a{display:grid;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--bg)}
+.tgrid img{width:100%;height:220px;object-fit:cover;object-position:top left;background:#fff;border-bottom:1px solid var(--line)}
+.tgrid div{padding:14px 16px;display:grid;gap:4px}
+.tgrid strong{font:600 18px "Space Grotesk",sans-serif}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.why{grid-template-columns:minmax(0,1fr)}}
+.why div{border-top:3px solid var(--g);padding-top:12px;display:grid;gap:4px}
+.why h3{font-size:18px}
+.land details{border-bottom:1px solid var(--line);padding:12px 0}
+.land summary{font-weight:600;cursor:pointer;min-height:32px}
+.land details p{margin-top:8px;color:var(--mute)}
+</style>
+<section class="band land" style="border-top:1px solid var(--line)">
+  <div class="in">
+    <h2>Four theory of change templates</h2>
+    <p class="mute">Every project can be drawn in any of these styles, in four colour schemes. Click one to see a full worked example.</p>
+    <div class="tgrid">
+      <a href="theory-of-change-example-wash.html"><img src="assets/examples/wash.png" alt="Theory of change template: results chain, shown with a water and sanitation example" loading="lazy" width="1200"><div><strong>Results chain</strong><span class="mute">Activities, outputs, outcomes and goal from left to right. The most familiar layout for proposals.</span></div></a>
+      <a href="theory-of-change-example-education.html"><img src="assets/examples/edu.png" alt="Theory of change template: outcome tree, shown with an early grade reading example" loading="lazy" width="1200"><div><strong>Outcome tree</strong><span class="mute">The goal at the top with outcomes branching below. Shows which outputs feed which outcome.</span></div></a>
+      <a href="theory-of-change-example-health-nutrition.html"><img src="assets/examples/health.png" alt="Theory of change template: logic model, shown with a child nutrition example" loading="lazy" width="1200"><div><strong>Logic model</strong><span class="mute">Arrow-shaped headings with lists underneath. Compact and common in evaluations.</span></div></a>
+      <a href="theory-of-change-example-livelihoods.html"><img src="assets/examples/liv.png" alt="Theory of change template: staircase pathway, shown with a youth employment example" loading="lazy" width="1200"><div><strong>Staircase pathway</strong><span class="mute">Rising steps with the assumption for each step. Good for presentations.</span></div></a>
+    </div>
+
+    <h2>Why use LogframeKit for your theory of change</h2>
+    <div class="why">
+      <div><h3>Draws as you type</h3><p class="mute">No dragging boxes or fixing arrows. The diagram lays itself out and updates instantly.</p></div>
+      <div><h3>Checks your logic</h3><p class="mute">Flags outcomes written as activities, outputs that read like outcomes and missing steps, and writes the "if… then…" statement.</p></div>
+      <div><h3>One or two outcome levels</h3><p class="mute">Use simple outcomes, or intermediate outcomes building to long-term outcomes.</p></div>
+      <div><h3>Your own assumptions</h3><p class="mute">Type the conditions that must hold, or start from suggested ones for your sector.</p></div>
+      <div><h3>Ready for your proposal</h3><p class="mute">Download a PNG for Word, PowerPoint or Canva, or an SVG to edit in design software.</p></div>
+      <div><h3>Becomes a logframe</h3><p class="mute">Open the same project in the <a href="generator.html">logframe builder</a> to add standard indicators and targets.</p></div>
+    </div>
+
+    <h2>Questions</h2>
+    <div>
+      <details><summary>What is a theory of change?</summary><p>It explains how and why your activities are expected to lead to a long-term change, step by step, and names the assumptions that must hold along the way. Read <a href="how-to-write-a-theory-of-change.html">how to write a theory of change</a>.</p></details>
+      <details><summary>Is it really free?</summary><p>Yes, everything is free during the beta. Diagrams carry a small "Made with LogframeKit" credit, which paid plans will be able to remove.</p></details>
+      <details><summary>Do I need a logframe as well?</summary><p>Only if your donor asks for one. Many do. See <a href="theory-of-change-vs-logframe.html">theory of change vs logframe</a>.</p></details>
+      <details><summary>Where is my work saved?</summary><p>In your own browser, on your device. Use "Save to file" to keep a copy or move it to another computer.</p></details>
+    </div>
+  </div>
+</section>
+
 <footer class="band foot">
   <span>© <span id="yr"></span> LogframeKit</span>
-  <span><a href="privacy.html">Privacy</a> · <a href="how-to-write-a-logframe.html">How to write a logframe</a> · <a href="indicators.html">Indicators</a></span>
+  <span><a href="privacy.html">Privacy</a> · <a href="guides.html">Guides</a> · <a href="how-to-write-a-logframe.html">How to write a logframe</a> · <a href="indicators.html">Indicators</a></span>
 </footer>
 
 <script src="assets/common.js"></script>
