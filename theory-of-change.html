@@ -35,6 +35,14 @@ tr.oc1 td{background:color-mix(in srgb,var(--mist) 55%,transparent)}
 tr.io td{background:color-mix(in srgb,var(--mist) 25%,transparent)}
 tr.act td{color:var(--mute)}
 #ltobox[hidden]{display:none}
+.olv{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;display:grid;gap:8px}
+.olv legend{font-weight:600;padding:0 4px}
+.olv .hint{margin:0}
+.olv-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.olv-opt{display:flex!important;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;font-weight:400!important}
+.olv-opt input{width:auto;min-height:0;margin-top:3px;accent-color:var(--g)}
+.olv-opt span{display:grid;gap:2px}.olv-opt small{color:var(--mute);font-size:13px}
+.olv-opt:has(input:checked){border-color:var(--g);background:var(--mist)}
 .oc .rowh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 .oc .rowh h3,.oc .rowh b{font:600 16px "Space Grotesk",sans-serif}
 .mv{display:flex;gap:4px;flex-wrap:wrap}
@@ -114,10 +122,18 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
   </div>
   <label>Target group<input id="grp" placeholder="e.g. households"></label>
   <label>Goal (long-term impact)<textarea id="goal"></textarea></label>
-  <label>Outcome levels<select id="olv"><option value="one">Outcomes only</option><option value="two">Long-term and intermediate outcomes</option></select></label>
+  <fieldset class="olv">
+    <legend>Outcome levels</legend>
+    <p class="hint">Choose how your results are structured. You can change this at any time.</p>
+    <div class="olv-opts">
+      <label class="olv-opt"><input type="radio" name="olv-r" value="one"><span><b>Outcomes only</b><small>One level of outcomes, the usual logframe.</small></span></label>
+      <label class="olv-opt"><input type="radio" name="olv-r" value="two"><span><b>Long-term and short-term outcomes</b><small>Short-term (intermediate) outcomes that add up to long-term outcomes.</small></span></label>
+    </div>
+    <select id="olv" hidden aria-hidden="true" tabindex="-1"><option value="one">Outcomes only</option><option value="two">Long-term and short-term outcomes</option></select>
+  </fieldset>
   <div id="ltobox" class="oc" hidden>
     <h3>Long-term outcomes</h3>
-    <p class="hint">The lasting changes your intermediate outcomes add up to.</p>
+    <p class="hint">The lasting changes your short-term (intermediate) outcomes add up to.</p>
     <div id="ltos" class="ltos"></div>
     <button type="button" id="addlto" class="add">+ Add long-term outcome</button>
   </div>

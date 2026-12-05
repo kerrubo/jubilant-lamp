@@ -98,8 +98,9 @@
 .sect{background:var(--card);border-block:1px solid var(--line)}
 .sect .in{display:grid;gap:20px}
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.chips a{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none;font-weight:500}
-.chips a span{color:var(--gd);font-weight:600;white-space:nowrap}
+.chips a{display:grid;gap:6px;align-content:start;min-width:0;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none;font-weight:600;line-height:1.35}
+.chips a:hover{border-color:var(--g)}
+.chips a span{color:var(--gd);font-weight:500;font-size:14px}
 </style>
 <section class="band sect">
   <div class="in">

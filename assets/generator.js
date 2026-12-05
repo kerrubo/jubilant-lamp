@@ -149,6 +149,7 @@ function setForm() {
   if (!LIB[$('#sector').value]) { $('#sector').value = Object.keys(LIB)[0]; P.sector = $('#sector').value; }
   if (!FMT[$('#fmt').value]) { $('#fmt').value = 'std'; P.fmt = 'std'; }
   if ($('#olv').value !== 'one' && $('#olv').value !== 'two') { $('#olv').value = 'one'; P.olv = 'one'; }
+  syncOlv();
   drawStructure(); gen();
 }
 const mv = (act, label) => `<span class="mv"><button type="button" data-act="${act}-up" aria-label="Move ${label} up" title="Move up">↑</button><button type="button" data-act="${act}-down" aria-label="Move ${label} down" title="Move down">↓</button><button type="button" class="x" data-act="${act}-del" aria-label="Remove ${label}">Remove</button></span>`;
@@ -552,9 +553,15 @@ $$('[role=tab]').forEach(b => b.addEventListener('click', () => {
 }));
 
 /* ---------- events ---------- */
+// The outcome-level choice is shown as two radio cards; the hidden #olv select keeps the value.
+function syncOlv() { $$('input[name="olv-r"]').forEach(r => r.checked = r.value === $('#olv').value); }
+$$('input[name="olv-r"]').forEach(r => r.addEventListener('change', e => {
+  e.stopPropagation(); const s = $('#olv'); s.value = r.value; s.dispatchEvent(new Event('input', {bubbles: true}));
+}));
 $('#f').addEventListener('submit', e => e.preventDefault());
 $('#f').addEventListener('input', e => {
   const t = e.target;
+  if (t.name === 'olv-r') return;
   if (!P || t.id === 'plist' || t.id === 'pfile') return;
   const f = t.dataset.f;
   if (f === 'lt') { const l = P.ltos.find(x => x.id === t.closest('[data-lto]').dataset.lto); if (l) l.t = t.value;
@@ -565,6 +572,7 @@ $('#f').addEventListener('input', e => {
   else if (f === 't' || f === 'acts') { const {q} = findOut(t.closest('[data-out]').dataset.out); if (q) q[f] = t.value; }
   else if (t.id === 'fmt' && MODE !== 'toc' && t.value !== 'std' && !LF.paid()) { t.value = P.fmt in FMT && P.fmt !== 'std' ? P.fmt : 'std'; pro('format'); return; }
   else if (t.id === 'olv' || t.id === 'fmt') { P[t.id] = t.value;
+    if (t.id === 'olv') syncOlv();
     if (t.id === 'olv' && t.value === 'two' && !P.ltos.length) { P.ltos.push(LFP.newLto('')); P.ocs.forEach(o => o.lto = P.ltos[0].id); }
     drawStructure(); }
   gen(); touch();
