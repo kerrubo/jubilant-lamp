@@ -1,6 +1,6 @@
 {
-  "name": "Logframe Kenya",
-  "short_name": "Logframe",
+  "name": "LogframeKit",
+  "short_name": "LogframeKit",
   "description": "Build donor-ready logframes with standard indicators.",
   "start_url": "generator.html",
   "scope": "./",

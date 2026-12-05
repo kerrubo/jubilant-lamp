@@ -1,4 +1,4 @@
-# Logframe Kenya website
+# LogframeKit website
 
 A static website: no server and no database. Every file in this folder is served as it is.
 
@@ -18,7 +18,7 @@ A static website: no server and no database. Every file in this folder is served
 ## Before going live
 
 1. Replace `hello@example.com` in `index.html` and `privacy.html` with your real email.
-2. If you choose a different name, search all files for `Logframe Kenya` and replace it.
+2. To change the name, search all files for `LogframeKit` and replace it.
 
 ## Deploy (free), the quick way: Netlify Drop
 
@@ -47,7 +47,7 @@ Every change saved to GitHub goes live automatically. This is the setup to use i
 
 Once the site is on https, open it in Chrome or Edge and click the install icon in the address bar. On a phone, choose "Add to home screen". It opens in its own window and works offline.
 
-When you change any file, raise the version in `sw.js` (`lf-v1` → `lf-v2`) so visitors receive the new copy.
+When you change any file, raise the version in `sw.js` (e.g. `lf-v2` → `lf-v3`) so visitors receive the new copy.
 
 ## Adding indicators
 

@@ -1,6 +1,6 @@
 // Keeps the site working offline once it has been opened.
 // When you change any file, raise the version number so visitors get the new copy.
-const VERSION = 'lf-v1';
+const VERSION = 'lf-v2';
 const FILES = ['./', 'index.html', 'generator.html', 'indicators.html', 'privacy.html',
   'assets/site.css', 'assets/common.js', 'assets/generator.js', 'data/indicators.json',
   'assets/icon-192.png', 'assets/icon-512.png', 'manifest.webmanifest'];
