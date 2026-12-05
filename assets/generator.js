@@ -487,43 +487,43 @@ async function importFile(f) {
     toast(e && e.full ? 'Not imported: this browser\'s storage is full.' : (e && e.message) || 'That file could not be imported.');
   }
 }
-function downloadWord() {
+// Text of a table cell with line breaks kept, even when its tab is hidden.
+function textOf(el) {
+  const c = el.cloneNode(true);
+  c.querySelectorAll('br').forEach(x => x.replaceWith('\n'));
+  c.querySelectorAll('div,p,li').forEach(x => x.append('\n'));
+  return c.textContent.split('\n').map(t => t.replace(/\s+/g, ' ').trim()).filter(Boolean);
+}
+async function buildModel() {
+  await flush();
   const X = fmtX();
-  const metaLine = [P.org, P.loc, P.dur, X.name].map(s => String(s || '').trim()).filter(Boolean).map(esc).join(' · ');
-  const doc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${esc(P.title || 'Logframe')}</title>
-<style>@page WordSection1{size:841.9pt 595.3pt;mso-page-orientation:landscape;margin:54pt}div.WordSection1{page:WordSection1}
-body{font-family:Calibri,Arial,sans-serif;font-size:10pt}h1{font-size:18pt;margin:0 0 4pt}h2{font-size:13pt;margin:16pt 0 6pt}
-table{border-collapse:collapse;width:100%}th{background:#0b0b10;color:#fff;text-align:left;padding:4pt;font-size:9pt}td{border:1px solid #bbb;padding:4pt;vertical-align:top;font-size:9pt}
-tr.goal td{background:#eafaf2}ol{margin:0;padding-left:14pt}p{margin:0 0 6pt}</style></head>
-<body><div class="WordSection1"><h1>${esc(P.title || 'Logframe')}</h1><p>${metaLine}</p>
-<h2>Logframe</h2><table border="1">${cleanTable($('#mx'))}</table>
-<h2>Theory of change</h2>${$('#tocn').innerHTML}
-<h2>Indicator tracking table</h2><table border="1">${cleanTable($('#tt'))}</table>
-${credit() ? '<p style="color:#666;font-size:8pt;margin-top:12pt">Prepared with LogframeKit. Indicators adapted from published frameworks; check against your donor\'s requirements.</p>' : ''}</div></body></html>`;
-  save(new Blob(['﻿', doc], {type:'application/msword'}), slug() + '-logframe.doc');
-  flash('Word file downloaded.');
+  const cellOf = td => {
+    const ol = td.querySelector('ol');
+    if (ol && !td.classList.contains('edited')) return {list: true, items: [...ol.children].map(li => {
+      const s = li.querySelector('.src'), c = li.cloneNode(true); c.querySelectorAll('.src').forEach(x => x.remove());
+      return {t: c.textContent.replace(/\s+/g, ' ').trim(), src: s ? s.textContent.replace(/^\[|\]$/g, '').trim() : ''}; })};
+    return {list: false, items: textOf(td).map(t => ({t}))};
+  };
+  const mx = $('#mx'), tt = $('#tt');
+  let png = null, w = 0, h = 0;
+  try { const svg = TOC.draw(TOCDATA, tocT, tocP, {credit: credit()}); const vb = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/); w = +vb[1]; h = +vb[2]; png = await TOC.png(svg); } catch (e) {}
+  return {
+    title: P.title.trim() || 'Logframe',
+    meta: [P.org, SECT[P.sector], P.loc, P.dur, X.name].map(x => String(x || '').trim()).filter(Boolean).join(' · '),
+    cols: X.cols,
+    rows: [...mx.tBodies[0].rows].map(r => ({cls: r.className, cells: [...r.cells].map(cellOf)})),
+    tt: {cols: [...tt.tHead.rows[0].cells].map(c => c.textContent.trim()), rows: [...tt.tBodies[0].rows].map(r => [...r.cells].map(c => textOf(c).join(' ')))},
+    toc: {png, w, h, statement: $$('#tocn p').map(p => p.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean)},
+    credit: credit(), file: slug() + '-logframe'
+  };
 }
-let xlsxLoading = null;
-function loadXLSX() {
-  if (window.XLSX) return Promise.resolve();
-  return xlsxLoading || (xlsxLoading = new Promise((ok, no) => {
-    const s = document.createElement('script'); s.src = 'assets/vendor/xlsx.full.min.js';
-    s.onload = ok; s.onerror = () => { xlsxLoading = null; no(new Error('load')); }; document.head.appendChild(s);
-  }));
-}
-async function downloadExcel() {
-  flash('Preparing Excel file…');
-  const sheet = t => [...t.rows].map(r => [...r.cells].map(c => c.innerText.replace(/\s*\n\s*/g, '\n').trim()));
-  try {
-    await loadXLSX();
-    const wb = XLSX.utils.book_new();
-    const add = (rows, name, widths) => { const ws = XLSX.utils.aoa_to_sheet(rows); ws['!cols'] = widths.map(w => ({wch: w})); XLSX.utils.book_append_sheet(wb, ws, name); };
-    const lf = sheet($('#mx'));
-    add(lf, 'Logframe', lf[0].map((_, i) => i === 0 ? 22 : i === 1 || i === 2 ? 48 : 26));
-    add(sheet($('#tt')), 'Tracking table', [48, 18, 20, 12, 26, 32, 20, 16]);
-    XLSX.writeFile(wb, slug() + '-logframe.xlsx');
-    flash('Excel file downloaded.');
-  } catch (e) { flash('The Excel file could not be made. Please try again.'); }
+let exporting = false;
+async function runExport(kind, label) {
+  if (exporting) return;
+  exporting = true; flash(`Preparing ${label}…`);
+  try { await LFX[kind](await buildModel()); flash(`${label} downloaded.`); }
+  catch (e) { console.error(e); flash(`The ${label} could not be made. Check your internet connection and try again.`); }
+  finally { exporting = false; }
 }
 let ft; function flash(m) { const el = $('#msg'); if (!el) return toast(m); el.textContent = m; clearTimeout(ft); ft = setTimeout(() => el.textContent = '', 4000); }
 
@@ -575,8 +575,9 @@ on('#pexp', 'click', () => exportProjects(false));
 on('#pexpall', 'click', () => exportProjects(true));
 on('#pimp', 'click', () => $('#pfile').click());
 on('#pfile', 'change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) importFile(f); });
-on('#dlw', 'click', downloadWord);
-on('#dlx', 'click', downloadExcel);
+on('#dlw', 'click', () => runExport('word', 'Word file'));
+on('#dlx', 'click', () => runExport('excel', 'Excel file'));
+on('#dlp', 'click', () => runExport('pdf', 'PDF'));
 on('#cpy', 'click', () => copy('#mx'));
 on('#cpy2', 'click', () => copy('#tt'));
 on('#resetedits', 'click', () => { const snap = snapshot(); P.edits = {}; gen(); touch(); toast('Table edits undone.', restore(snap)); });
