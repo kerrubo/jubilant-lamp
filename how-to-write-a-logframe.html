@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to write a logframe: step-by-step guide with example | LogframeKit</title>
+<meta name="description" content="A plain-language guide to writing a logframe (logical framework): goal, outcomes, outputs, activities, SMART indicators, means of verification and assumptions, with a worked example and common mistakes.">
+<meta property="og:title" content="How to write a logframe: step-by-step guide with example">
+<meta property="og:description" content="Goal, outcomes, outputs, activities, SMART indicators and assumptions, explained with a worked example.">
+<meta property="og:type" content="article">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<meta name="theme-color" content="#00a862">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"How to write a logframe: step-by-step guide with example","author":{"@type":"Organization","name":"LogframeKit"},"publisher":{"@type":"Organization","name":"LogframeKit"},"datePublished":"2026-12-05","inLanguage":"en"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the difference between an output and an outcome?","acceptedAnswer":{"@type":"Answer","text":"An output is something the project delivers and controls, such as 15 water points built or 60 teachers trained. An outcome is the change that follows in people or systems, such as more households using safe water or more children reading at grade level."}},
+{"@type":"Question","name":"How many outcomes should a logframe have?","acceptedAnswer":{"@type":"Answer","text":"Most project logframes have two to four outcomes, each with three to five outputs. More than that usually means the project is trying to do too much or that some outcomes are really outputs."}},
+{"@type":"Question","name":"What is a means of verification?","acceptedAnswer":{"@type":"Answer","text":"The means of verification is where the data for an indicator will come from, such as a household survey, attendance registers, health facility records or a water point functionality audit."}},
+{"@type":"Question","name":"What are assumptions in a logframe?","acceptedAnswer":{"@type":"Answer","text":"Assumptions are conditions outside the project's control that must hold for one level to lead to the next, for example that the security situation allows access to communities or that rainfall stays within the normal range."}}
+]}
+</script>
+<style>
+.head{background:var(--g);color:#04170d}
+.head .in{max-width:880px;display:grid;gap:14px}
+.head h1{font-size:clamp(32px,5vw,50px);line-height:1.05}
+.head p{font-size:18px;max-width:60ch}
+.head .btn{background:#04170d;color:#eafaf2;border-color:#04170d;justify-self:start}
+.toc-nav{border-bottom:1px solid var(--line);display:flex;gap:18px;padding:10px max(5vw,16px);font-size:14px;font-weight:500}
+.toc-nav a{white-space:nowrap;text-decoration:none;flex:none}
+@media(min-width:900px){.toc-nav{position:sticky;top:0;background:var(--bg);z-index:2}}
+article{max-width:880px;margin-inline:auto;display:grid;gap:18px}
+article h2{font-size:clamp(24px,3vw,32px);margin-top:26px;scroll-margin-top:64px}
+article h3{font-size:20px;margin-top:10px}
+article p,article li{max-width:70ch}
+article ul,article ol{margin:0;padding-left:1.3em;display:grid;gap:8px}
+.tip{border-left:4px solid var(--g);background:var(--mist);padding:14px 16px;border-radius:0 10px 10px 0}
+.good{color:var(--gd);font-weight:600}.badx{color:#c03b3b;font-weight:600}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:10px;justify-items:start}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:600;cursor:pointer;min-height:32px}
+details p{margin-top:8px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><i>LK</i>LogframeKit</a>
+  <nav><a href="index.html">Home</a><a href="generator.html">Logframe builder</a><a href="how-to-write-a-logframe.html" aria-current="page">How to write a logframe</a><a href="indicators.html">Indicators</a><a href="index.html#pricing">Pricing</a></nav>
+</header>
+
+<section class="band head">
+  <div class="in">
+    <h1>How to write a logframe, step by step</h1>
+    <p>A logframe (logical framework) shows on one page what your project will do, what will change as a result, how you will measure it, and what has to go right. This guide walks through each part with a worked example.</p>
+    <a class="btn" href="generator.html">Skip ahead: build one now</a>
+  </div>
+</section>
+<nav class="toc-nav scroll" aria-label="On this page"><a href="#what">What it is</a><a href="#levels">The four levels</a><a href="#steps">Eight steps</a><a href="#example">Worked example</a><a href="#outcome-vs-output">Outcome vs output</a><a href="#mistakes">Common mistakes</a><a href="#formats">Donor formats</a><a href="#faq">Questions</a></nav>
+
+<main class="band">
+<article>
+
+<h2 id="what">What a logframe is</h2>
+<p>A logframe is a table. The rows are the levels of your project, from the activities you carry out up to the long-term goal. The columns say how you will know each level has been achieved: indicators, baselines, targets, where the data will come from (means of verification), and the outside conditions you are relying on (assumptions).</p>
+<p>Donors use it to judge whether a project's logic holds together. Project teams use it afterwards as the backbone of their monitoring and evaluation plan, so a good logframe saves work for years.</p>
+
+<h2 id="levels">The four levels</h2>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Level</th><th>Question it answers</th><th>Who controls it</th><th>Example</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Goal</strong> (impact)</td><td>What long-term change will the project contribute to?</td><td>Many actors; the project contributes</td><td>Improved health of households in Nyakach</td></tr>
+    <tr><td><strong>Outcome</strong></td><td>What will change for people or systems because of the project?</td><td>Influenced by the project, not fully controlled</td><td>Increased use of safe drinking water among households</td></tr>
+    <tr><td><strong>Output</strong></td><td>What will the project deliver?</td><td>The project</td><td>15 water points constructed or rehabilitated</td></tr>
+    <tr><td><strong>Activities</strong></td><td>What will the team actually do?</td><td>The project</td><td>Drill and equip 5 boreholes</td></tr>
+  </tbody>
+</table></div>
+<p>Read it from the bottom up as a chain of "if… then…" statements: if we carry out these activities, then we deliver these outputs; if we deliver these outputs, then these outcomes follow; if these outcomes happen, then we contribute to the goal.</p>
+
+<h2 id="steps">Eight steps to a strong logframe</h2>
+
+<h3>1. Start from the problem, not the activities</h3>
+<p>Write down the core problem and its causes and effects (a problem tree). The causes you can address become your outcomes; the effects become your goal. Starting from activities you already like doing is the most common reason logframes fall apart under review.</p>
+
+<h3>2. Write the goal</h3>
+<p>One sentence describing the long-term change, for a specific group, in a specific place. Start with the change: "Reduced…", "Improved…", "Increased…". Your project contributes to the goal; it is not expected to achieve it alone.</p>
+
+<h3>3. Write two to four outcomes</h3>
+<p>Each outcome is a change in behaviour, practice, access, knowledge or conditions that your outputs make likely within the project period. Test each one: could the project realistically influence this in two to five years? If it would take a generation, it belongs at goal level.</p>
+
+<h3>4. List the outputs for each outcome</h3>
+<p>Outputs are the tangible things you deliver: people trained, structures built, systems set up, services provided. Write them as completed results ("Peace committee members trained in mediation"), not as tasks ("Train peace committee members"). Three to five outputs per outcome is typical.</p>
+
+<h3>5. Add the main activities</h3>
+<p>List the key activities that produce each output. Keep it to the main ones; the detailed work plan comes later. Every activity should lead to an output. An activity with no output attached is either unnecessary or a sign that an output is missing.</p>
+
+<h3>6. Choose SMART indicators</h3>
+<p>For each goal, outcome and output, pick one to three indicators that are Specific, Measurable, Achievable, Relevant and Time-bound. Where possible use standard indicators from frameworks donors recognise, such as the SDGs, WHO/UNICEF, or your donor's own list. This makes your results comparable and your proposal more credible.</p>
+<ul>
+  <li><span class="badx">Weak:</span> "Improved hygiene in the community"</li>
+  <li><span class="good">Strong:</span> "% of households with a handwashing facility with soap and water at home, rising from baseline to 60% by the end of year 2"</li>
+</ul>
+<p>Browse 127 standard indicators by sector in the <a href="indicators.html">indicator bank</a>.</p>
+
+<h3>7. Set baselines, targets and means of verification</h3>
+<p>The baseline is the value before the project starts. If you do not yet have it, write "to be set at baseline survey" and plan the survey early. The target is the value you aim for by the end. The means of verification is where the data will come from: a household survey, attendance registers, facility records, or a government system such as DHIS2.</p>
+
+<h3>8. Write the assumptions and test the logic</h3>
+<p>Assumptions are conditions outside your control that must hold for one level to lead to the next: rainfall within the normal range, county officials staying engaged, no major insecurity. Then read the logframe from the bottom up. If an "if… then…" step sounds like a leap, add an output, adjust the outcome, or name the assumption.</p>
+
+<div class="tip"><strong>Tip.</strong> The <a href="generator.html">LogframeKit builder</a> runs a quality check on your wording and writes the "if… then…" theory of change statement for you, so you can see weak links straight away.</div>
+
+<h2 id="example">Worked example: a community water project</h2>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Level</th><th>Narrative</th><th>Indicator</th><th>Target</th><th>Means of verification</th><th>Assumptions</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Goal</strong></td><td>Improved health of households in Nyakach</td><td>% of children under 5 with diarrhoea in the last 2 weeks</td><td>Reduce by 30%</td><td>Household survey</td><td>No major disease outbreak or displacement</td></tr>
+    <tr><td><strong>Outcome 1</strong></td><td>Increased access to safe and reliable water for households</td><td>% of households using at least basic drinking water services</td><td>75%</td><td>Household survey</td><td>Groundwater yield is sufficient</td></tr>
+    <tr><td><strong>Output 1.1</strong></td><td>Water points constructed and rehabilitated</td><td># of water points constructed or rehabilitated</td><td>15</td><td>Completion certificates, photos</td><td>Communities contribute to maintenance</td></tr>
+    <tr><td><strong>Output 1.2</strong></td><td>Water management committees trained</td><td># of committees trained in operation and maintenance</td><td>15</td><td>Training reports, attendance lists</td><td>Committee members stay in post</td></tr>
+    <tr><td><strong>Activities</strong></td><td>Drill and equip 5 boreholes; rehabilitate 10 water points; train committees on maintenance and tariffs</td><td></td><td></td><td>Activity and financial reports</td><td>Funds released on time</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="outcome-vs-output">Outcome vs output: the difference that trips most people up</h2>
+<div class="scroll"><table class="stack">
+  <thead><tr><th></th><th>Output</th><th>Outcome</th></tr></thead>
+  <tbody>
+    <tr><td><strong>What it is</strong></td><td>What the project delivers</td><td>What changes because of it</td></tr>
+    <tr><td><strong>Control</strong></td><td>Fully within the project's control</td><td>Influenced, not controlled</td></tr>
+    <tr><td><strong>Typical wording</strong></td><td>"Teachers trained", "Latrines built"</td><td>"Improved reading", "Increased latrine use"</td></tr>
+    <tr><td><strong>Typical indicator</strong></td><td>Number of people trained or items delivered</td><td>Percentage of people doing something differently</td></tr>
+    <tr><td><strong>When measured</strong></td><td>Monthly or quarterly, from project records</td><td>Yearly or at baseline, midline and endline, from surveys</td></tr>
+  </tbody>
+</table></div>
+<p>A quick test: if you could achieve it just by spending the budget well, it is an output. If it depends on people changing what they do, it is an outcome.</p>
+
+<h2 id="mistakes">Common mistakes and how to fix them</h2>
+<ol>
+  <li><strong>Outcomes written as activities.</strong> "Conduct hygiene training" is an activity. The outcome is the change: "Improved handwashing practices among caregivers".</li>
+  <li><strong>Indicators that are not measurable.</strong> "Improved awareness" cannot be counted. Say what will be measured, in whom, and by when.</li>
+  <li><strong>Unrealistic outcomes for the size of the project.</strong> A one-year, three-village project will not reduce county-wide poverty. Match outcomes to your outputs and budget.</li>
+  <li><strong>Activities with no output.</strong> Every activity should produce a deliverable. If it does not, drop it or add the missing output.</li>
+  <li><strong>No baselines and no plan to get them.</strong> Write "to be set at baseline" and budget for the baseline survey.</li>
+  <li><strong>Means of verification that do not exist.</strong> Name a real source you will have access to, and check it collects the data you need.</li>
+  <li><strong>Logframe and M&amp;E plan that do not match.</strong> Use the same indicator wording, definitions and data sources in both. LogframeKit's tracking table is built from the logframe for this reason.</li>
+</ol>
+
+<h2 id="formats">Different donors, different words</h2>
+<p>The logic is the same everywhere, but the labels change. Always use your donor's own template if they provide one.</p>
+<div class="scroll"><table class="stack">
+  <thead><tr><th>Standard</th><th>EU</th><th>FCDO-style</th><th>US-style results framework</th></tr></thead>
+  <tbody>
+    <tr><td>Goal</td><td>Impact (overall objective)</td><td>Impact</td><td>Goal</td></tr>
+    <tr><td>Outcome</td><td>Outcome (specific objective)</td><td>Outcome</td><td>Intermediate Result (IR)</td></tr>
+    <tr><td>Output</td><td>Output</td><td>Output</td><td>Sub-IR</td></tr>
+    <tr><td>Means of verification</td><td>Sources and means of verification</td><td>Source</td><td>Data source</td></tr>
+  </tbody>
+</table></div>
+<p>The LogframeKit builder can lay out your logframe in each of these formats.</p>
+
+<h2 id="faq">Questions</h2>
+<div>
+  <details><summary>How many outcomes should a logframe have?</summary><p>Usually two to four, each with three to five outputs. More than that often means some outcomes are really outputs, or the project is trying to do too much.</p></details>
+  <details><summary>How many indicators per level?</summary><p>One to three. More indicators mean more data to collect and report. Choose the ones that best show change and that you can afford to measure.</p></details>
+  <details><summary>What if I do not have baseline data?</summary><p>Write "to be set at baseline" and include a baseline survey in your work plan and budget, ideally in the first three months.</p></details>
+  <details><summary>Is a logframe the same as a theory of change?</summary><p>They are related. A theory of change explains why and how change happens, including the assumptions behind it. A logframe summarises the project's part of that change in a table with indicators. Many donors ask for both.</p></details>
+</div>
+
+<div class="cta">
+  <h2 style="margin:0">Build your logframe in minutes</h2>
+  <p class="mute">Describe your project in your own words. LogframeKit matches standard indicators, checks the logic, writes the theory of change, and gives you a Word or Excel file.</p>
+  <a class="btn pri" href="generator.html">Open the logframe builder</a>
+</div>
+</article>
+</main>
+
+<footer class="band foot">
+  <span>© <span id="yr"></span> LogframeKit · Made in Nairobi</span>
+  <span><a href="privacy.html">Privacy</a> · <a href="generator.html">Logframe builder</a> · <a href="indicators.html">Indicators</a></span>
+</footer>
+<script src="assets/common.js"></script>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,53 +1,47 @@
 # LogframeKit website
 
 A static website: no server and no database. Every file in this folder is served as it is.
+Hosted on Netlify from the GitHub repository `kerrubo/jubilant-lamp` (branch `main`): every change pushed to `main` goes live within a minute.
 
 ## What's in the folder
 
 | File | What it is |
 |---|---|
-| `index.html` | Home page: what the tool does, sectors, pricing, questions |
-| `generator.html` + `assets/generator.js` | The logframe builder |
-| `indicators.html` | Public, searchable indicator bank (good for Google search traffic) |
+| `index.html` | Home page: features, sectors, pricing, questions |
+| `generator.html` + `assets/generator.js` | The logframe builder (projects, donor formats, quality check, theory of change, Word and Excel downloads) |
+| `how-to-write-a-logframe.html` | Step-by-step guide, the main page for Google search traffic |
+| `indicators.html` | Searchable indicator bank |
+| `*-indicators.html` | One page per sector, **generated** from `data/indicators.json` by `tools/build_pages.py` (do not edit by hand) |
 | `privacy.html` | Privacy notice |
-| `data/indicators.json` | **The indicator library.** Edit this file to add or change indicators |
-| `assets/site.css` | Colours, fonts and layout shared by every page |
-| `assets/common.js` | Shared helpers |
-| `manifest.webmanifest`, `sw.js`, `assets/icon-*.png` | Let people install the site as a desktop or phone app and use it offline |
+| `data/indicators.json` | **The indicator library.** Edit this file to add or change indicators, then run the build script |
+| `tools/build_pages.py` | Rebuilds the sector pages and `sitemap.xml` |
+| `assets/site.css`, `assets/common.js` | Shared styles and helpers |
+| `assets/vendor/xlsx.full.min.js` | SheetJS 0.18.5 (Apache 2.0 licence), used for Excel downloads |
+| `manifest.webmanifest`, `sw.js`, `assets/icon-*.png` | Desktop/phone app install and offline use |
+| `robots.txt` | Lets search engines crawl the site |
+
+## Builder features
+
+- **My projects:** several projects saved in the browser; duplicate, delete, and "Save to file" / "Open file" to move a project between devices.
+- **Donor formats:** standard logframe, EU logframe matrix, FCDO-style (with milestones), US-style results framework.
+- **Quality check:** flags outcomes written as activities, outputs that read like outcomes, outcomes without outputs, activities without outputs, too many outcomes or outputs, missing goal, location or beneficiaries, repeated statements.
+- **Theory of change:** diagram and "if… then…" statement built from the logframe.
+- **Downloads:** Word (.doc, landscape, includes logframe, theory of change and tracking table) and Excel (.xlsx, two sheets). Cell edits made on screen are included.
+- Opening `generator.html#wash` (or any sector key) starts a new project in that sector.
 
 ## Before going live
 
-1. Replace `hello@example.com` in `index.html` and `privacy.html` with your real email.
-2. To change the name, search all files for `LogframeKit` and replace it.
+1. Replace `hello@example.com` in `index.html` and `privacy.html` with the real contact email.
+2. When the domain is live, set `SITE_URL` in `tools/build_pages.py` and run `python3 tools/build_pages.py` to create `sitemap.xml` and canonical links. Add `Sitemap: https://YOURDOMAIN/sitemap.xml` to `robots.txt`.
+3. Register the domain in Google Search Console and submit the sitemap.
 
-## Deploy (free), the quick way: Netlify Drop
+## Custom domain
 
-1. Go to https://app.netlify.com/drop and create a free account.
-2. Drag this whole folder onto the page.
-3. You get a live link like `https://something.netlify.app` in under a minute.
-4. To update later, drag the folder again from **Deploys → Drag and drop**.
+In Netlify: **Domain management → Add a domain**. Buying through Netlify sets up DNS and https automatically. https is needed for app install to work.
 
-## Deploy, the better way: GitHub + Netlify (or Cloudflare Pages)
+## Releasing changes
 
-Every change saved to GitHub goes live automatically. This is the setup to use if Claude is going to keep editing the site for you.
-
-1. Create a free GitHub account and a new **private** repository, e.g. `logframe-kenya`.
-2. Upload these files to the repository (Add file → Upload files), keeping the folders.
-3. In Netlify: **Add new site → Import an existing project → GitHub**, and pick the repository.
-   Build command: leave empty. Publish directory: `/` (the root).
-4. Every time a change is saved to the repository, Netlify publishes it within a minute.
-
-## Your own domain (.co.ke)
-
-1. Buy the domain from a KENIC-accredited registrar (search "KENIC accredited registrars").
-2. In Netlify: **Domain management → Add a domain**, then follow its instructions to point the domain's DNS to Netlify.
-3. Netlify issues the https certificate for you automatically. https is needed for the desktop app install to work.
-
-## Installing as a desktop app
-
-Once the site is on https, open it in Chrome or Edge and click the install icon in the address bar. On a phone, choose "Add to home screen". It opens in its own window and works offline.
-
-When you change any file, raise the version in `sw.js` (e.g. `lf-v2` → `lf-v3`) so visitors receive the new copy.
+When you change any file, raise `VERSION` in `sw.js` (e.g. `lf-v3` → `lf-v4`) so visitors who installed the app receive the new copy.
 
 ## Adding indicators
 
@@ -70,8 +64,9 @@ Each indicator in `data/indicators.json` looks like this:
 - target: `p` (a percentage), `a` (a fixed number), `r` (a share of beneficiaries, e.g. 0.3), or `tg` (free text such as "Reduce by 30%")
 - `d` disaggregation, `s` data source or tool, `f` collection frequency
 
-## Planned next steps
+After editing, run `python3 tools/build_pages.py` so the sector pages match.
 
-- M-Pesa payments (Safaricom Daraja API). This will need a small serverless function (Netlify Functions) to keep the API keys secret.
-- Word and Excel downloads.
-- Theory of change diagram.
+## Still to do
+
+- M-Pesa payments (Safaricom Daraja API). Needs a Safaricom paybill or till number and Daraja app credentials, and a small Netlify Function to keep the keys secret.
+- Indicator library review and expansion (IASC humanitarian registry, full SDG list).

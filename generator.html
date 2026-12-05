@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free logframe builder with standard indicators | LogframeKit</title>
-<meta name="description" content="Build a logframe with standard indicators, targets, means of verification and assumptions.">
+<meta name="description" content="Build a logframe in minutes: standard indicators, targets, means of verification, assumptions, quality check, theory of change and Word or Excel download. EU, FCDO and US-style formats.">
+<meta property="og:title" content="Free logframe builder | LogframeKit">
+<meta property="og:description" content="Build a donor-ready logframe with standard indicators in minutes.">
+<meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <meta name="theme-color" content="#00a862">
@@ -21,11 +24,14 @@ form{background:var(--card);border:1px solid var(--line);border-radius:14px;padd
 .oc h3{font-size:16px;display:flex;justify-content:space-between;align-items:center}
 .hint{font-size:13px;color:var(--mute);font-weight:400}
 button.x{min-height:36px;padding:0 10px;font-size:13px}
-.out{display:grid;gap:20px}
+.proj{display:grid;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.proj .row button{min-height:38px;padding:0 12px;font-size:14px}
+.out{display:grid;gap:22px}
 .out h1{font-size:clamp(26px,3vw,36px)}
+.out h2{font-size:24px}
 .meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-size:14px;margin-top:6px}
 .msg{font-size:14px;color:var(--gd);font-weight:600}
-td.lv{font-family:"Space Grotesk",sans-serif;font-weight:600;white-space:nowrap}
+td.lv{font-family:"Space Grotesk",sans-serif;font-weight:600}
 tr.goal td{background:var(--mist)}
 tr.oc1 td{background:color-mix(in srgb,var(--mist) 55%,transparent)}
 tr.act td{color:var(--mute)}
@@ -33,20 +39,41 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
 .mx{min-width:1000px}
 @media(max-width:600px){.mx{min-width:0}}
 [contenteditable]:focus{outline:2px solid var(--g);background:var(--bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-radius:0;background:none;min-height:44px;padding:0 14px;font-weight:600;color:var(--mute);box-shadow:inset 0 -3px transparent}
+.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px var(--g)}
+#qbadge:not(:empty){margin-left:4px}
+[role=tabpanel]{display:grid;gap:16px}
+[role=tabpanel][hidden]{display:none}
 </style>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="index.html"><i>LK</i>LogframeKit</a>
-  <nav><a href="index.html">Home</a><a href="generator.html" aria-current="page">Logframe builder</a><a href="indicators.html">Indicator bank</a><a href="index.html#pricing">Pricing</a></nav>
+  <nav><a href="index.html">Home</a><a href="generator.html" aria-current="page">Logframe builder</a><a href="how-to-write-a-logframe.html">How to write a logframe</a><a href="indicators.html">Indicators</a><a href="index.html#pricing">Pricing</a></nav>
 </header>
 
 <main class="band wrap">
 <form id="f" autocomplete="off">
-  <div class="row"><button type="button" id="sample">Load sample</button><button type="button" id="clear">Clear</button></div>
+  <div class="proj">
+    <label>My projects<select id="plist"></select></label>
+    <div class="row">
+      <button type="button" id="pnew">New</button>
+      <button type="button" id="pdup">Duplicate</button>
+      <button type="button" id="pdel">Delete</button>
+      <button type="button" id="pexp">Save to file</button>
+      <button type="button" id="pimp">Open file</button>
+      <input type="file" id="pfile" accept=".json,application/json" hidden>
+    </div>
+    <p class="note" id="pnote">Projects save automatically in this browser.</p>
+  </div>
+  <div class="row"><button type="button" id="sample">Load sample</button><button type="button" id="clear">Clear form</button></div>
   <label>Project title<input id="title"></label>
   <label>Organisation<input id="org"></label>
-  <label>Sector<select id="sector"></select></label>
+  <div class="two">
+    <label>Sector<select id="sector"></select></label>
+    <label>Donor format<select id="fmt"></select></label>
+  </div>
   <div class="two">
     <label>Location<input id="loc" placeholder="e.g. Witu, Lamu"></label>
     <label>Duration<input id="dur" placeholder="e.g. 3 years"></label>
@@ -63,21 +90,71 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
 <section class="out" aria-live="polite">
   <div><h1 id="ptitle">Your logframe</h1><div class="meta" id="meta"></div></div>
   <div class="row">
-    <button class="pri" type="button" id="cpy">Copy logframe</button>
-    <button type="button" id="cpy2">Copy tracking table</button>
+    <button class="pri" type="button" id="dlw">Download Word</button>
+    <button type="button" id="dlx">Download Excel</button>
+    <button type="button" id="cpy">Copy logframe</button>
     <span class="msg" id="msg"></span>
   </div>
-  <p class="note">Click any cell to edit it before you copy. Codes in green show where an indicator comes from; "Common practice" means a widely used indicator with no single owner.</p>
-  <div class="scroll"><table class="mx stack" id="mx"><tbody><tr><td>Loading indicators…</td></tr></tbody></table></div>
-  <h2 style="font-size:24px">Indicator tracking table</h2>
-  <div class="scroll"><table class="stack" id="tt"></table></div>
-  <p class="note">Indicator names are shortened or adapted from their sources. Check each one against your donor's required list and the source's own definition, and set baselines from your baseline survey.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" aria-controls="t-lf" id="b-lf">Logframe</button>
+    <button role="tab" aria-selected="false" aria-controls="t-qc" id="b-qc">Quality check <span id="qbadge"></span></button>
+    <button role="tab" aria-selected="false" aria-controls="t-toc" id="b-toc">Theory of change</button>
+    <button role="tab" aria-selected="false" aria-controls="t-tt" id="b-tt">Tracking table</button>
+  </div>
+
+  <div role="tabpanel" id="t-lf" aria-labelledby="b-lf">
+    <p class="note" id="fmtnote"></p>
+    <div class="scroll"><table class="mx stack" id="mx"><tbody><tr><td>Loading indicators…</td></tr></tbody></table></div>
+    <p class="note">Click any cell to edit it before downloading. Your cell edits are kept until you change the form. Codes in green show each indicator's source.</p>
+  </div>
+
+<style>
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.score b{font:600 46px/1 "Space Grotesk",sans-serif}
+.meter{flex:1 1 220px;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--g)}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.checks li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:10px}
+.checks li::before{content:"";width:12px;height:12px;border-radius:50%;margin-top:5px;background:var(--g)}
+.checks li.warn::before{background:#e0a100}
+.checks li.bad::before{background:#d64545}
+.checks small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+</style>
+  <div role="tabpanel" id="t-qc" aria-labelledby="b-qc" hidden>
+    <div class="score"><b id="qscore">–</b><div class="meter"><i id="qbar" style="width:0"></i></div></div>
+    <ul class="checks" id="qlist"></ul>
+  </div>
+
+<style>
+.toc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative}
+.toc h3{font-size:14px;color:var(--mute);font-family:Inter,sans-serif;font-weight:600;margin-bottom:8px}
+.toc .col{display:grid;gap:10px;align-content:start;position:relative}
+.toc .col+.col::before{content:"→";position:absolute;left:-22px;top:28px;color:var(--gd);font-weight:700}
+.toc .box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;background:var(--bg)}
+.toc .col:nth-child(3) .box{background:color-mix(in srgb,var(--mist) 60%,transparent);border-color:color-mix(in srgb,var(--g) 40%,var(--line))}
+.toc .col:nth-child(4) .box{background:var(--g);color:#04170d;border-color:var(--g);font-weight:600}
+.toc .box span{display:block;font-size:12px;font-weight:600;color:var(--gd);margin-bottom:2px}
+.toc .col:nth-child(4) .box span{color:#04170d}
+@media(max-width:760px){.toc{grid-template-columns:minmax(0,1fr);gap:26px}.toc .col+.col::before{content:"↓";left:0;top:-22px}}
+.tocn{display:grid;gap:10px;max-width:80ch}
+</style>
+  <div role="tabpanel" id="t-toc" aria-labelledby="b-toc" hidden>
+    <div class="toc" id="toc"></div>
+    <h2>Theory of change statement</h2>
+    <div class="tocn" id="tocn"></div>
+  </div>
+
+  <div role="tabpanel" id="t-tt" aria-labelledby="b-tt" hidden>
+    <div class="scroll"><table class="stack" id="tt"></table></div>
+    <div class="row"><button type="button" id="cpy2">Copy tracking table</button></div>
+  </div>
+  <p class="note">Indicator names are shortened or adapted from their sources, and donor formats follow common layouts. Check against your donor's own template and required indicators, and set baselines from your baseline survey.</p>
 </section>
 </main>
 
 <footer class="band foot">
   <span>© <span id="yr"></span> LogframeKit · Made in Nairobi</span>
-  <span><a href="privacy.html">Privacy</a> · <a href="indicators.html">Indicator bank</a></span>
+  <span><a href="privacy.html">Privacy</a> · <a href="how-to-write-a-logframe.html">How to write a logframe</a> · <a href="indicators.html">Indicators</a></span>
 </footer>
 
 <script src="assets/common.js"></script>
