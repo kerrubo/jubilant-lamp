@@ -24,6 +24,7 @@ Hosted on Netlify from the GitHub repository `kerrubo/jubilant-lamp` (branch `ma
 ## Builder features
 
 - **My projects:** several projects saved in the browser; duplicate, delete, and "Save to file" / "Open file" to move a project between devices.
+- **Outcome levels:** "Outcomes only", or "Long-term and intermediate outcomes" (list long-term outcomes, then link each intermediate outcome to one with "Contributes to"). Numbering becomes Long-term outcome 1 → Intermediate outcome 1.1 → Output 1.1.1. Each donor format has its own names for the extra level (e.g. US-style: IR → Sub-IR → Output).
 - **Donor formats:** standard logframe, EU logframe matrix, FCDO-style (with milestones), US-style results framework.
 - **Quality check:** flags outcomes written as activities, outputs that read like outcomes, outcomes without outputs, activities without outputs, too many outcomes or outputs, missing goal, location or beneficiaries, repeated statements.
 - **Theory of change:** four drawn templates (results chain, outcome tree, logic model, staircase pathway) in four colour schemes (LogframeKit green, donor blue, warm earth, black and white for printing), downloadable as PNG or SVG (`assets/toc.js`), plus an "if… then…" statement.
@@ -42,7 +43,7 @@ In Netlify: **Domain management → Add a domain**. Buying through Netlify sets 
 
 ## Releasing changes
 
-When you change any file, raise `VERSION` in `sw.js` (e.g. `lf-v4` → `lf-v5`) so visitors who installed the app receive the new copy.
+When you change any file, raise `VERSION` in `sw.js` (e.g. `lf-v5` → `lf-v6`) so visitors who installed the app receive the new copy.
 
 ## Adding indicators
 

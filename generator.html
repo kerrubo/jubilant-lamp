@@ -34,7 +34,9 @@ button.x{min-height:36px;padding:0 10px;font-size:13px}
 td.lv{font-family:"Space Grotesk",sans-serif;font-weight:600}
 tr.goal td{background:var(--mist)}
 tr.oc1 td{background:color-mix(in srgb,var(--mist) 55%,transparent)}
+tr.io td{background:color-mix(in srgb,var(--mist) 25%,transparent)}
 tr.act td{color:var(--mute)}
+#ltobox[hidden]{display:none}
 td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
 .mx{min-width:1000px}
 @media(max-width:600px){.mx{min-width:0}}
@@ -83,6 +85,10 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
     <label>Beneficiaries<input id="ben" type="number" min="1" inputmode="numeric"></label>
   </div>
   <label>Goal (long-term impact)<textarea id="goal"></textarea></label>
+  <label>Outcome levels<select id="olv"><option value="one">Outcomes only</option><option value="two">Long-term and intermediate outcomes</option></select></label>
+  <div id="ltobox" class="oc" hidden>
+    <label>Long-term outcomes <span class="hint">one per line: the lasting changes your intermediate outcomes add up to</span><textarea id="lto"></textarea></label>
+  </div>
   <div id="ocs" style="display:grid;gap:12px"></div>
   <button type="button" id="addoc">+ Add outcome</button>
 </form>

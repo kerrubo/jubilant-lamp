@@ -3,22 +3,22 @@
 {
 const $ = s => document.querySelector(s);
 const esc = LF.esc, CP = LF.CP;
-const F = ['title','org','sector','fmt','loc','dur','grp','ben','goal'];
+const F = ['title','org','sector','fmt','loc','dur','grp','ben','goal','olv','lto'];
 let SECT = {}, LIB = {}, ocs = [], M = [], TT = [], cur = null;
 $('#yr').textContent = new Date().getFullYear();
 
 // Donor formats: level names and column headings follow common layouts.
 const FMT = {
-  std:  {name:'Standard logframe', lv:['Goal','Outcome','Output','Activities'],
+  std:  {name:'Standard logframe', lv:['Goal','Outcome','Output','Activities'], lv2:['Goal','Long-term outcome','Intermediate outcome','Output','Activities'],
          cols:['Level','Narrative summary','Indicators','Baseline','Target','Means of verification','Assumptions'],
          note:'Standard four-level logframe used by most NGOs and many donors.'},
-  eu:   {name:'EU logframe matrix', lv:['Impact (overall objective)','Outcome (specific objective)','Output','Activities'],
+  eu:   {name:'EU logframe matrix', lv:['Impact (overall objective)','Outcome (specific objective)','Output','Activities'], lv2:['Impact (overall objective)','Long-term outcome (specific objective)','Intermediate outcome','Output','Activities'],
          cols:['Level','Results chain','Indicators','Baseline (value and year)','Target (value and year)','Sources and means of verification','Assumptions'],
          note:'Follows the EU logframe matrix layout: overall objective, specific objectives, outputs. Add reference years to baselines and targets.'},
-  fcdo: {name:'FCDO-style logframe', lv:['Impact','Outcome','Output','Activities'], ms:true,
+  fcdo: {name:'FCDO-style logframe', lv:['Impact','Outcome','Output','Activities'], lv2:['Impact','Outcome','Intermediate outcome','Output','Activities'], ms:true,
          cols:['Level','Narrative','Indicators','Baseline','Milestone (mid-term)','Target','Source','Assumptions'],
          note:'FCDO-style logframes add milestones between baseline and target. Mid-term milestones are set at half the target as a starting point.'},
-  us:   {name:'US-style results framework', lv:['Goal','Intermediate Result (IR)','Sub-IR','Illustrative activities'],
+  us:   {name:'US-style results framework', lv:['Goal','Intermediate Result (IR)','Sub-IR','Illustrative activities'], lv2:['Goal','Intermediate Result (IR)','Sub-IR','Output','Illustrative activities'],
          cols:['Level','Result statement','Indicators','Baseline','Target','Data source','Assumptions'],
          note:'US-style results framework: goal, intermediate results and sub-intermediate results. Use the funder\'s standard indicators where they apply.'}
 };
@@ -27,7 +27,7 @@ const SAMPLE = {title:'Amani Witu Peace Project',org:'Sample Community Organisat
   goal:'Reduced inter-communal violence and stronger social cohesion among communities in Witu',
   ocs:[{o:'Improved trust and collaboration between farming and pastoralist communities',p:'Inter-community dialogue forums and joint cultural and sports events held\nNatural resource management committees formed with representation from all groups',a:'Hold monthly inter-community dialogue forums\nOrganise joint peace tournaments and cultural days\nForm and train grazing and water resource committees'},
        {o:'Strengthened local structures to prevent and resolve disputes',p:'Peace committee members trained in mediation\nCommunity early warning system set up',a:'Train peace committee members in mediation and do-no-harm\nSet up early warning focal points and an SMS reporting line\nHold quarterly review meetings with the county security committee'}]};
-const BLANK = () => ({title:'',org:'',sector:'wash',fmt:'std',loc:'',dur:'',grp:'',ben:'',goal:'',ocs:[{o:'',p:'',a:''}]});
+const BLANK = () => ({title:'',org:'',sector:'wash',fmt:'std',loc:'',dur:'',grp:'',ben:'',goal:'',olv:'one',lto:'',ocs:[{o:'',p:'',a:'',l:'0'}]});
 
 /* ---------- saved projects (this browser) ---------- */
 const store = {
@@ -61,18 +61,44 @@ function createProject(data) {
 }
 
 /* ---------- form ---------- */
-function ocHTML(i, v) {
-  return `<div class="oc" data-i="${i}"><h3>Outcome ${i+1} <button type="button" class="x" data-del="${i}" aria-label="Remove outcome ${i+1}">Remove</button></h3>
-  <label>Outcome statement <span class="hint">the change you expect</span><textarea data-k="o">${esc(v.o)}</textarea></label>
+const two = () => $('#olv').value === 'two';
+const fmtX = () => FMT[$('#fmt').value] || FMT.std;
+// Level names for the current format and outcome mode.
+function LVs() {
+  const X = fmtX();
+  return two() ? {g: X.lv2[0], lto: X.lv2[1], oc: X.lv2[2], out: X.lv2[3], act: X.lv2[4]} : {g: X.lv[0], oc: X.lv[1], out: X.lv[2], act: X.lv[3]};
+}
+// Groups intermediate outcomes under long-term outcomes; returns [{t, ios:[index]}].
+function groups(ltoText) {
+  const ltos = lines(ltoText ?? $('#lto').value);
+  const gs = (ltos.length ? ltos : ['']).map(t => ({t, ios: []}));
+  ocs.forEach((o, i) => { let k = parseInt(o.l); if (!(k >= 0 && k < gs.length)) k = 0; gs[k].ios.push(i); });
+  return gs;
+}
+// Number for each outcome: "2" (one level) or "1.2" (two levels).
+function ocNums() {
+  if (!two()) return ocs.map((_, i) => String(i + 1));
+  const n = []; groups().forEach((g, k) => g.ios.forEach((i, m) => n[i] = `${k+1}.${m+1}`)); return n;
+}
+function ocHTML(i, v, num, LV, ltos) {
+  const link = two() ? `<label>Contributes to<select data-k="l">${(ltos.length ? ltos : ['Add long-term outcomes above']).map((t, k) => `<option value="${k}"${String(k) === String(v.l ?? '0') ? ' selected' : ''}>${esc(LV.lto)} ${k+1}${ltos.length ? ': ' + esc(t.length > 50 ? t.slice(0, 50) + '…' : t) : ''}</option>`).join('')}</select></label>` : '';
+  return `<div class="oc" data-i="${i}"><h3>${esc(LV.oc)} ${num} <button type="button" class="x" data-del="${i}" aria-label="Remove ${esc(LV.oc)} ${num}">Remove</button></h3>
+  ${link}<label>${two() ? 'Intermediate outcome' : 'Outcome'} statement <span class="hint">the change you expect</span><textarea data-k="o">${esc(v.o)}</textarea></label>
   <label>Outputs <span class="hint">one per line, what you will deliver</span><textarea data-k="p">${esc(v.p)}</textarea></label>
   <label>Key activities <span class="hint">one per line</span><textarea data-k="a">${esc(v.a)}</textarea></label></div>`;
 }
-function drawOcs() { $('#ocs').innerHTML = ocs.map((v, i) => ocHTML(i, v)).join(''); }
+function drawOcs() {
+  $('#ltobox').hidden = !two();
+  const LV = LVs(), nums = ocNums(), ltos = lines($('#lto').value);
+  $('#ocs').innerHTML = ocs.map((v, i) => ocHTML(i, v, nums[i], LV, ltos)).join('');
+  $('#addoc').textContent = '+ Add ' + (two() ? 'intermediate outcome' : 'outcome');
+}
 function setForm(d) {
   F.forEach(k => $('#'+k).value = d[k] ?? '');
   if (!LIB[$('#sector').value]) $('#sector').value = Object.keys(LIB)[0];
   if (!FMT[$('#fmt').value]) $('#fmt').value = 'std';
-  ocs = (d.ocs && d.ocs.length ? d.ocs : [{o:'',p:'',a:''}]).map(x => ({o:x.o||'', p:x.p||'', a:x.a||''}));
+  if (!$('#olv').value) $('#olv').value = 'one';
+  ocs = (d.ocs && d.ocs.length ? d.ocs : [{o:'',p:'',a:''}]).map(x => ({o:x.o||'', p:x.p||'', a:x.a||'', l: x.l ?? '0'}));
   drawOcs(); gen();
 }
 function read() { const d = {}; F.forEach(k => d[k] = $('#'+k).value.trim()); d.ocs = ocs.map(x => ({...x})); return d; }
@@ -101,15 +127,22 @@ function gen() {
   const ind = (it, lv) => { const o = {t: fill(it.t), src: it.src, b: base(it), m: mil(it), tg: tgt(it), s: it.s};
     TT.push({t: o.t, lv, src: it.src, u: it.u === '%' ? 'Percentage' : 'Number', d: it.d, f: it.f, s: it.s}); return o; };
   M = []; TT = [];
-  M.push({lv: X.lv[0], cls:'goal', n: d.goal || 'Add your goal statement', I: pick(L.goal, d.goal, 2, new Set()).map(x => ind(x, X.lv[0])), a: 'Political and security situation in ' + l + ' remains stable'});
+  const LV = LVs(), nums = ocNums();
+  M.push({lv: LV.g, cls:'goal', n: d.goal || 'Add your goal statement', I: pick(L.goal, d.goal, 2, new Set()).map(x => ind(x, LV.g)), a: 'Political and security situation in ' + l + ' remains stable'});
   const uo = new Set(), up = new Set();
-  ocs.forEach((oc, i) => {
-    const ot = oc.o || '', n = i + 1, ol = `${X.lv[1]} ${n}`;
-    M.push({lv: ol, cls:'oc1', n: ot || 'Add outcome statement', I: pick(L.outcome, ot, 2, uo).map(x => ind(x, ol)), a: L.assume[i % L.assume.length]});
-    lines(oc.p).forEach((p, j) => { const pl = `${X.lv[2]} ${n}.${j+1}`;
+  const ocRows = (i, nInd) => {
+    const oc = ocs[i], ot = oc.o || '', n = nums[i], ol = `${LV.oc} ${n}`;
+    M.push({lv: ol, cls: two() ? 'io' : 'oc1', n: ot || 'Add outcome statement', I: pick(L.outcome, ot, nInd, uo).map(x => ind(x, ol)), a: L.assume[i % L.assume.length]});
+    lines(oc.p).forEach((p, j) => { const pl = `${LV.out} ${n}.${j+1}`;
       M.push({lv: pl, cls:'', n: p, I: pick(L.output, p + ' ' + ot, 1, up).map(x => ind(x, pl)), a: `${g[0].toUpperCase() + g.slice(1)} take part actively in project activities`}); });
     const acts = lines(oc.a);
-    if (acts.length) M.push({lv: `${X.lv[3]} ${n}`, cls:'act', n: acts.map((a, k) => `${n}.${k+1} ${a}`), I: [], mov: 'Activity reports, attendance registers, photos, financial records', a: 'Funds are released on time and local leaders support the project'});
+    if (acts.length) M.push({lv: `${LV.act} ${n}`, cls:'act', n: acts.map((a, k) => `${n}.${k+1} ${a}`), I: [], mov: 'Activity reports, attendance registers, photos, financial records', a: 'Funds are released on time and local leaders support the project'});
+  };
+  if (!two()) ocs.forEach((_, i) => ocRows(i, 2));
+  else groups(d.lto).forEach((gp, k) => {
+    const ll = `${LV.lto} ${k+1}`;
+    M.push({lv: ll, cls:'oc1', n: gp.t || 'Add long-term outcome', I: pick(L.outcome, gp.t + ' ' + gp.ios.map(i => ocs[i].o).join(' '), 2, uo).map(x => ind(x, ll)), a: L.assume[(k + 1) % L.assume.length]});
+    gp.ios.forEach(i => ocRows(i, 1));
   });
   render(d, X); check(d); toc(d, X);
 }
@@ -138,22 +171,34 @@ function check(d) {
   else if (ACT.test(d.goal)) push('bad', 'The goal describes an activity', 'A goal is a long-term change, not something you do. Start with the change, e.g. "Reduced…", "Improved…".');
   if (!d.loc) push('warn', 'Add the project location', 'Indicators and the goal read better when they name the place.');
   if (!d.ben) push('warn', 'Add the number of beneficiaries', 'Output targets are calculated from it. Without it, count targets are placeholders.');
+  const LV = LVs(), nums = ocNums(), T = two();
   const filled = ocs.filter(o => o.o.trim());
-  if (!filled.length) push('bad', 'Add at least one outcome', 'Outcomes are the changes in people or systems that your outputs lead to.');
-  if (ocs.length > 4) push('warn', `You have ${ocs.length} outcomes`, 'Most donors expect two to four outcomes. Consider merging related ones.');
+  if (!filled.length) push('bad', `Add at least one ${T ? 'intermediate outcome' : 'outcome'}`, 'Outcomes are the changes in people or systems that your outputs lead to.');
+  if (!T && ocs.length > 4) push('warn', `You have ${ocs.length} outcomes`, 'Most donors expect two to four outcomes. Consider merging related ones.');
+  if (T) {
+    const ltos = lines(d.lto), gs = groups(d.lto);
+    if (!ltos.length) push('bad', 'Add long-term outcomes', 'List the lasting changes (one per line) that your intermediate outcomes add up to, then link each intermediate outcome to one of them.');
+    if (ltos.length > 4) push('warn', `You have ${ltos.length} long-term outcomes`, 'Two to four long-term outcomes is usual. Consider merging related ones.');
+    ltos.forEach((t, k) => {
+      if (ACT.test(t)) push('bad', `${LV.lto} ${k+1} reads like an activity`, 'Long-term outcomes are lasting changes, e.g. "Sustained reduction in…", "Improved…".');
+      if (!gs[k].ios.length) push('warn', `${LV.lto} ${k+1} has no intermediate outcomes`, 'Link at least one intermediate outcome to it with "Contributes to", or remove it.');
+      if (d.goal && t.toLowerCase() === d.goal.toLowerCase()) push('bad', `${LV.lto} ${k+1} repeats the goal`, 'The goal is the wider change; long-term outcomes are what your project achieves towards it.');
+    });
+    if (ltos.length && filled.length && filled.length < ltos.length) push('warn', 'Fewer intermediate than long-term outcomes', 'Each long-term outcome usually needs one or more intermediate outcomes that lead to it.');
+  }
   const seen = new Set();
   ocs.forEach((o, i) => {
-    const n = i + 1, ot = o.o.trim(), ps = lines(o.p), as = lines(o.a);
-    if (!ot) { if (ps.length || as.length) push('bad', `Outcome ${n} has no statement`, 'Write the change this group of outputs will bring about.'); return; }
-    if (ACT.test(ot)) push('bad', `Outcome ${n} reads like an activity`, `"${ot.slice(0, 60)}…" describes what you will do. Describe the change instead, e.g. "Increased…", "Improved…".`);
-    if (VAGUE.test(ot)) push('warn', `Outcome ${n} uses vague words`, 'Avoid "etc." and "various". Name exactly what changes.');
-    if (!ps.length) push('bad', `Outcome ${n} has no outputs`, 'List what the project will deliver (trainings held, water points built) that leads to this outcome.');
-    if (ps.length > 5) push('warn', `Outcome ${n} has ${ps.length} outputs`, 'Three to five outputs per outcome keeps a logframe readable.');
-    if (ps.length && !as.length) push('warn', `Outcome ${n} has no activities`, 'Add the main activities that will produce its outputs.');
-    if (!ps.length && as.length) push('bad', `Outcome ${n}: activities are not linked to any output`, 'Each activity should produce an output. Add the outputs these activities deliver.');
+    const n = nums[i], ot = o.o.trim(), ps = lines(o.p), as = lines(o.a);
+    if (!ot) { if (ps.length || as.length) push('bad', `${LV.oc} ${n} has no statement`, 'Write the change this group of outputs will bring about.'); return; }
+    if (ACT.test(ot)) push('bad', `${LV.oc} ${n} reads like an activity`, `"${ot.slice(0, 60)}…" describes what you will do. Describe the change instead, e.g. "Increased…", "Improved…".`);
+    if (VAGUE.test(ot)) push('warn', `${LV.oc} ${n} uses vague words`, 'Avoid "etc." and "various". Name exactly what changes.');
+    if (!ps.length) push('bad', `${LV.oc} ${n} has no outputs`, 'List what the project will deliver (trainings held, water points built) that leads to this outcome.');
+    if (ps.length > 5) push('warn', `${LV.oc} ${n} has ${ps.length} outputs`, 'Three to five outputs per outcome keeps a logframe readable.');
+    if (ps.length && !as.length) push('warn', `${LV.oc} ${n} has no activities`, 'Add the main activities that will produce its outputs.');
+    if (!ps.length && as.length) push('bad', `${LV.oc} ${n}: activities are not linked to any output`, 'Each activity should produce an output. Add the outputs these activities deliver.');
     ps.forEach((p, j) => {
-      if (ACT.test(p)) push('warn', `Output ${n}.${j+1} reads like an activity`, `Write outputs as things delivered, e.g. "Water points constructed" rather than "Construct water points".`);
-      if (CHANGE.test(p)) push('warn', `Output ${n}.${j+1} reads like an outcome`, `"${p.slice(0, 50)}" describes a change. Outputs are what you deliver; changes belong at outcome level.`);
+      if (ACT.test(p)) push('warn', `${LV.out} ${n}.${j+1} reads like an activity`, `Write outputs as things delivered, e.g. "Water points constructed" rather than "Construct water points".`);
+      if (CHANGE.test(p)) push('warn', `${LV.out} ${n}.${j+1} reads like an outcome`, `"${p.slice(0, 50)}" describes a change. Outputs are what you deliver; changes belong at outcome level.`);
     });
     [ot, ...ps].forEach(s => { const k = s.toLowerCase(); if (seen.has(k)) push('warn', 'Repeated statement', `"${s.slice(0, 60)}" appears more than once.`); seen.add(k); });
   });
@@ -162,7 +207,7 @@ function check(d) {
   const score = Math.max(0, 100 - bad * 15 - warn * 6);
   if (!out.length) push('ok', 'No problems found', 'The logic reads well. Check the indicators against your donor\'s required list before submitting.');
   const nOut = ocs.reduce((a, o) => a + lines(o.p).length, 0);
-  push('ok', `${filled.length} outcome${filled.length === 1 ? '' : 's'}, ${nOut} output${nOut === 1 ? '' : 's'}, ${TT.length} indicators`, 'Each outcome and output has standard indicators with baselines, targets and means of verification.');
+  push('ok', `${T ? lines(d.lto).length + ' long-term, ' + filled.length + ' intermediate outcome' + (filled.length === 1 ? '' : 's') : filled.length + ' outcome' + (filled.length === 1 ? '' : 's')}, ${nOut} output${nOut === 1 ? '' : 's'}, ${TT.length} indicators`, 'Each outcome and output has standard indicators with baselines, targets and means of verification.');
   $('#qscore').textContent = score;
   $('#qbar').style.width = score + '%';
   $('#qbadge').textContent = bad + warn ? `(${bad + warn})` : '';
@@ -173,18 +218,29 @@ function check(d) {
 const lc = s => s ? s[0].toLowerCase() + s.slice(1) : s;
 const list = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 function toc(d, X) {
-  const L = LIB[d.sector] || Object.values(LIB)[0], g = d.grp || 'target households';
-  TOCDATA = {title: d.title, goal: d.goal, labels: X.lv,
+  const L = LIB[d.sector] || Object.values(LIB)[0], g = d.grp || 'target households', LV = LVs(), nums = ocNums(), T = two();
+  const gs = T ? groups(d.lto) : [];
+  const order = T ? gs.flatMap(gp => gp.ios) : ocs.map((_, i) => i);
+  const ocData = order.map(i => { const o = ocs[i], n = nums[i];
+    return {label: `${LV.oc} ${n}`, text: o.o.trim() || 'Add outcome statement', assume: L.assume[i % L.assume.length],
+      outs: lines(o.p).map((p, j) => ({label: `${LV.out} ${n}.${j+1}`, text: p})),
+      acts: lines(o.a).map((a, k) => ({label: `${n}.${k+1}`, text: a}))}; });
+  let pos = 0;
+  TOCDATA = {title: d.title, goal: d.goal, labels: [LV.g, LV.lto || LV.oc, LV.oc, LV.out],
     assume: {act: 'Funds are released on time and local leaders support the project', out: `${g[0].toUpperCase() + g.slice(1)} take part actively in project activities`, goal: 'Political and security situation in ' + (d.loc || 'the project area') + ' remains stable'},
-    ocs: ocs.map((o, i) => ({label: `${X.lv[1]} ${i+1}`, text: o.o.trim() || 'Add outcome statement', assume: L.assume[i % L.assume.length],
-      outs: lines(o.p).map((p, j) => ({label: `${X.lv[2]} ${i+1}.${j+1}`, text: p})),
-      acts: lines(o.a).map((a, k) => ({label: `${i+1}.${k+1}`, text: a}))}))};
+    ocs: ocData,
+    ltos: gs.map((gp, k) => { const r = {label: `${LV.lto} ${k+1}`, text: gp.t || 'Add long-term outcome', assume: L.assume[(k + 1) % L.assume.length], ios: gp.ios.map(() => pos++)}; return r; })};
   drawToc();
-  const st = ocs.filter(o => o.o.trim()).map((o, i) => {
-    const ps = lines(o.p).map(lc), as = lines(o.a).map(lc);
-    return `<p><strong>${esc(X.lv[1])} ${i+1}.</strong> If we ${esc(list(as) || 'carry out the planned activities')}, then ${esc(list(ps) || 'the planned outputs will be delivered')}. If these outputs are delivered, then we expect ${esc(lc(o.o.trim()))}, provided that ${esc(lc(L.assume[i % L.assume.length]))}.</p>`;
+  const para = (o, i, n) => { const ps = lines(o.p).map(lc), as = lines(o.a).map(lc);
+    return `<p><strong>${esc(LV.oc)} ${esc(n)}.</strong> If we ${esc(list(as) || 'carry out the planned activities')}, then ${esc(list(ps) || 'the planned outputs will be delivered')}. If these outputs are delivered, then we expect ${esc(lc(o.o.trim()))}, provided that ${esc(lc(L.assume[i % L.assume.length]))}.</p>`; };
+  const st = [];
+  if (!T) ocs.forEach((o, i) => { if (o.o.trim()) st.push(para(o, i, nums[i])); });
+  else gs.forEach((gp, k) => {
+    gp.ios.forEach(i => { if (ocs[i].o.trim()) st.push(para(ocs[i], i, nums[i])); });
+    const ios = gp.ios.map(i => lc(ocs[i].o.trim())).filter(Boolean);
+    if (gp.t && ios.length) st.push(`<p><strong>${esc(LV.lto)} ${k+1}.</strong> If ${esc(list(ios))} ${ios.length > 1 ? 'are' : 'is'} achieved, then over time we expect ${esc(lc(gp.t))}, provided that ${esc(lc(L.assume[(k + 1) % L.assume.length]))}.</p>`);
   });
-  if (d.goal) st.push(`<p><strong>Overall.</strong> If these outcomes are achieved, they will contribute to ${esc(lc(d.goal))}.</p>`);
+  if (d.goal) st.push(`<p><strong>Overall.</strong> If these ${T ? 'long-term outcomes' : 'outcomes'} are achieved, they will contribute to ${esc(lc(d.goal))}.</p>`);
   $('#tocn').innerHTML = st.join('') || '<p class="mute">Add outcomes, outputs and activities to see the theory of change.</p>';
 }
 
@@ -291,11 +347,17 @@ document.querySelectorAll('[role=tab]').forEach(b => b.addEventListener('click',
 }));
 
 /* ---------- events ---------- */
-$('#f').addEventListener('input', e => { const box = e.target.closest('.oc'); if (box && e.target.dataset.k) ocs[+box.dataset.i][e.target.dataset.k] = e.target.value; if (e.target.id !== 'plist') gen(); });
-$('#f').addEventListener('change', e => { if (e.target.id === 'plist') openProject(e.target.value); else if (e.target.id !== 'pfile') gen(); });
+$('#f').addEventListener('input', e => {
+  const t = e.target, box = t.closest('.oc[data-i]');
+  if (box && t.dataset.k) ocs[+box.dataset.i][t.dataset.k] = t.value;
+  if (t.id === 'plist' || t.id === 'pfile') return;
+  if (t.id === 'olv' || t.id === 'fmt' || t.id === 'lto' || t.dataset.k === 'l') drawOcs();
+  gen();
+});
+$('#f').addEventListener('change', e => { if (e.target.id === 'plist') openProject(e.target.value); });
 $('#f').addEventListener('submit', e => e.preventDefault());
 $('#ocs').addEventListener('click', e => { const i = e.target.dataset.del; if (i !== undefined) { ocs.splice(+i, 1); if (!ocs.length) ocs.push({o:'',p:'',a:''}); drawOcs(); gen(); } });
-$('#addoc').addEventListener('click', () => { ocs.push({o:'',p:'',a:''}); drawOcs(); gen(); });
+$('#addoc').addEventListener('click', () => { ocs.push({o:'',p:'',a:'',l: String(Math.max(0, lines($('#lto').value).length - 1))}); drawOcs(); gen(); });
 $('#sample').addEventListener('click', () => setForm(SAMPLE));
 $('#clear').addEventListener('click', () => setForm({...BLANK(), sector: $('#sector').value, fmt: $('#fmt').value}));
 $('#pnew').addEventListener('click', () => createProject({...BLANK(), sector: $('#sector').value}));
