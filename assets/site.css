@@ -1,0 +1,44 @@
+/* Shared styles for every page.
+   VOICE: calm, professional tool for CBO and NGO staff
+   IDEA: the logframe annex of a donor proposal
+   COLOUR and TYPE: white, ink, signal green; Space Grotesk headings, Inter body */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e8f3ec);--mute:light-dark(#5b5f66,#9fb3a7);--line:light-dark(#dfe3e1,#1f3328);--g:#00a862;--gd:light-dark(#00824c,#3ccf8e);--mist:light-dark(#eafaf2,#0d2419);--card:light-dark(#f7f9f8,#0b1c13)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--gd)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.scroll{overflow-x:auto}
+.mute{color:var(--mute)}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* site header and footer */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+.brand{font:600 19px "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand i{width:22px;height:22px;border-radius:5px;background:var(--g);display:inline-grid;place-items:center;font-style:normal;color:#04170d;font-size:13px}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;font-weight:500}
+.top nav a{color:var(--ink);text-decoration:none;padding:6px 0}
+.top nav a[aria-current]{color:var(--gd);box-shadow:inset 0 -2px var(--g)}
+.foot{border-top:1px solid var(--line);font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+.foot a{color:var(--mute)}
+
+/* controls */
+label{display:grid;gap:4px;font-size:14px;font-weight:500}
+input,select,textarea{font:16px/1.4 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%}
+textarea{resize:vertical;min-height:70px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--g);outline-offset:1px}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.pri{background:var(--g);border-color:var(--g);color:#04170d}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* tables */
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+th{background:var(--ink);color:var(--bg);text-align:left;font-weight:600;padding:9px 10px;font-size:13px}
+td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+.src{display:inline-block;font-size:12px;font-weight:600;color:var(--gd);white-space:nowrap}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}}

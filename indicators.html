@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indicator bank</title>
+<meta name="description" content="Searchable bank of standard M&E indicators for Kenya: SDG, WHO/UNICEF, World Vision, US foreign assistance, CRS social cohesion and KIPPRA indicators across WASH, education, health, livelihoods, peacebuilding, child protection and agriculture.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<meta name="theme-color" content="#00a862">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.head{background:var(--mist);border-bottom:1px solid var(--line)}
+.head .in{display:grid;gap:12px}
+.head h1{font-size:clamp(30px,4vw,44px)}
+.head p{max-width:70ch}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;max-width:920px;margin-top:8px}
+@media(max-width:640px){.filters{grid-template-columns:minmax(0,1fr)}}
+.list .in{display:grid;gap:14px}
+#count{font-weight:600}
+.srcs ul{margin:0;padding-left:1.2em;display:grid;gap:8px;max-width:80ch}
+.srcs h2{font-size:26px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><i>LF</i>Logframe Kenya</a>
+  <nav><a href="index.html">Home</a><a href="generator.html">Logframe builder</a><a href="indicators.html" aria-current="page">Indicator bank</a><a href="index.html#pricing">Pricing</a></nav>
+</header>
+
+<section class="band head">
+  <div class="in">
+    <h1>Indicator bank</h1>
+    <p class="mute">Standard indicators for development and peacebuilding projects in Kenya, each tagged with its source. Search by keyword, sector or code.</p>
+    <div class="filters">
+      <label>Search<input id="q" placeholder="e.g. trust, latrine, reading, SDG 16"></label>
+      <label>Sector<select id="bs"><option value="">All sectors</option></select></label>
+      <label>Level<select id="bl"><option value="">All levels</option><option value="goal">Goal / impact</option><option value="outcome">Outcome</option><option value="output">Output</option></select></label>
+    </div>
+  </div>
+</section>
+
+<section class="band list">
+  <div class="in">
+    <div class="row" style="justify-content:space-between"><span id="count">Loading…</span><a class="btn pri" href="generator.html">Build a logframe</a></div>
+    <div class="scroll"><table class="stack" id="bt"></table></div>
+    <p class="note">Indicator names are shortened or adapted from their sources. Check the source's own definition before using one.</p>
+  </div>
+</section>
+
+<section class="band srcs" style="border-top:1px solid var(--line)">
+  <div class="in">
+    <h2>Sources</h2>
+    <ul>
+      <li><a href="https://unstats.un.org/sdgs/indicators/indicators-list/">UN global SDG indicator framework</a> (codes such as SDG 6.1.1, SDG 16.1.4)</li>
+      <li><a href="https://washdata.org/">WHO/UNICEF Joint Monitoring Programme</a> (water and sanitation service ladders)</li>
+      <li><a href="https://www.wvi.org/sites/default/files/Compendium%20of%20Indicators-English.pdf">World Vision Compendium of Indicators for Measuring Child Well-being</a> (WV CWB)</li>
+      <li><a href="https://www.state.gov/foreign-assistance-resource-library/">US standard foreign assistance (F) indicators</a> (codes such as HL.8.1-1, PS.6.2-4)</li>
+      <li><a href="https://humanitarian.atlassian.net/wiki/spaces/hpc/pages/4015980547/Humanitarian+Indicators+Registry">IASC Humanitarian Indicators Registry</a> (cluster indicators)</li>
+      <li><a href="https://www.crs.org/sites/default/files/2025-03/crs_social_cohesion_indicators_bank-jl-websingle_1_0.pdf">CRS Social Cohesion Indicators Bank</a> (CRS SCIB)</li>
+      <li><a href="https://www.allianceforpeacebuilding.org/eirene-peacebuilding-database">Alliance for Peacebuilding Eirene Peacebuilding Database</a></li>
+      <li><a href="https://repository.kippra.or.ke/handle/123456789/2221">KIPPRA Social Cohesion Index for Kenya</a></li>
+      <li>WFP (Food Consumption Score, reduced Coping Strategies Index), FAO (FIES, MDD-W), WHO/UNICEF infant and young child feeding indicators, DHS/MICS survey modules, Child Protection Minimum Standards (CPMS)</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="band foot">
+  <span>© <span id="yr"></span> Logframe Kenya · Nairobi</span>
+  <span><a href="privacy.html">Privacy</a> · <a href="generator.html">Logframe builder</a></span>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+{
+  const $ = s => document.querySelector(s), esc = LF.esc;
+  $('#yr').textContent = new Date().getFullYear();
+  const LVN = {goal:'Goal / impact', outcome:'Outcome', output:'Output'};
+  let SECT = {}, BANK = [];
+  const fx = t => t.replace('{g}', 'target group').replace('{l}', 'the project area');
+  function draw() {
+    const q = $('#q').value.trim().toLowerCase(), s = $('#bs').value, l = $('#bl').value;
+    const rows = BANK.filter(b => (!s || b.k === s) && (!l || b.lv === l) && (!q || (b.t + ' ' + b.src + ' ' + SECT[b.k]).toLowerCase().includes(q)));
+    $('#count').textContent = `${rows.length} of ${BANK.length} indicators`;
+    $('#bt').innerHTML = '<thead><tr><th>Indicator</th><th>Sector</th><th>Level</th><th>Disaggregation</th><th>Data source</th><th>Standard / source</th></tr></thead><tbody>' +
+      (rows.length ? rows.map(b => `<tr><td>${esc(fx(b.t))}</td><td>${esc(SECT[b.k])}</td><td>${LVN[b.lv]}</td><td>${esc(b.d)}</td><td>${esc(b.s)}</td><td><span class="src">${esc(b.src)}</span></td></tr>`).join('')
+        : '<tr><td colspan="6">No indicators match. Try a shorter word.</td></tr>') + '</tbody>';
+  }
+  LF.lib().then(d => {
+    SECT = d.sectors;
+    Object.entries(d.lib).forEach(([k, v]) => ['goal','outcome','output'].forEach(lv => v[lv].forEach(it => BANK.push({k, lv, ...it}))));
+    $('#bs').insertAdjacentHTML('beforeend', Object.entries(SECT).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join(''));
+    const h = location.hash.slice(1); if (SECT[h]) $('#bs').value = h;
+    draw();
+  }).catch(() => { $('#count').textContent = 'The indicator library could not load. Please refresh the page.'; });
+  ['#q','#bs','#bl'].forEach(s => $(s).addEventListener('input', draw));
+  window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (SECT[h]) { $('#bs').value = h; draw(); } });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1977 @@
+{
+ "sectors": {
+  "wash": "Water, sanitation & hygiene",
+  "edu": "Education",
+  "health": "Health & nutrition",
+  "liv": "Livelihoods & economic empowerment",
+  "peace": "Peace, conflict & social cohesion",
+  "cp": "Child protection",
+  "agri": "Agriculture & food security"
+ },
+ "lib": {
+  "wash": {
+   "goal": [
+    {
+     "t": "% of population in {l} using safely managed drinking water services",
+     "src": "SDG 6.1.1",
+     "kw": [
+      "water",
+      "safe",
+      "drinking"
+     ],
+     "u": "%",
+     "p": 60,
+     "d": "Location, wealth, household head sex",
+     "s": "Household survey (JMP questions), water quality tests",
+     "f": "Baseline, endline"
+    },
+    {
+     "t": "% of population in {l} using safely managed sanitation and a handwashing facility with soap and water",
+     "src": "SDG 6.2.1",
+     "kw": [
+      "sanitation",
+      "latrine",
+      "hygiene",
+      "handwash"
+     ],
+     "u": "%",
+     "p": 50,
+     "d": "Location, wealth",
+     "s": "Household survey (JMP questions), observation",
+     "f": "Baseline, endline"
+    },
+    {
+     "t": "% of children under 5 in {l} with diarrhoea in the last 2 weeks",
+     "src": "DHS/MICS",
+     "kw": [
+      "diarrhoea",
+      "disease",
+      "health"
+     ],
+     "u": "%",
+     "tg": "Reduce by 30%",
+     "d": "Sex, age",
+     "s": "Household survey",
+     "f": "Baseline, midline, endline"
+    }
+   ],
+   "outcome": [
+    {
+     "t": "% of {g} using at least basic drinking water services (within 30 minutes round trip)",
+     "src": "JMP service ladder",
+     "kw": [
+      "water",
+      "access",
+      "source",
+      "safe"
+     ],
+     "u": "%",
+     "p": 75,
+     "d": "Location, household head sex, disability",
+     "s": "Household survey",
+     "f": "Annually"
+    },
+    {
+     "t": "% of {g} using at least basic sanitation services",
+     "src": "JMP service ladder",
+     "kw": [
+      "latrine",
+      "sanitation",
+      "toilet"
+     ],
+     "u": "%",
+     "p": 70,
+     "d": "Location, disability",
+     "s": "Household survey, observation",
+     "f": "Annually"
+    },
+    {
+     "t": "% of {g} with a handwashing facility with soap and water at home",
+     "src": "SDG 6.2.1b / JMP",
+     "kw": [
+      "hygiene",
+      "handwash",
+      "soap",
+      "behaviour"
+     ],
+     "u": "%",
+     "p": 60,
+     "d": "Location, wealth",
+     "s": "Household observation",
+     "f": "Annually"
+    },
+    {
+     "t": "% of caregivers practising handwashing with soap at critical times",
+     "src": "Common practice",
+     "kw": [
+      "hygiene",
+      "handwash",
+      "practice",
+      "behaviour",
+      "caregiver"
+     ],
+     "u": "%",
+     "p": 60,
+     "d": "Sex, age",
+     "s": "KAP survey, spot checks",
+     "f": "Baseline, midline, endline"
+    },
+    {
+     "t": "% of {g} treating drinking water appropriately",
+     "src": "DHS/MICS",
+     "kw": [
+      "treat",
+      "chlorin",
+      "quality",
+      "boil"
+     ],
+     "u": "%",
+     "p": 60,
+     "d": "Location",
+     "s": "Household survey, free residual chlorine tests",
+     "f": "Annually"
+    },
+    {
+     "t": "# of villages certified Open Defecation Free",
+     "src": "Kenya MoH CLTS protocol",
+     "kw": [
+      "odf",
+      "open defecation",
+      "clts"
+     ],
+     "u": "#",
+     "a": 10,
+     "d": "Ward",
+     "s": "ODF certification reports",
+     "f": "Quarterly"
+    },
+    {
+     "t": "% of water points functional 12 months after construction",
+     "src": "Common practice",
+     "kw": [
+      "functional",
+      "maintain",
+      "committee",
+      "sustain"
+     ],
+     "u": "%",
+     "p": 90,
+     "d": "Water point type",
+     "s": "Water point functionality audits",
+     "f": "Bi-annually"
+    },
+    {
+     "t": "% of schools with basic drinking water, sanitation and hygiene services",
+     "src": "SDG 4.a.1 / JMP WinS",
+     "kw": [
+      "school"
+     ],
+     "u": "%",
+     "p": 80,
+     "d": "School type",
+     "s": "School WASH assessment",
+     "f": "Annually"
+    }
+   ],
+   "output": [
+    {
+     "t": "# of people gaining access to a basic drinking water service",
+     "src": "F: HL.8.1-1",
+     "kw": [
+      "water",
+      "access",
+      "people",
+      "borehole",
+      "point"
+     ],
+     "u": "#",
+     "r": 1,
+     "d": "Sex, age, disability",
+     "s": "Water point user registers",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of people gaining access to a basic sanitation service",
+     "src": "F: HL.8.2-2",
+     "kw": [
+      "sanitation",
+      "latrine",
+      "toilet"
+     ],
+     "u": "#",
+     "r": 0.5,
+     "d": "Sex, age, disability",
+     "s": "Household verification records",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of water points constructed or rehabilitated",
+     "src": "Common practice",
+     "kw": [
+      "water",
+      "borehole",
+      "point",
+      "construct",
+      "rehabil",
+      "pan",
+      "tank",
+      "drill"
+     ],
+     "u": "#",
+     "a": 15,
+     "d": "Type, ward",
+     "s": "Completion certificates, photos",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of water management committees trained",
+     "src": "Common practice",
+     "kw": [
+      "committee",
+      "train",
+      "manage",
+      "governance",
+      "tariff"
+     ],
+     "u": "#",
+     "a": 15,
+     "d": "Members by sex",
+     "s": "Training reports, attendance lists",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of {g} reached with hygiene promotion",
+     "src": "WASH cluster",
+     "kw": [
+      "hygiene",
+      "promot",
+      "awareness",
+      "visit"
+     ],
+     "u": "#",
+     "r": 0.25,
+     "d": "Sex, age",
+     "s": "Activity reports, registers",
+     "f": "Monthly"
+    },
+    {
+     "t": "# of hygiene kits distributed",
+     "src": "WASH cluster",
+     "kw": [
+      "kit",
+      "distribut",
+      "soap"
+     ],
+     "u": "#",
+     "r": 0.2,
+     "d": "Household head sex",
+     "s": "Distribution lists",
+     "f": "Monthly"
+    },
+    {
+     "t": "# of villages triggered through CLTS",
+     "src": "Kenya MoH CLTS protocol",
+     "kw": [
+      "clts",
+      "trigger",
+      "sanitation"
+     ],
+     "u": "#",
+     "a": 20,
+     "d": "Ward",
+     "s": "CLTS triggering reports",
+     "f": "Quarterly"
+    }
+   ],
+   "assume": [
+    "Groundwater yield is sufficient at drilling sites",
+    "Communities contribute to operation and maintenance",
+    "No prolonged drought or flooding disrupts implementation"
+   ]
+  },
+  "edu": {
+   "goal": [
+    {
+     "t": "% of children and young people in {l} reaching minimum proficiency in reading and mathematics",
+     "src": "SDG 4.1.1",
+     "kw": [
+      "learn",
+      "literacy",
+      "numeracy",
+      "proficien"
+     ],
+     "u": "%",
+     "p": 60,
+     "d": "Sex, grade, disability",
+     "s": "Learning assessment",
+     "f": "Baseline, midline, endline"
+    },
+    {
+     "t": "Completion rate for primary and lower secondary education in {l}",
+     "src": "SDG 4.1.2",
+     "kw": [
+      "completion",
+      "transition",
+      "secondary"
+     ],
+     "u": "%",
+     "p": 85,
+     "d": "Sex, disability",
+     "s": "School records, NEMIS",
+     "f": "Annually"
+    }
+   ],
+   "outcome": [
+    {
+     "t": "% of Grade 6 (or equivalent) children who can read and understand a story",
+     "src": "WV CWB",
+     "kw": [
+      "read",
+      "literacy",
+      "comprehen"
+     ],
+     "u": "%",
+     "p": 60,
+     "d": "Sex, school",
+     "s": "Reading assessment",
+     "f": "Baseline, endline"
+    },
+    {
+     "t": "% of learners reaching grade-level reading proficiency by the end of Grade 2",
+     "src": "F: ES.1-1 (adapted)",
+     "kw": [
+      "early grade",
+      "reading",
+      "literacy",
+      "grade 2"
+     ],
+     "u": "%",
+     "p": 50,
+     "d": "Sex, school",
+     "s": "Early grade reading assessment",
+     "f": "Annually"
+    },
+    {
+     "t": "Participation rate in organised learning one year before primary entry age",
+     "src": "SDG 4.2.2",
+     "kw": [
+      "ecd",
+      "pre-primary",
+      "early childhood",
+      "pp1",
+      "pp2"
+     ],
+     "u": "%",
+     "p": 90,
+     "d": "Sex",
+     "s": "ECDE registers, household survey",
+     "f": "Annually"
+    },
+    {
+     "t": "Average daily attendance rate in target schools",
+     "src": "Common practice",
+     "kw": [
+      "attend",
+      "enrol",
+      "retention"
+     ],
+     "u": "%",
+     "p": 90,
+     "d": "Sex, grade",
+     "s": "Attendance registers",
+     "f": "Termly"
+    },
+    {
+     "t": "% of teachers applying learner-centred methods in observed lessons",
+     "src": "Common practice",
+     "kw": [
+      "teacher",
+      "teaching",
+      "pedagog",
+      "quality"
+     ],
+     "u": "%",
+     "p": 70,
+     "d": "Sex, school",
+     "s": "Lesson observation checklist",
+     "f": "Termly"
+    },
+    {
+     "t": "Dropout rate among learners in target schools",
+     "src": "Common practice",
+     "kw": [
+      "dropout",
+      "retention",
+      "girls"
+     ],
+     "u": "%",
+     "tg": "Below 5%",
+     "d": "Sex, grade",
+     "s": "School records",
+     "f": "Annually"
+    },
+    {
+     "t": "% of target schools offering basic services (water, sanitation, electricity, adapted infrastructure)",
+     "src": "SDG 4.a.1",
+     "kw": [
+      "infrastructure",
+      "classroom",
+      "facilit",
+      "school"
+     ],
+     "u": "%",
+     "p": 80,
+     "d": "School type",
+     "s": "School assessment",
+     "f": "Annually"
+    },
+    {
+     "t": "% of parents actively engaged in school management (BOM/PA)",
+     "src": "Common practice",
+     "kw": [
+      "parent",
+      "community",
+      "management",
+      "board"
+     ],
+     "u": "%",
+     "p": 60,
+     "d": "Sex",
+     "s": "Meeting minutes, parent survey",
+     "f": "Annually"
+    }
+   ],
+   "output": [
+    {
+     "t": "# of teachers trained",
+     "src": "Common practice",
+     "kw": [
+      "teacher",
+      "train"
+     ],
+     "u": "#",
+     "r": 0.02,
+     "d": "Sex, school",
+     "s": "Training reports, attendance lists",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of learners receiving learning materials",
+     "src": "Common practice",
+     "kw": [
+      "material",
+      "book",
+      "kit",
+      "supplies"
+     ],
+     "u": "#",
+     "r": 1,
+     "d": "Sex, grade, disability",
+     "s": "Distribution lists",
+     "f": "Termly"
+    },
+    {
+     "t": "# of classrooms constructed or rehabilitated",
+     "src": "Common practice",
+     "kw": [
+      "classroom",
+      "construct",
+      "rehabilit"
+     ],
+     "u": "#",
+     "a": 10,
+     "d": "School",
+     "s": "Completion certificates",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of learners enrolled in remedial or reading clubs",
+     "src": "Common practice",
+     "kw": [
+      "remedial",
+      "catch",
+      "club",
+      "reading camp"
+     ],
+     "u": "#",
+     "r": 0.3,
+     "d": "Sex, grade",
+     "s": "Club registers",
+     "f": "Termly"
+    },
+    {
+     "t": "# of parents reached through school-community dialogues",
+     "src": "Common practice",
+     "kw": [
+      "parent",
+      "community",
+      "awareness",
+      "dialogue"
+     ],
+     "u": "#",
+     "r": 0.5,
+     "d": "Sex",
+     "s": "Activity reports",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of girls receiving menstrual hygiene support",
+     "src": "Common practice",
+     "kw": [
+      "girl",
+      "sanitary",
+      "menstrual",
+      "dignity"
+     ],
+     "u": "#",
+     "r": 0.3,
+     "d": "Age, school",
+     "s": "Distribution lists",
+     "f": "Termly"
+    }
+   ],
+   "assume": [
+    "Government maintains capitation and education policy",
+    "No major disruption to the school calendar (strikes, insecurity, floods)",
+    "Parents value and support schooling"
+   ]
+  },
+  "health": {
+   "goal": [
+    {
+     "t": "Prevalence of stunting among children under 5 in {l}",
+     "src": "SDG 2.2.1 / WV CWB",
+     "kw": [
+      "stunt",
+      "nutrition",
+      "malnutrition"
+     ],
+     "u": "%",
+     "tg": "Reduce by 20%",
+     "d": "Sex, age",
+     "s": "Anthropometric survey",
+     "f": "Baseline, endline"
+    },
+    {
+     "t": "% of births in {l} attended by skilled health personnel",
+     "src": "SDG 3.1.2",
+     "kw": [
+      "birth",
+      "maternal",
+      "delivery",
+      "skilled"
+     ],
+     "u": "%",
+     "p": 85,
+     "d": "Age of mother",
+     "s": "KHIS/DHIS2, household survey",
+     "f": "Annually"
+    },
+    {
+     "t": "Under-5 mortality rate in {l}",
+     "src": "SDG 3.2.1",
+     "kw": [
+      "mortality",
+      "death",
+      "child survival"
+     ],
+     "u": "#",
+     "tg": "Reduce by 25%",
+     "d": "Sex",
+     "s": "KDHS, county health records",
+     "f": "Baseline, endline"
+    }
+   ],
+   "outcome": [
+    {
+     "t": "Coverage of essential vaccines (DPT3 and measles) among children 12–59 months",
+     "src": "WV CWB / SDG 3.b.1",
+     "kw": [
+      "immunis",
+      "immuniz",
+      "vaccin"
+     ],
+     "u": "%",
+     "p": 90,
+     "d": "Sex",
+     "s": "Mother-child booklets, KHIS",
+     "f": "Annually"
+    },
+    {
+     "t": "% of children 6–23 months receiving a minimum acceptable diet",
+     "src": "WHO/UNICEF IYCF",
+     "kw": [
+      "diet",
+      "feeding",
+      "complementary",
+      "nutrition"
+     ],
+     "u": "%",
+     "p": 40,
+     "d": "Sex, age",
+     "s": "Household survey",
+     "f": "Baseline, midline, endline"
+    },
+    {
+     "t": "% of infants 0–5 months exclusively breastfed",
+     "src": "WHO/UNICEF IYCF",
+     "kw": [
+      "breastfe",
+      "infant"
+     ],
+     "u": "%",
+     "p": 70,
+     "d": "Sex",
+     "s": "Household survey",
+     "f": "Annually"
+    },
+    {
+     "t": "% of pregnant women attending at least 4 ANC visits",
+     "src": "WHO / KHIS",
+     "kw": [
+      "anc",
+      "antenatal",
+      "pregnan",
+      "maternal"
+     ],
+     "u": "%",
+     "p": 75,
+     "d": "Age",
+     "s": "KHIS/DHIS2",
+     "f": "Quarterly"
+    },
+    {
+     "t": "% of children under 5 with diarrhoea who received ORS and zinc",
+     "src": "WV CWB / MICS",
+     "kw": [
+      "diarrhoea",
+      "ors",
+      "zinc",
+      "case management"
+     ],
+     "u": "%",
+     "p": 70,
+     "d": "Sex, age",
+     "s": "Household survey",
+     "f": "Annually"
+    },
+    {
+     "t": "% of children under 5 with pneumonia symptoms taken to an appropriate health provider",
+     "src": "WV CWB / MICS",
+     "kw": [
+      "pneumonia",
+      "care seeking",
+      "iccm",
+      "illness"
+     ],
+     "u": "%",
+     "p": 75,
+     "d": "Sex, age",
+     "s": "Household survey",
+     "f": "Annually"
+    },
+    {
+     "t": "% of households where all children under 5 slept under an insecticide-treated net",
+     "src": "WV CWB",
+     "kw": [
+      "net",
+      "itn",
+      "llin",
+      "malaria"
+     ],
+     "u": "%",
+     "p": 80,
+     "d": "Location",
+     "s": "Household survey, observation",
+     "f": "Annually"
+    },
+    {
+     "t": "% of women 15–49 whose family planning need is met with modern methods",
+     "src": "SDG 3.7.1",
+     "kw": [
+      "family planning",
+      "contracept",
+      "reproductive"
+     ],
+     "u": "%",
+     "p": 70,
+     "d": "Age",
+     "s": "Household survey, KHIS",
+     "f": "Annually"
+    }
+   ],
+   "output": [
+    {
+     "t": "# of community health promoters trained",
+     "src": "Common practice",
+     "kw": [
+      "chp",
+      "chv",
+      "community health",
+      "volunteer",
+      "train"
+     ],
+     "u": "#",
+     "r": 0.01,
+     "d": "Sex",
+     "s": "Training reports",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of caregivers reached with nutrition counselling",
+     "src": "Nutrition cluster",
+     "kw": [
+      "nutrition",
+      "counsel",
+      "caregiver",
+      "feeding"
+     ],
+     "u": "#",
+     "r": 0.5,
+     "d": "Sex",
+     "s": "Session registers",
+     "f": "Monthly"
+    },
+    {
+     "t": "# of children 6–59 months screened for acute malnutrition (MUAC)",
+     "src": "Nutrition cluster",
+     "kw": [
+      "screen",
+      "muac",
+      "malnutrition"
+     ],
+     "u": "#",
+     "r": 0.6,
+     "d": "Sex, age",
+     "s": "Screening registers",
+     "f": "Monthly"
+    },
+    {
+     "t": "# of outreach or mobile clinics conducted",
+     "src": "Common practice",
+     "kw": [
+      "outreach",
+      "mobile",
+      "clinic"
+     ],
+     "u": "#",
+     "a": 48,
+     "d": "Ward",
+     "s": "Outreach reports",
+     "f": "Monthly"
+    },
+    {
+     "t": "# of health facilities supplied with essential equipment",
+     "src": "Common practice",
+     "kw": [
+      "equipment",
+      "facility",
+      "supplies"
+     ],
+     "u": "#",
+     "a": 5,
+     "d": "Facility level",
+     "s": "Delivery notes",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of people reached with health education messages",
+     "src": "Common practice",
+     "kw": [
+      "education",
+      "message",
+      "awareness",
+      "campaign"
+     ],
+     "u": "#",
+     "r": 1,
+     "d": "Sex, age",
+     "s": "Activity reports",
+     "f": "Monthly"
+    }
+   ],
+   "assume": [
+    "Health facilities remain stocked with essential commodities",
+    "County health department supports the community health structure",
+    "Social norms allow uptake of services"
+   ]
+  },
+  "liv": {
+   "goal": [
+    {
+     "t": "% of households in {l} with an acceptable Food Consumption Score",
+     "src": "WFP FCS",
+     "kw": [
+      "food",
+      "consumption",
+      "security"
+     ],
+     "u": "%",
+     "p": 70,
+     "d": "Household head sex",
+     "s": "Household survey",
+     "f": "Baseline, midline, endline"
+    },
+    {
+     "t": "% of households in {l} below the poverty line",
+     "src": "Common practice",
+     "kw": [
+      "poverty",
+      "income",
+      "wellbeing"
+     ],
+     "u": "%",
+     "tg": "Reduce by 20 points",
+     "d": "Household head sex",
+     "s": "Household economic survey (e.g. Poverty Probability Index)",
+     "f": "Baseline, endline"
+    },
+    {
+     "t": "% of youth (15–24) in {l} not in education, employment or training",
+     "src": "SDG 8.6.1",
+     "kw": [
+      "youth",
+      "neet",
+      "unemploy"
+     ],
+     "u": "%",
+     "tg": "Reduce by 15 points",
+     "d": "Sex, age",
+     "s": "Household survey",
+     "f": "Baseline, endline"
+    }
+   ],
+   "outcome": [
+    {
+     "t": "Average monthly income of {g}",
+     "src": "Common practice",
+     "kw": [
+      "income",
+      "earn"
+     ],
+     "u": "%",
+     "tg": "Increase by 30%",
+     "d": "Sex, age",
+     "s": "Income tracking survey",
+     "f": "Bi-annually"
+    },
+    {
+     "t": "% of {g} running a profitable enterprise 12 months after support",
+     "src": "Common practice",
+     "kw": [
+      "business",
+      "enterprise",
+      "profit"
+     ],
+     "u": "%",
+     "p": 60,
+     "d": "Sex, age, disability",
+     "s": "Enterprise follow-up survey",
+     "f": "Annually"
+    },
+    {
+     "t": "% of savings group members with active savings",
+     "src": "Common practice",
+     "kw": [
+      "saving",
+      "vsla",
+      "group",
+      "loan",
+      "credit"
+     ],
+     "u": "%",
+     "p": 80,
+     "d": "Sex",
+     "s": "VSLA records",
+     "f": "Quarterly"
+    },
+    {
+     "t": "% of trained youth employed or self-employed",
+     "src": "Common practice",
+     "kw": [
+      "youth",
+      "employ",
+      "job",
+      "skill"
+     ],
+     "u": "%",
+     "p": 50,
+     "d": "Sex, age",
+     "s": "Tracer study",
+     "f": "6 and 12 months after training"
+    },
+    {
+     "t": "% of {g} with an account at a bank, financial institution or mobile-money provider",
+     "src": "SDG 8.10.2",
+     "kw": [
+      "financ",
+      "bank",
+      "mobile money",
+      "account"
+     ],
+     "u": "%",
+     "p": 70,
+     "d": "Sex",
+     "s": "Household survey",
+     "f": "Annually"
+    },
+    {
+     "t": "% of female participants in programmes to increase access to productive economic resources",
+     "src": "F: GNDR-2",
+     "kw": [
+      "women",
+      "female",
+      "gender",
+      "empower",
+      "productive"
+     ],
+     "u": "%",
+     "p": 60,
+     "d": "Age",
+     "s": "Participant registers",
+     "f": "Quarterly"
+    },
+    {
+     "t": "% of women participating in household financial decisions",
+     "src": "Common practice",
+     "kw": [
+      "women",
+      "decision",
+      "gender"
+     ],
+     "u": "%",
+     "p": 60,
+     "d": "Age",
+     "s": "Women empowerment survey",
+     "f": "Baseline, endline"
+    }
+   ],
+   "output": [
+    {
+     "t": "# of {g} trained in business skills",
+     "src": "Common practice",
+     "kw": [
+      "train",
+      "business",
+      "skill",
+      "entrepreneur"
+     ],
+     "u": "#",
+     "r": 0.3,
+     "d": "Sex, age, disability",
+     "s": "Training reports",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of savings groups formed and functional",
+     "src": "Common practice",
+     "kw": [
+      "vsla",
+      "group",
+      "saving"
+     ],
+     "u": "#",
+     "a": 40,
+     "d": "Members by sex",
+     "s": "Group records",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of youth completing vocational training or apprenticeship",
+     "src": "Common practice",
+     "kw": [
+      "youth",
+      "tvet",
+      "apprentice",
+      "vocational"
+     ],
+     "u": "#",
+     "r": 0.1,
+     "d": "Sex, trade",
+     "s": "Completion certificates",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of {g} receiving start-up kits or grants",
+     "src": "Common practice",
+     "kw": [
+      "grant",
+      "kit",
+      "start",
+      "cash",
+      "capital"
+     ],
+     "u": "#",
+     "r": 0.15,
+     "d": "Sex, age",
+     "s": "Distribution records",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of market linkages established",
+     "src": "Common practice",
+     "kw": [
+      "market",
+      "linkage",
+      "buyer",
+      "value chain"
+     ],
+     "u": "#",
+     "a": 10,
+     "d": "Value chain",
+     "s": "MoUs, contracts",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of {g} reached with financial literacy training",
+     "src": "Common practice",
+     "kw": [
+      "financ",
+      "literacy",
+      "saving"
+     ],
+     "u": "#",
+     "r": 0.4,
+     "d": "Sex, age",
+     "s": "Attendance lists",
+     "f": "Quarterly"
+    }
+   ],
+   "assume": [
+    "Stable market prices and economic conditions",
+    "Participants commit time to training",
+    "Financial institutions are willing to serve the target group"
+   ]
+  },
+  "peace": {
+   "goal": [
+    {
+     "t": "Conflict-related deaths per 100,000 population in {l}",
+     "src": "SDG 16.1.2",
+     "kw": [
+      "death",
+      "violence",
+      "conflict",
+      "killing"
+     ],
+     "u": "#",
+     "tg": "Reduce by 50%",
+     "d": "Sex, age, cause",
+     "s": "Police records, ACLED, peace committee logs",
+     "f": "Quarterly"
+    },
+    {
+     "t": "% of residents of {l} who feel safe walking alone around their area after dark",
+     "src": "SDG 16.1.4",
+     "kw": [
+      "safe",
+      "security",
+      "fear"
+     ],
+     "u": "%",
+     "p": 75,
+     "d": "Sex, age, community",
+     "s": "Perception survey",
+     "f": "Baseline, midline, endline"
+    },
+    {
+     "t": "Social Cohesion Index score for {l} (trust, peace, identity, diversity, prosperity, equity)",
+     "src": "KIPPRA / NCIC SCI",
+     "kw": [
+      "cohesion",
+      "index",
+      "peace",
+      "trust"
+     ],
+     "u": "%",
+     "tg": "Increase by 10 points",
+     "d": "Sex, age, ethnic/religious group",
+     "s": "Social cohesion survey using the KIPPRA SCI method",
+     "f": "Baseline, endline"
+    },
+    {
+     "t": "# of violent conflict incidents reported in {l}",
+     "src": "Common practice",
+     "kw": [
+      "incident",
+      "violence",
+      "conflict",
+      "attack"
+     ],
+     "u": "#",
+     "tg": "Reduce by 40%",
+     "d": "Type of conflict, location",
+     "s": "Police and peace committee records, ACLED",
+     "f": "Quarterly"
+    }
+   ],
+   "outcome": [
+    {
+     "t": "% of {g} reporting trust in members of other communities",
+     "src": "KIPPRA SCI (trust)",
+     "kw": [
+      "trust",
+      "cohesion",
+      "relationship",
+      "inter"
+     ],
+     "u": "%",
+     "p": 60,
+     "d": "Sex, age, community",
+     "s": "Social cohesion survey",
+     "f": "Baseline, midline, endline"
+    },
+    {
+     "t": "% of people in target areas who collaborate with members of groups they are in conflict with",
+     "src": "CRS SCIB",
+     "kw": [
+      "collaborat",
+      "joint",
+      "work together",
+      "cooperat"
+     ],
+     "u": "%",
+     "p": 50,
+     "d": "Sex, age, community",
+     "s": "Social cohesion survey",
+     "f": "Baseline, endline"
+    },
+    {
+     "t": "% of participants who feel welcome in mixed or pluralistic communities",
+     "src": "CRS SCIB",
+     "kw": [
+      "welcome",
+      "inclusion",
+      "mixed",
+      "pluralis",
+      "belong"
+     ],
+     "u": "%",
+     "p": 65,
+     "d": "Sex, age, community",
+     "s": "Perception survey",
+     "f": "Baseline, endline"
+    },
+    {
+     "t": "% of victims of violence who reported to authorities or recognised conflict resolution mechanisms",
+     "src": "SDG 16.3.1",
+     "kw": [
+      "report",
+      "justice",
+      "resol",
+      "mechanism"
+     ],
+     "u": "%",
+     "p": 60,
+     "d": "Sex, type of violence",
+     "s": "Victimisation survey",
+     "f": "Baseline, endline"
+    },
+    {
+     "t": "% of reported disputes resolved through local peace structures",
+     "src": "Common practice",
+     "kw": [
+      "dispute",
+      "mediat",
+      "structure",
+      "committee",
+      "resol"
+     ],
+     "u": "%",
+     "p": 70,
+     "d": "Type of dispute",
+     "s": "Peace committee case records",
+     "f": "Quarterly"
+    },
+    {
+     "t": "% of divisive issues resolved through joint action",
+     "src": "CRS SCIB",
+     "kw": [
+      "divisive",
+      "issue",
+      "joint action",
+      "land",
+      "boundary"
+     ],
+     "u": "%",
+     "p": 50,
+     "d": "Type of issue",
+     "s": "Dialogue and action records",
+     "f": "Bi-annually"
+    },
+    {
+     "t": "% of people who trust key public institutions to act justly",
+     "src": "CRS SCIB",
+     "kw": [
+      "institution",
+      "government",
+      "police",
+      "chief",
+      "justly"
+     ],
+     "u": "%",
+     "p": 55,
+     "d": "Sex, age, community",
+     "s": "Perception survey",
+     "f": "Baseline, endline"
+    },
+    {
+     "t": "% of people who believe decision-making is inclusive and responsive",
+     "src": "SDG 16.7.2",
+     "kw": [
+      "decision",
+      "inclusive",
+      "participat",
+      "governance"
+     ],
+     "u": "%",
+     "p": 55,
+     "d": "Sex, age, disability, group",
+     "s": "Perception survey",
+     "f": "Baseline, endline"
+    },
+    {
+     "t": "% of people who felt discriminated against or harassed in the past 12 months",
+     "src": "SDG 16.b.1",
+     "kw": [
+      "discriminat",
+      "harass",
+      "exclusion",
+      "ethnic",
+      "religio"
+     ],
+     "u": "%",
+     "tg": "Reduce by 30%",
+     "d": "Sex, age, ground of discrimination",
+     "s": "Perception survey",
+     "f": "Baseline, endline"
+    },
+    {
+     "t": "% of people who believe public resources are equitably allocated",
+     "src": "CRS SCIB",
+     "kw": [
+      "resource",
+      "equit",
+      "allocat",
+      "devolution"
+     ],
+     "u": "%",
+     "p": 50,
+     "d": "Community, sex",
+     "s": "Perception survey",
+     "f": "Baseline, endline"
+    },
+    {
+     "t": "% of conflict-affected group members who say their grievances were addressed",
+     "src": "CRS SCIB",
+     "kw": [
+      "grievance",
+      "redress",
+      "address"
+     ],
+     "u": "%",
+     "p": 50,
+     "d": "Sex, community",
+     "s": "Perception survey, FGDs",
+     "f": "Annually"
+    },
+    {
+     "t": "% of women, minorities and youth who feel their interests are fairly represented in local governance bodies",
+     "src": "CRS SCIB",
+     "kw": [
+      "women",
+      "youth",
+      "minorit",
+      "represent",
+      "leader"
+     ],
+     "u": "%",
+     "p": 50,
+     "d": "Sex, age, group",
+     "s": "Perception survey",
+     "f": "Baseline, endline"
+    },
+    {
+     "t": "% of {g} who know where to report early warning signs of conflict",
+     "src": "Common practice",
+     "kw": [
+      "early warning",
+      "report",
+      "referral",
+      "signs"
+     ],
+     "u": "%",
+     "p": 75,
+     "d": "Sex, age",
+     "s": "KAP survey",
+     "f": "Annually"
+    }
+   ],
+   "output": [
+    {
+     "t": "# of new groups or initiatives created dedicated to resolving the conflict or its drivers",
+     "src": "F: PS.6.2-1",
+     "kw": [
+      "group",
+      "initiative",
+      "new",
+      "platform",
+      "network"
+     ],
+     "u": "#",
+     "a": 12,
+     "d": "Groups vs initiatives",
+     "s": "Project records",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of events, trainings or activities implemented to build support for peace or reconciliation",
+     "src": "F: PS.6.2-3",
+     "kw": [
+      "event",
+      "training",
+      "activit",
+      "reconcil",
+      "dialogue"
+     ],
+     "u": "#",
+     "a": 40,
+     "d": "Events, activities, trainings",
+     "s": "Activity reports",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of people who participated in events, trainings or activities to build support for peace",
+     "src": "F: PS.6.2-4",
+     "kw": [
+      "participat",
+      "people",
+      "attend",
+      "youth",
+      "women"
+     ],
+     "u": "#",
+     "r": 0.3,
+     "d": "Sex, age",
+     "s": "Attendance lists",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of peace committee members trained in conflict resolution",
+     "src": "Common practice",
+     "kw": [
+      "committee",
+      "train",
+      "mediat",
+      "resolution"
+     ],
+     "u": "#",
+     "a": 60,
+     "d": "Sex, community",
+     "s": "Training reports",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of public gatherings in which members of different social groups participate",
+     "src": "CRS SCIB",
+     "kw": [
+      "gathering",
+      "forum",
+      "inter",
+      "sport",
+      "cultural",
+      "dialogue"
+     ],
+     "u": "#",
+     "a": 24,
+     "d": "Type, location",
+     "s": "Event reports, attendance lists",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of community natural resource management structures with representation from all affected groups",
+     "src": "CRS SCIB",
+     "kw": [
+      "natural resource",
+      "land",
+      "water",
+      "grazing",
+      "pasture",
+      "nrm"
+     ],
+     "u": "#",
+     "a": 8,
+     "d": "Resource type",
+     "s": "Committee membership lists",
+     "f": "Bi-annually"
+    },
+    {
+     "t": "# of early warning reports submitted and acted on",
+     "src": "Common practice",
+     "kw": [
+      "early warning",
+      "monitor",
+      "report",
+      "alert"
+     ],
+     "u": "#",
+     "a": 36,
+     "d": "Type of incident",
+     "s": "Early warning logs",
+     "f": "Monthly"
+    },
+    {
+     "t": "# of people reached through peace messaging (radio, sports, arts)",
+     "src": "Common practice",
+     "kw": [
+      "radio",
+      "message",
+      "campaign",
+      "awareness",
+      "media"
+     ],
+     "u": "#",
+     "r": 1,
+     "d": "Channel",
+     "s": "Media logs, activity reports",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of women in leadership of peace structures",
+     "src": "Common practice",
+     "kw": [
+      "women",
+      "leader",
+      "gender"
+     ],
+     "u": "#",
+     "a": 30,
+     "d": "Structure",
+     "s": "Committee membership lists",
+     "f": "Bi-annually"
+    }
+   ],
+   "assume": [
+    "The security situation allows access to communities",
+    "Government and community leaders remain committed to dialogue",
+    "No major political triggers such as election-related violence"
+   ]
+  },
+  "cp": {
+   "goal": [
+    {
+     "t": "% of children 1–17 in {l} who experienced physical punishment or psychological aggression by caregivers in the past month",
+     "src": "SDG 16.2.1",
+     "kw": [
+      "violence",
+      "discipline",
+      "punish",
+      "abuse"
+     ],
+     "u": "%",
+     "tg": "Reduce by 25%",
+     "d": "Sex, age",
+     "s": "Household survey (MICS module)",
+     "f": "Baseline, endline"
+    },
+    {
+     "t": "% of women aged 20–24 in {l} married before age 18",
+     "src": "SDG 5.3.1",
+     "kw": [
+      "marriage",
+      "harmful",
+      "early"
+     ],
+     "u": "%",
+     "tg": "Reduce by 25%",
+     "d": "Age",
+     "s": "Household survey",
+     "f": "Baseline, endline"
+    },
+    {
+     "t": "% of girls and women 15–49 in {l} who have undergone FGM",
+     "src": "SDG 5.3.2",
+     "kw": [
+      "fgm",
+      "cut",
+      "harmful"
+     ],
+     "u": "%",
+     "tg": "Reduce by 20%",
+     "d": "Age",
+     "s": "Household survey",
+     "f": "Baseline, endline"
+    },
+    {
+     "t": "% of children under 5 in {l} whose births are registered",
+     "src": "SDG 16.9.1 / WV CWB",
+     "kw": [
+      "birth",
+      "registration",
+      "certificate"
+     ],
+     "u": "%",
+     "p": 90,
+     "d": "Sex, age",
+     "s": "Household survey, civil registration data",
+     "f": "Annually"
+    }
+   ],
+   "outcome": [
+    {
+     "t": "% of child protection cases referred and receiving appropriate services",
+     "src": "CPMS / CPIMS",
+     "kw": [
+      "case",
+      "referral",
+      "service",
+      "response"
+     ],
+     "u": "%",
+     "p": 80,
+     "d": "Sex, age, case type",
+     "s": "Case files, CPIMS",
+     "f": "Quarterly"
+    },
+    {
+     "t": "% of caregivers using positive discipline",
+     "src": "Common practice",
+     "kw": [
+      "parent",
+      "caregiver",
+      "discipline",
+      "positive"
+     ],
+     "u": "%",
+     "p": 60,
+     "d": "Sex",
+     "s": "Caregiver survey",
+     "f": "Baseline, endline"
+    },
+    {
+     "t": "% of children who know how to report abuse",
+     "src": "Common practice",
+     "kw": [
+      "report",
+      "know",
+      "awareness",
+      "children"
+     ],
+     "u": "%",
+     "p": 75,
+     "d": "Sex, age",
+     "s": "Child KAP survey",
+     "f": "Annually"
+    },
+    {
+     "t": "% of community members who reject harmful practices (FGM, child marriage)",
+     "src": "Common practice",
+     "kw": [
+      "fgm",
+      "marriage",
+      "harmful",
+      "norm"
+     ],
+     "u": "%",
+     "p": 70,
+     "d": "Sex, age",
+     "s": "Social norms survey",
+     "f": "Baseline, endline"
+    },
+    {
+     "t": "% of child protection committees meeting functionality standards",
+     "src": "CPMS",
+     "kw": [
+      "committee",
+      "structure",
+      "system",
+      "functional"
+     ],
+     "u": "%",
+     "p": 80,
+     "d": "Location",
+     "s": "Functionality checklist",
+     "f": "Bi-annually"
+    },
+    {
+     "t": "% of reintegrated children still in family care after 6 months",
+     "src": "Common practice",
+     "kw": [
+      "reintegr",
+      "family",
+      "care",
+      "street"
+     ],
+     "u": "%",
+     "p": 85,
+     "d": "Sex, age",
+     "s": "Follow-up visit records",
+     "f": "Quarterly"
+    },
+    {
+     "t": "Mean asset score reported by adolescents 12–18 (Developmental Assets Profile)",
+     "src": "WV CWB",
+     "kw": [
+      "adolescent",
+      "asset",
+      "wellbeing",
+      "life skill",
+      "empower"
+     ],
+     "u": "#",
+     "tg": "Increase by 10%",
+     "d": "Sex, age",
+     "s": "Developmental Assets Profile survey",
+     "f": "Baseline, endline"
+    }
+   ],
+   "output": [
+    {
+     "t": "# of caregivers trained in positive parenting",
+     "src": "Common practice",
+     "kw": [
+      "parent",
+      "caregiver",
+      "train"
+     ],
+     "u": "#",
+     "r": 0.2,
+     "d": "Sex",
+     "s": "Training registers",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of child protection committee members trained",
+     "src": "Common practice",
+     "kw": [
+      "committee",
+      "volunteer",
+      "train"
+     ],
+     "u": "#",
+     "a": 50,
+     "d": "Sex",
+     "s": "Training reports",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of children reached through child rights clubs",
+     "src": "Common practice",
+     "kw": [
+      "club",
+      "school",
+      "children",
+      "rights"
+     ],
+     "u": "#",
+     "r": 0.4,
+     "d": "Sex, age",
+     "s": "Club registers",
+     "f": "Termly"
+    },
+    {
+     "t": "# of cases documented in CPIMS",
+     "src": "CPIMS",
+     "kw": [
+      "case",
+      "cpims",
+      "document",
+      "manage"
+     ],
+     "u": "#",
+     "a": 200,
+     "d": "Sex, age, case type",
+     "s": "CPIMS reports",
+     "f": "Monthly"
+    },
+    {
+     "t": "# of community dialogues on harmful practices",
+     "src": "Common practice",
+     "kw": [
+      "dialogue",
+      "fgm",
+      "marriage",
+      "norm"
+     ],
+     "u": "#",
+     "a": 30,
+     "d": "Location",
+     "s": "Dialogue reports",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of children receiving psychosocial support",
+     "src": "CPMS",
+     "kw": [
+      "psychosocial",
+      "pss",
+      "counsel"
+     ],
+     "u": "#",
+     "r": 0.2,
+     "d": "Sex, age",
+     "s": "Session records",
+     "f": "Monthly"
+    }
+   ],
+   "assume": [
+    "Government children services remain functional",
+    "Community leaders support change in social norms",
+    "Survivors and families are willing to report"
+   ]
+  },
+  "agri": {
+   "goal": [
+    {
+     "t": "Prevalence of moderate or severe food insecurity in {l} (FIES)",
+     "src": "SDG 2.1.2",
+     "kw": [
+      "food",
+      "secure",
+      "hunger",
+      "insecurity"
+     ],
+     "u": "%",
+     "tg": "Reduce by 20%",
+     "d": "Household head sex",
+     "s": "Household survey (FIES module)",
+     "f": "Baseline, midline, endline"
+    },
+    {
+     "t": "% of households in {l} with an acceptable Food Consumption Score",
+     "src": "WFP FCS",
+     "kw": [
+      "food",
+      "consumption"
+     ],
+     "u": "%",
+     "p": 75,
+     "d": "Household head sex",
+     "s": "Household survey",
+     "f": "Baseline, midline, endline"
+    },
+    {
+     "t": "Average household dietary diversity score in {l}",
+     "src": "FANTA HDDS",
+     "kw": [
+      "diet",
+      "nutrition",
+      "diversity"
+     ],
+     "u": "#",
+     "tg": "6 or more food groups",
+     "d": "Household head sex",
+     "s": "Household survey",
+     "f": "Baseline, endline"
+    }
+   ],
+   "outcome": [
+    {
+     "t": "Average yield per acre of target crops",
+     "src": "SDG 2.3.1 (adapted)",
+     "kw": [
+      "yield",
+      "production",
+      "productiv"
+     ],
+     "u": "%",
+     "tg": "Increase by 40%",
+     "d": "Crop, farmer sex",
+     "s": "Crop cut surveys",
+     "f": "Each season"
+    },
+    {
+     "t": "# of farmers applying improved management practices or technologies",
+     "src": "F: EG.3.2-24",
+     "kw": [
+      "adopt",
+      "practice",
+      "technolog",
+      "improved"
+     ],
+     "u": "#",
+     "r": 0.3,
+     "d": "Sex, age, technology type",
+     "s": "Farmer survey",
+     "f": "Annually"
+    },
+    {
+     "t": "% of farmers adopting at least 3 climate-smart practices",
+     "src": "Common practice",
+     "kw": [
+      "climate",
+      "smart",
+      "conservation",
+      "resilien"
+     ],
+     "u": "%",
+     "p": 60,
+     "d": "Sex, age",
+     "s": "Adoption survey",
+     "f": "Annually"
+    },
+    {
+     "t": "% of farmers selling through collective marketing",
+     "src": "Common practice",
+     "kw": [
+      "market",
+      "sell",
+      "collective",
+      "cooperative"
+     ],
+     "u": "%",
+     "p": 50,
+     "d": "Sex",
+     "s": "Group sales records",
+     "f": "Each season"
+    },
+    {
+     "t": "Post-harvest losses among target farmers",
+     "src": "Common practice",
+     "kw": [
+      "post-harvest",
+      "storage",
+      "loss"
+     ],
+     "u": "%",
+     "tg": "Reduce by 30%",
+     "d": "Crop",
+     "s": "Post-harvest survey",
+     "f": "Each season"
+    },
+    {
+     "t": "% of households with a reduced Coping Strategies Index score",
+     "src": "WFP rCSI",
+     "kw": [
+      "coping",
+      "shock",
+      "drought"
+     ],
+     "u": "%",
+     "p": 60,
+     "d": "Household head sex",
+     "s": "Household survey",
+     "f": "Bi-annually"
+    },
+    {
+     "t": "% of women 15–49 achieving minimum dietary diversity",
+     "src": "FAO MDD-W",
+     "kw": [
+      "women",
+      "diet",
+      "nutrition"
+     ],
+     "u": "%",
+     "p": 50,
+     "d": "Age",
+     "s": "Household survey",
+     "f": "Baseline, endline"
+    },
+    {
+     "t": "% of farmers accessing extension services",
+     "src": "Common practice",
+     "kw": [
+      "extension",
+      "advisory"
+     ],
+     "u": "%",
+     "p": 70,
+     "d": "Sex",
+     "s": "Farmer survey",
+     "f": "Annually"
+    }
+   ],
+   "output": [
+    {
+     "t": "# of farmers trained in good agricultural practices",
+     "src": "Common practice",
+     "kw": [
+      "train",
+      "farmer",
+      "practice"
+     ],
+     "u": "#",
+     "r": 0.4,
+     "d": "Sex, age",
+     "s": "Training registers",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of farmers receiving certified seed and inputs",
+     "src": "Common practice",
+     "kw": [
+      "seed",
+      "input",
+      "fertil"
+     ],
+     "u": "#",
+     "r": 0.3,
+     "d": "Sex",
+     "s": "Distribution lists",
+     "f": "Each season"
+    },
+    {
+     "t": "# of demonstration plots established",
+     "src": "Common practice",
+     "kw": [
+      "demo",
+      "plot",
+      "field school"
+     ],
+     "u": "#",
+     "a": 20,
+     "d": "Ward",
+     "s": "Site reports",
+     "f": "Each season"
+    },
+    {
+     "t": "# of farmer groups linked to markets",
+     "src": "Common practice",
+     "kw": [
+      "market",
+      "group",
+      "linkage"
+     ],
+     "u": "#",
+     "a": 15,
+     "d": "Value chain",
+     "s": "MoUs, contracts",
+     "f": "Quarterly"
+    },
+    {
+     "t": "# of hermetic storage bags distributed",
+     "src": "Common practice",
+     "kw": [
+      "storage",
+      "bag",
+      "post-harvest"
+     ],
+     "u": "#",
+     "r": 0.3,
+     "d": "Farmer sex",
+     "s": "Distribution lists",
+     "f": "Each season"
+    },
+    {
+     "t": "# of lead farmers and extension agents trained",
+     "src": "Common practice",
+     "kw": [
+      "lead",
+      "extension",
+      "agent"
+     ],
+     "u": "#",
+     "a": 40,
+     "d": "Sex",
+     "s": "Training reports",
+     "f": "Quarterly"
+    }
+   ],
+   "assume": [
+    "Rainfall stays within the normal range",
+    "Input and output prices remain stable",
+    "The county agriculture office supports extension work"
+   ]
+  }
+ }
+}

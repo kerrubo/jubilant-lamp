@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logframe builder</title>
+<meta name="description" content="Build a logframe with standard indicators, targets, means of verification and assumptions.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<meta name="theme-color" content="#00a862">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start;max-width:1600px;margin-inline:auto}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px}
+@media(min-width:981px){form{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.oc{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:10px;background:var(--bg)}
+.oc h3{font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.hint{font-size:13px;color:var(--mute);font-weight:400}
+button.x{min-height:36px;padding:0 10px;font-size:13px}
+.out{display:grid;gap:20px}
+.out h1{font-size:clamp(26px,3vw,36px)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-size:14px;margin-top:6px}
+.msg{font-size:14px;color:var(--gd);font-weight:600}
+td.lv{font-family:"Space Grotesk",sans-serif;font-weight:600;white-space:nowrap}
+tr.goal td{background:var(--mist)}
+tr.oc1 td{background:color-mix(in srgb,var(--mist) 55%,transparent)}
+tr.act td{color:var(--mute)}
+td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
+.mx{min-width:1000px}
+@media(max-width:600px){.mx{min-width:0}}
+[contenteditable]:focus{outline:2px solid var(--g);background:var(--bg)}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><i>LF</i>Logframe Kenya</a>
+  <nav><a href="index.html">Home</a><a href="generator.html" aria-current="page">Logframe builder</a><a href="indicators.html">Indicator bank</a><a href="index.html#pricing">Pricing</a></nav>
+</header>
+
+<main class="band wrap">
+<form id="f" autocomplete="off">
+  <div class="row"><button type="button" id="sample">Load sample</button><button type="button" id="clear">Clear</button></div>
+  <label>Project title<input id="title"></label>
+  <label>Organisation<input id="org"></label>
+  <label>Sector<select id="sector"></select></label>
+  <div class="two">
+    <label>Location<input id="loc" placeholder="e.g. Witu, Lamu"></label>
+    <label>Duration<input id="dur" placeholder="e.g. 3 years"></label>
+  </div>
+  <div class="two">
+    <label>Target group<input id="grp" placeholder="e.g. households"></label>
+    <label>Beneficiaries<input id="ben" type="number" min="1" inputmode="numeric"></label>
+  </div>
+  <label>Goal (long-term impact)<textarea id="goal"></textarea></label>
+  <div id="ocs" style="display:grid;gap:12px"></div>
+  <button type="button" id="addoc">+ Add outcome</button>
+</form>
+
+<section class="out" aria-live="polite">
+  <div><h1 id="ptitle">Your logframe</h1><div class="meta" id="meta"></div></div>
+  <div class="row">
+    <button class="pri" type="button" id="cpy">Copy logframe</button>
+    <button type="button" id="cpy2">Copy tracking table</button>
+    <span class="msg" id="msg"></span>
+  </div>
+  <p class="note">Click any cell to edit it before you copy. Codes in green show where an indicator comes from; "Common practice" means a widely used indicator with no single owner.</p>
+  <div class="scroll"><table class="mx stack" id="mx"><tbody><tr><td>Loading indicators…</td></tr></tbody></table></div>
+  <h2 style="font-size:24px">Indicator tracking table</h2>
+  <div class="scroll"><table class="stack" id="tt"></table></div>
+  <p class="note">Indicator names are shortened or adapted from their sources. Check each one against your donor's required list and the source's own definition, and set baselines from your baseline survey.</p>
+</section>
+</main>
+
+<footer class="band foot">
+  <span>© <span id="yr"></span> Logframe Kenya · Nairobi</span>
+  <span><a href="privacy.html">Privacy</a> · <a href="indicators.html">Indicator bank</a></span>
+</footer>
+
+<script src="assets/common.js"></script>
+<script src="assets/generator.js"></script>
+</body>
+</html>
