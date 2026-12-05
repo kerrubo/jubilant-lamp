@@ -40,6 +40,7 @@ def fx(t):
 
 def nav(current=""):
     links = [("index.html", "Home"), ("generator.html", "Logframe builder"),
+             ("theory-of-change.html", "Theory of change"),
              ("how-to-write-a-logframe.html", "How to write a logframe"),
              ("indicators.html", "Indicators"), ("index.html#pricing", "Pricing")]
     return "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == current else ""}>{t}</a>' for h, t in links)
@@ -104,7 +105,7 @@ def page(key, fname, title, intro):
 <div class="others">{others}</div>
 </div></main>
 <footer class="band foot">
-  <span>© <span id="yr"></span> LogframeKit · Made in Nairobi</span>
+  <span>© <span id="yr"></span> LogframeKit</span>
   <span><a href="privacy.html">Privacy</a> · <a href="how-to-write-a-logframe.html">How to write a logframe</a> · <a href="generator.html">Logframe builder</a></span>
 </footer>
 <script src="assets/common.js"></script>
@@ -119,7 +120,7 @@ for key, (fname, title, intro) in PAGES.items():
     print("wrote", fname)
 
 if SITE_URL:
-    urls = ["", "generator.html", "how-to-write-a-logframe.html", "indicators.html", "privacy.html"] + [p[0] for p in PAGES.values()]
+    urls = ["", "generator.html", "theory-of-change.html", "how-to-write-a-logframe.html", "indicators.html", "privacy.html"] + [p[0] for p in PAGES.values()]
     body = "".join(f"<url><loc>{SITE_URL}/{u}</loc></url>" for u in urls)
     (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>\n', encoding="utf-8")
     print("wrote sitemap.xml")

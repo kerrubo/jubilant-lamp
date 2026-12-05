@@ -41,7 +41,7 @@
      "f": "Baseline, endline"
     },
     {
-     "t": "% of children under 5 in {l} with diarrhoea in the last 2 weeks",
+     "t": "% reduction in children under 5 in {l} with diarrhoea in the last 2 weeks",
      "src": "DHS/MICS",
      "kw": [
       "diarrhoea",
@@ -49,10 +49,11 @@
       "health"
      ],
      "u": "%",
-     "tg": "Reduce by 30%",
      "d": "Sex, age",
      "s": "Household survey",
-     "f": "Baseline, midline, endline"
+     "f": "Baseline, midline, endline",
+     "p": 30,
+     "chg": true
     }
    ],
    "outcome": [
@@ -397,7 +398,7 @@
      "f": "Termly"
     },
     {
-     "t": "Dropout rate among learners in target schools",
+     "t": "Dropout rate among learners in target schools (maximum)",
      "src": "Common practice",
      "kw": [
       "dropout",
@@ -405,10 +406,10 @@
       "girls"
      ],
      "u": "%",
-     "tg": "Below 5%",
      "d": "Sex, grade",
      "s": "School records",
-     "f": "Annually"
+     "f": "Annually",
+     "p": 5
     },
     {
      "t": "% of target schools offering basic services (water, sanitation, electricity, adapted infrastructure)",
@@ -539,7 +540,7 @@
   "health": {
    "goal": [
     {
-     "t": "Prevalence of stunting among children under 5 in {l}",
+     "t": "% reduction in stunting prevalence among children under 5 in {l}",
      "src": "SDG 2.2.1 / WV CWB",
      "kw": [
       "stunt",
@@ -547,10 +548,11 @@
       "malnutrition"
      ],
      "u": "%",
-     "tg": "Reduce by 20%",
      "d": "Sex, age",
      "s": "Anthropometric survey",
-     "f": "Baseline, endline"
+     "f": "Baseline, endline",
+     "p": 20,
+     "chg": true
     },
     {
      "t": "% of births in {l} attended by skilled health personnel",
@@ -568,18 +570,19 @@
      "f": "Annually"
     },
     {
-     "t": "Under-5 mortality rate in {l}",
+     "t": "% reduction in the under-5 mortality rate in {l}",
      "src": "SDG 3.2.1",
      "kw": [
       "mortality",
       "death",
       "child survival"
      ],
-     "u": "#",
-     "tg": "Reduce by 25%",
+     "u": "%",
      "d": "Sex",
      "s": "KDHS, county health records",
-     "f": "Baseline, endline"
+     "f": "Baseline, endline",
+     "p": 25,
+     "chg": true
     }
    ],
    "outcome": [
@@ -813,47 +816,50 @@
      "f": "Baseline, midline, endline"
     },
     {
-     "t": "% of households in {l} below the poverty line",
+     "t": "Percentage-point reduction in households in {l} below the poverty line",
      "src": "Common practice",
      "kw": [
       "poverty",
       "income",
       "wellbeing"
      ],
-     "u": "%",
-     "tg": "Reduce by 20 points",
+     "u": "#",
      "d": "Household head sex",
      "s": "Household economic survey (e.g. Poverty Probability Index)",
-     "f": "Baseline, endline"
+     "f": "Baseline, endline",
+     "a": 20,
+     "chg": true
     },
     {
-     "t": "% of youth (15–24) in {l} not in education, employment or training",
+     "t": "Percentage-point reduction in youth (15–24) in {l} not in education, employment or training",
      "src": "SDG 8.6.1",
      "kw": [
       "youth",
       "neet",
       "unemploy"
      ],
-     "u": "%",
-     "tg": "Reduce by 15 points",
+     "u": "#",
      "d": "Sex, age",
      "s": "Household survey",
-     "f": "Baseline, endline"
+     "f": "Baseline, endline",
+     "a": 15,
+     "chg": true
     }
    ],
    "outcome": [
     {
-     "t": "Average monthly income of {g}",
+     "t": "% increase in average monthly income of {g}",
      "src": "Common practice",
      "kw": [
       "income",
       "earn"
      ],
      "u": "%",
-     "tg": "Increase by 30%",
      "d": "Sex, age",
      "s": "Income tracking survey",
-     "f": "Bi-annually"
+     "f": "Bi-annually",
+     "p": 30,
+     "chg": true
     },
     {
      "t": "% of {g} running a profitable enterprise 12 months after support",
@@ -1046,7 +1052,7 @@
   "peace": {
    "goal": [
     {
-     "t": "Conflict-related deaths per 100,000 population in {l}",
+     "t": "% reduction in conflict-related deaths per 100,000 population in {l}",
      "src": "SDG 16.1.2",
      "kw": [
       "death",
@@ -1054,11 +1060,12 @@
       "conflict",
       "killing"
      ],
-     "u": "#",
-     "tg": "Reduce by 50%",
+     "u": "%",
      "d": "Sex, age, cause",
      "s": "Police records, ACLED, peace committee logs",
-     "f": "Quarterly"
+     "f": "Quarterly",
+     "p": 50,
+     "chg": true
     },
     {
      "t": "% of residents of {l} who feel safe walking alone around their area after dark",
@@ -1075,7 +1082,7 @@
      "f": "Baseline, midline, endline"
     },
     {
-     "t": "Social Cohesion Index score for {l} (trust, peace, identity, diversity, prosperity, equity)",
+     "t": "Percentage-point increase in the Social Cohesion Index score for {l} (trust, peace, identity, diversity, prosperity, equity)",
      "src": "KIPPRA / NCIC SCI",
      "kw": [
       "cohesion",
@@ -1083,14 +1090,15 @@
       "peace",
       "trust"
      ],
-     "u": "%",
-     "tg": "Increase by 10 points",
+     "u": "#",
      "d": "Sex, age, ethnic/religious group",
      "s": "Social cohesion survey using the KIPPRA SCI method",
-     "f": "Baseline, endline"
+     "f": "Baseline, endline",
+     "a": 10,
+     "chg": true
     },
     {
-     "t": "# of violent conflict incidents reported in {l}",
+     "t": "% reduction in violent conflict incidents reported in {l}",
      "src": "Common practice",
      "kw": [
       "incident",
@@ -1098,11 +1106,12 @@
       "conflict",
       "attack"
      ],
-     "u": "#",
-     "tg": "Reduce by 40%",
+     "u": "%",
      "d": "Type of conflict, location",
      "s": "Police and peace committee records, ACLED",
-     "f": "Quarterly"
+     "f": "Quarterly",
+     "p": 40,
+     "chg": true
     }
    ],
    "outcome": [
@@ -1231,7 +1240,7 @@
      "f": "Baseline, endline"
     },
     {
-     "t": "% of people who felt discriminated against or harassed in the past 12 months",
+     "t": "% reduction in people who felt discriminated against or harassed in the past 12 months",
      "src": "SDG 16.b.1",
      "kw": [
       "discriminat",
@@ -1241,10 +1250,11 @@
       "religio"
      ],
      "u": "%",
-     "tg": "Reduce by 30%",
      "d": "Sex, age, ground of discrimination",
      "s": "Perception survey",
-     "f": "Baseline, endline"
+     "f": "Baseline, endline",
+     "p": 30,
+     "chg": true
     },
     {
      "t": "% of people who believe public resources are equitably allocated",
@@ -1460,7 +1470,7 @@
   "cp": {
    "goal": [
     {
-     "t": "% of children 1–17 in {l} who experienced physical punishment or psychological aggression by caregivers in the past month",
+     "t": "% reduction in children 1–17 in {l} who experienced physical punishment or psychological aggression by caregivers in the past month",
      "src": "SDG 16.2.1",
      "kw": [
       "violence",
@@ -1469,13 +1479,14 @@
       "abuse"
      ],
      "u": "%",
-     "tg": "Reduce by 25%",
      "d": "Sex, age",
      "s": "Household survey (MICS module)",
-     "f": "Baseline, endline"
+     "f": "Baseline, endline",
+     "p": 25,
+     "chg": true
     },
     {
-     "t": "% of women aged 20–24 in {l} married before age 18",
+     "t": "% reduction in women aged 20–24 in {l} married before age 18",
      "src": "SDG 5.3.1",
      "kw": [
       "marriage",
@@ -1483,13 +1494,14 @@
       "early"
      ],
      "u": "%",
-     "tg": "Reduce by 25%",
      "d": "Age",
      "s": "Household survey",
-     "f": "Baseline, endline"
+     "f": "Baseline, endline",
+     "p": 25,
+     "chg": true
     },
     {
-     "t": "% of girls and women 15–49 in {l} who have undergone FGM",
+     "t": "% reduction in girls and women 15–49 in {l} who have undergone FGM",
      "src": "SDG 5.3.2",
      "kw": [
       "fgm",
@@ -1497,10 +1509,11 @@
       "harmful"
      ],
      "u": "%",
-     "tg": "Reduce by 20%",
      "d": "Age",
      "s": "Household survey",
-     "f": "Baseline, endline"
+     "f": "Baseline, endline",
+     "p": 20,
+     "chg": true
     },
     {
      "t": "% of children under 5 in {l} whose births are registered",
@@ -1609,7 +1622,7 @@
      "f": "Quarterly"
     },
     {
-     "t": "Mean asset score reported by adolescents 12–18 (Developmental Assets Profile)",
+     "t": "% increase in mean asset score reported by adolescents 12–18 (Developmental Assets Profile)",
      "src": "WV CWB",
      "kw": [
       "adolescent",
@@ -1618,11 +1631,12 @@
       "life skill",
       "empower"
      ],
-     "u": "#",
-     "tg": "Increase by 10%",
+     "u": "%",
      "d": "Sex, age",
      "s": "Developmental Assets Profile survey",
-     "f": "Baseline, endline"
+     "f": "Baseline, endline",
+     "p": 10,
+     "chg": true
     }
    ],
    "output": [
@@ -1723,7 +1737,7 @@
   "agri": {
    "goal": [
     {
-     "t": "Prevalence of moderate or severe food insecurity in {l} (FIES)",
+     "t": "% reduction in moderate or severe food insecurity in {l} (FIES)",
      "src": "SDG 2.1.2",
      "kw": [
       "food",
@@ -1732,10 +1746,11 @@
       "insecurity"
      ],
      "u": "%",
-     "tg": "Reduce by 20%",
      "d": "Household head sex",
      "s": "Household survey (FIES module)",
-     "f": "Baseline, midline, endline"
+     "f": "Baseline, midline, endline",
+     "p": 20,
+     "chg": true
     },
     {
      "t": "% of households in {l} with an acceptable Food Consumption Score",
@@ -1751,7 +1766,7 @@
      "f": "Baseline, midline, endline"
     },
     {
-     "t": "Average household dietary diversity score in {l}",
+     "t": "Average household dietary diversity score in {l} (food groups, out of 12)",
      "src": "FANTA HDDS",
      "kw": [
       "diet",
@@ -1759,15 +1774,16 @@
       "diversity"
      ],
      "u": "#",
-     "tg": "6 or more food groups",
      "d": "Household head sex",
      "s": "Household survey",
-     "f": "Baseline, endline"
+     "f": "Baseline, endline",
+     "a": 6,
+     "keep": true
     }
    ],
    "outcome": [
     {
-     "t": "Average yield per acre of target crops",
+     "t": "% increase in average yield per acre of target crops",
      "src": "SDG 2.3.1 (adapted)",
      "kw": [
       "yield",
@@ -1775,10 +1791,11 @@
       "productiv"
      ],
      "u": "%",
-     "tg": "Increase by 40%",
      "d": "Crop, farmer sex",
      "s": "Crop cut surveys",
-     "f": "Each season"
+     "f": "Each season",
+     "p": 40,
+     "chg": true
     },
     {
      "t": "# of farmers applying improved management practices or technologies",
@@ -1826,7 +1843,7 @@
      "f": "Each season"
     },
     {
-     "t": "Post-harvest losses among target farmers",
+     "t": "% reduction in post-harvest losses among target farmers",
      "src": "Common practice",
      "kw": [
       "post-harvest",
@@ -1834,10 +1851,11 @@
       "loss"
      ],
      "u": "%",
-     "tg": "Reduce by 30%",
      "d": "Crop",
      "s": "Post-harvest survey",
-     "f": "Each season"
+     "f": "Each season",
+     "p": 30,
+     "chg": true
     },
     {
      "t": "% of households with a reduced Coping Strategies Index score",

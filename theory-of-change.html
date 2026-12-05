@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free theory of change maker: diagrams and templates | LogframeKit</title>
+<meta name="description" content="Make a theory of change diagram in minutes: results chain, outcome tree, logic model or staircase pathway, with assumptions and an if-then statement. Download as PNG or SVG.">
+<meta property="og:title" content="Free theory of change maker | LogframeKit">
+<meta property="og:description" content="Make a theory of change diagram in minutes and download it as an image.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<meta name="theme-color" content="#00a862">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start;max-width:1600px;margin-inline:auto}
+@media(max-width:980px){.wrap{grid-template-columns:minmax(0,1fr)}}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px}
+@media(min-width:981px){form{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.oc{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:10px;background:var(--bg)}
+.oc h3{font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.hint{font-size:13px;color:var(--mute);font-weight:400}
+button.x{min-height:36px;padding:0 10px;font-size:13px}
+.proj{display:grid;gap:8px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.proj .row button{min-height:38px;padding:0 12px;font-size:14px}
+.out{display:grid;gap:22px}
+.out h1{font-size:clamp(26px,3vw,36px)}
+.out h2{font-size:24px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-size:14px;margin-top:6px}
+.msg{font-size:14px;color:var(--gd);font-weight:600}
+td.lv{font-family:"Space Grotesk",sans-serif;font-weight:600}
+tr.goal td{background:var(--mist)}
+tr.oc1 td{background:color-mix(in srgb,var(--mist) 55%,transparent)}
+tr.io td{background:color-mix(in srgb,var(--mist) 25%,transparent)}
+tr.act td{color:var(--mute)}
+#ltobox[hidden]{display:none}
+td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
+.mx{min-width:1000px}
+@media(max-width:600px){.mx{min-width:0}}
+[contenteditable]:focus{outline:2px solid var(--g);background:var(--bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-radius:0;background:none;min-height:44px;padding:0 14px;font-weight:600;color:var(--mute);box-shadow:inset 0 -3px transparent}
+.tabs button[aria-selected=true]{color:var(--ink);box-shadow:inset 0 -3px var(--g)}
+#qbadge:not(:empty){margin-left:4px}
+[role=tabpanel]{display:grid;gap:16px}
+[role=tabpanel][hidden]{display:none}
+</style>
+</head>
+<body data-mode="toc">
+<header class="top">
+  <a class="brand" href="index.html"><i>LK</i>LogframeKit</a>
+  <nav><a href="index.html">Home</a><a href="generator.html">Logframe builder</a><a href="theory-of-change.html" aria-current="page">Theory of change</a><a href="how-to-write-a-logframe.html">How to write a logframe</a><a href="indicators.html">Indicators</a><a href="index.html#pricing">Pricing</a></nav>
+</header>
+
+<main class="band wrap">
+<form id="f" autocomplete="off">
+  <div class="proj">
+    <label>My projects<select id="plist"></select></label>
+    <div class="row">
+      <button type="button" id="pnew">New</button>
+      <button type="button" id="pdup">Duplicate</button>
+      <button type="button" id="pdel">Delete</button>
+      <button type="button" id="pexp">Save to file</button>
+      <button type="button" id="pimp">Open file</button>
+      <input type="file" id="pfile" accept=".json,application/json" hidden>
+    </div>
+    <p class="note" id="pnote">Projects save automatically in this browser.</p>
+  </div>
+  <div class="row"><button type="button" id="sample">Load sample</button><button type="button" id="clear">Clear form</button></div>
+  <label>Project title<input id="title"></label>
+  <label>Organisation<input id="org"></label>
+  <div class="two">
+    <label>Sector <span class="hint">suggests assumptions</span><select id="sector"></select></label>
+    <label>Wording style<select id="fmt"></select></label>
+  </div>
+  <div class="two">
+    <label>Location<input id="loc" placeholder="e.g. Witu, Lamu"></label>
+    <label>Duration<input id="dur" placeholder="e.g. 3 years"></label>
+  </div>
+  <label>Target group<input id="grp" placeholder="e.g. households"></label>
+  <label>Goal (long-term impact)<textarea id="goal"></textarea></label>
+  <label>Outcome levels<select id="olv"><option value="one">Outcomes only</option><option value="two">Long-term and intermediate outcomes</option></select></label>
+  <div id="ltobox" class="oc" hidden>
+    <label>Long-term outcomes <span class="hint">one per line: the lasting changes your intermediate outcomes add up to</span><textarea id="lto"></textarea></label>
+  </div>
+  <div id="ocs" style="display:grid;gap:12px"></div>
+  <button type="button" id="addoc">+ Add outcome</button>
+  <label>Assumptions <span class="hint">optional, one per line, from the bottom step up. Leave empty to use suggested ones.</span><textarea id="asm" placeholder="e.g. Funds are released on time"></textarea></label>
+</form>
+
+<section class="out" aria-live="polite">
+  <div><h1 id="ptitle">Your theory of change</h1><div class="meta" id="meta"></div></div>
+  <p class="mute">Describe your goal, the changes you expect and what you will do. Pick a diagram style, then download it as an image for your proposal or presentation. <span class="msg" id="msg"></span></p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" aria-controls="t-toc" id="b-toc">Diagram</button>
+    <button role="tab" aria-selected="false" aria-controls="t-qc" id="b-qc">Quality check <span id="qbadge"></span></button>
+  </div>
+
+<style>
+.score{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.score b{font:600 46px/1 "Space Grotesk",sans-serif}
+.meter{flex:1 1 220px;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--g)}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.checks li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-radius:10px}
+.checks li::before{content:"";width:12px;height:12px;border-radius:50%;margin-top:5px;background:var(--g)}
+.checks li.warn::before{background:#e0a100}
+.checks li.bad::before{background:#d64545}
+.checks small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+</style>
+  <div role="tabpanel" id="t-qc" aria-labelledby="b-qc" hidden>
+    <div class="score"><b id="qscore">–</b><div class="meter"><i id="qbar" style="width:0"></i></div></div>
+    <ul class="checks" id="qlist"></ul>
+  </div>
+
+<style>
+.tocbar{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:10px;align-items:end}
+.tocbar .row{justify-content:flex-end}
+@media(max-width:700px){.tocbar{grid-template-columns:minmax(0,1fr)}.tocbar .row{justify-content:flex-start}}
+.tpls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.tpls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tpls button{display:grid;gap:6px;justify-items:start;min-height:0;padding:10px;text-align:left;font-weight:600;font-size:14px}
+.tpls button[aria-pressed=true]{border:2px solid var(--g);padding:9px}
+.tpls svg{width:100%;height:auto;border-radius:6px;background:#fff;border:1px solid var(--line)}
+.tocwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tocwrap svg{display:block;width:100%;height:auto;min-width:760px}
+.tocn{display:grid;gap:10px;max-width:80ch}
+</style>
+  <div role="tabpanel" id="t-toc" aria-labelledby="b-toc">
+    <div class="tpls" id="tpls" role="group" aria-label="Diagram style"></div>
+    <div class="tocbar">
+      <label>Colours<select id="tocpal"></select></label>
+      <div class="row"><button class="pri" type="button" id="tocpng">Download image (PNG)</button><button type="button" id="tocsvgdl">Download SVG</button></div>
+    </div>
+    <div class="tocwrap" id="tocsvg"></div>
+    <label class="row" style="font-weight:400;gap:10px"><input type="checkbox" id="credit" checked disabled style="width:auto;min-height:0"> Show "Made with LogframeKit" on diagrams</label>
+    <p class="note" id="creditnote">Removing the credit is part of the paid plans, coming soon.</p>
+
+    <p class="note">PNG is ready to insert in Word, PowerPoint or Canva. SVG stays sharp at any size and can be edited in Illustrator, Inkscape or PowerPoint (Insert → Pictures, then "Convert to shape").</p>
+    <h2>Theory of change statement</h2>
+    <div class="tocn" id="tocn"></div>
+    <div class="row"><button type="button" id="cpys">Copy statement</button></div>
+  </div>
+
+  <div class="cta-lf"><p class="mute">Need a logframe too? Your theory of change is saved as a project, so you can <a href="generator.html">open it in the logframe builder</a> to add indicators, targets and means of verification.</p></div>
+</section>
+</main>
+
+<footer class="band foot">
+  <span>© <span id="yr"></span> LogframeKit</span>
+  <span><a href="privacy.html">Privacy</a> · <a href="how-to-write-a-logframe.html">How to write a logframe</a> · <a href="indicators.html">Indicators</a></span>
+</footer>
+
+<script src="assets/common.js"></script>
+<script src="assets/toc.js"></script>
+<script src="assets/generator.js"></script>
+</body>
+</html>

@@ -8,6 +8,7 @@ Hosted on Netlify from the GitHub repository `kerrubo/jubilant-lamp` (branch `ma
 | File | What it is |
 |---|---|
 | `index.html` | Home page: features, sectors, pricing, questions |
+| `theory-of-change.html` | Theory of change only (same builder code in "toc" mode: diagram, statement, quality check, own assumptions). Projects are shared with the logframe builder |
 | `generator.html` + `assets/generator.js` | The logframe builder (projects, donor formats, quality check, theory of change, Word and Excel downloads) |
 | `how-to-write-a-logframe.html` | Step-by-step guide, the main page for Google search traffic |
 | `indicators.html` | Searchable indicator bank |
@@ -28,6 +29,7 @@ Hosted on Netlify from the GitHub repository `kerrubo/jubilant-lamp` (branch `ma
 - **Donor formats:** standard logframe, EU logframe matrix, FCDO-style (with milestones), US-style results framework.
 - **Quality check:** flags outcomes written as activities, outputs that read like outcomes, outcomes without outputs, activities without outputs, too many outcomes or outputs, missing goal, location or beneficiaries, repeated statements.
 - **Theory of change:** four drawn templates (results chain, outcome tree, logic model, staircase pathway) in four colour schemes (LogframeKit green, donor blue, warm earth, black and white for printing), downloadable as PNG or SVG (`assets/toc.js`), plus an "if… then…" statement.
+- **Credit:** diagrams and Word files carry "Made with LogframeKit". Removing it is a paid-plan feature: `LF.paid()` in `assets/common.js` must return true, which only the future M-Pesa payment step should set.
 - **Downloads:** Word (.doc, landscape, includes logframe, theory of change and tracking table) and Excel (.xlsx, two sheets). Cell edits made on screen are included.
 - Opening `generator.html#wash` (or any sector key) starts a new project in that sector.
 
@@ -43,7 +45,7 @@ In Netlify: **Domain management → Add a domain**. Buying through Netlify sets 
 
 ## Releasing changes
 
-When you change any file, raise `VERSION` in `sw.js` (e.g. `lf-v5` → `lf-v6`) so visitors who installed the app receive the new copy.
+When you change any file, raise `VERSION` in `sw.js` (e.g. `lf-v6` → `lf-v7`) so visitors who installed the app receive the new copy.
 
 ## Adding indicators
 
@@ -63,7 +65,7 @@ Each indicator in `data/indicators.json` looks like this:
 - `src` source code shown in green, e.g. `SDG 6.2.1`; use `Common practice` when there is no single source
 - `kw` words that, when found in an outcome or output, make the builder choose this indicator
 - `u` unit: `%` or `#`
-- target: `p` (a percentage), `a` (a fixed number), `r` (a share of beneficiaries, e.g. 0.3), or `tg` (free text such as "Reduce by 30%")
+- target: `p` (a percentage), `a` (a fixed number) or `r` (a share of beneficiaries, e.g. 0.3). Targets must always be a number or a percentage: word change indicators as "% reduction in…" or "Percentage-point increase in…" and add `"chg": true` (baseline shows 0, milestone is half the target). `"keep": true` marks a score whose milestone should not be halved
 - `d` disaggregation, `s` data source or tool, `f` collection frequency
 
 After editing, run `python3 tools/build_pages.py` so the sector pages match.

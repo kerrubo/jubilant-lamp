@@ -3,7 +3,10 @@
 {
 const $ = s => document.querySelector(s);
 const esc = LF.esc, CP = LF.CP;
-const F = ['title','org','sector','fmt','loc','dur','grp','ben','goal','olv','lto'];
+const MODE = document.body.dataset.mode || 'lf';   // 'lf' = logframe builder, 'toc' = theory of change only
+const FALL = ['title','org','sector','fmt','loc','dur','grp','ben','goal','olv','lto','asm'];
+const F = FALL.filter(k => document.getElementById(k));
+const on = (sel, ev, fn) => { const el = $(sel); if (el) el.addEventListener(ev, fn); };
 let SECT = {}, LIB = {}, ocs = [], M = [], TT = [], cur = null;
 $('#yr').textContent = new Date().getFullYear();
 
@@ -17,7 +20,7 @@ const FMT = {
          note:'Follows the EU logframe matrix layout: overall objective, specific objectives, outputs. Add reference years to baselines and targets.'},
   fcdo: {name:'FCDO-style logframe', lv:['Impact','Outcome','Output','Activities'], lv2:['Impact','Outcome','Intermediate outcome','Output','Activities'], ms:true,
          cols:['Level','Narrative','Indicators','Baseline','Milestone (mid-term)','Target','Source','Assumptions'],
-         note:'FCDO-style logframes add milestones between baseline and target. Mid-term milestones are set at half the target as a starting point.'},
+         note:'FCDO-style logframes add milestones between baseline and target. Mid-term milestones start at about half the target (10 points below the target for percentage levels); adjust them once baselines are known.'},
   us:   {name:'US-style results framework', lv:['Goal','Intermediate Result (IR)','Sub-IR','Illustrative activities'], lv2:['Goal','Intermediate Result (IR)','Sub-IR','Output','Illustrative activities'],
          cols:['Level','Result statement','Indicators','Baseline','Target','Data source','Assumptions'],
          note:'US-style results framework: goal, intermediate results and sub-intermediate results. Use the funder\'s standard indicators where they apply.'}
@@ -101,7 +104,12 @@ function setForm(d) {
   ocs = (d.ocs && d.ocs.length ? d.ocs : [{o:'',p:'',a:''}]).map(x => ({o:x.o||'', p:x.p||'', a:x.a||'', l: x.l ?? '0'}));
   drawOcs(); gen();
 }
-function read() { const d = {}; F.forEach(k => d[k] = $('#'+k).value.trim()); d.ocs = ocs.map(x => ({...x})); return d; }
+// Keeps fields this page does not show (e.g. beneficiaries on the theory of change page) when saving.
+function read() {
+  const prev = (cur && (store.all()[cur] || {}).data) || {};
+  const d = {}; FALL.forEach(k => d[k] = prev[k] ?? '');
+  F.forEach(k => d[k] = $('#'+k).value.trim()); d.ocs = ocs.map(x => ({...x})); return d;
+}
 const lines = s => String(s || '').split('\n').map(x => x.trim()).filter(Boolean);
 
 /* ---------- indicator matching ---------- */
@@ -121,9 +129,15 @@ function gen() {
   const ben = Math.max(0, parseInt(d.ben) || 0), g = d.grp || 'target households', l = d.loc || 'the project area';
   const fill = t => t.replace('{g}', g).replace('{l}', l);
   const num = it => it.a ?? Math.max(1, Math.round(ben * (it.r || 0.2)));
-  const tgt = it => it.tg ? it.tg : it.u === '%' ? it.p + '%' : num(it).toLocaleString('en-KE');
-  const mil = it => it.tg ? 'Halfway to target' : it.u === '%' ? 'Halfway from baseline to ' + it.p + '%' : Math.round(num(it) / 2).toLocaleString('en-KE');
-  const base = it => it.u === '#' && !it.tg ? '0' : 'Set at baseline';
+  const fmtN = n => Number(n).toLocaleString('en-KE');
+  // Targets and milestones are always a number or a percentage.
+  const tgt = it => it.u === '%' ? it.p + '%' : fmtN(num(it));
+  const mil = it => {
+    if (it.u === '%') return (it.chg ? Math.round(it.p / 2) : it.p >= 20 ? it.p - 10 : it.p) + '%';
+    if (it.keep) return fmtN(Math.max(0, num(it) - 1));
+    return fmtN(Math.max(it.chg ? 0 : 1, Math.round(num(it) / 2)));
+  };
+  const base = it => it.chg ? (it.u === '%' ? '0%' : '0') : it.u === '#' ? (it.keep ? 'Set at baseline' : '0') : 'Set at baseline';
   const ind = (it, lv) => { const o = {t: fill(it.t), src: it.src, b: base(it), m: mil(it), tg: tgt(it), s: it.s};
     TT.push({t: o.t, lv, src: it.src, u: it.u === '%' ? 'Percentage' : 'Number', d: it.d, f: it.f, s: it.s}); return o; };
   M = []; TT = [];
@@ -144,7 +158,8 @@ function gen() {
     M.push({lv: ll, cls:'oc1', n: gp.t || 'Add long-term outcome', I: pick(L.outcome, gp.t + ' ' + gp.ios.map(i => ocs[i].o).join(' '), 2, uo).map(x => ind(x, ll)), a: L.assume[(k + 1) % L.assume.length]});
     gp.ios.forEach(i => ocRows(i, 1));
   });
-  render(d, X); check(d); toc(d, X);
+  if (MODE !== 'toc') render(d, X);
+  check(d); toc(d, X);
 }
 
 const tag = s => s && s !== CP ? ` <span class="src">[${esc(s)}]</span>` : '';
@@ -205,9 +220,9 @@ function check(d) {
   if (d.goal && filled.some(o => o.o.trim().toLowerCase() === d.goal.toLowerCase())) push('bad', 'An outcome repeats the goal', 'The goal is the wider change; outcomes are the specific changes your project achieves.');
   const bad = out.filter(x => x.lvl === 'bad').length, warn = out.filter(x => x.lvl === 'warn').length;
   const score = Math.max(0, 100 - bad * 15 - warn * 6);
-  if (!out.length) push('ok', 'No problems found', 'The logic reads well. Check the indicators against your donor\'s required list before submitting.');
+  if (!out.length) push('ok', 'No problems found', MODE === 'toc' ? 'The pathway reads well. Read it from the bottom up to check each step follows from the one before.' : 'The logic reads well. Check the indicators against your donor\'s required list before submitting.');
   const nOut = ocs.reduce((a, o) => a + lines(o.p).length, 0);
-  push('ok', `${T ? lines(d.lto).length + ' long-term, ' + filled.length + ' intermediate outcome' + (filled.length === 1 ? '' : 's') : filled.length + ' outcome' + (filled.length === 1 ? '' : 's')}, ${nOut} output${nOut === 1 ? '' : 's'}, ${TT.length} indicators`, 'Each outcome and output has standard indicators with baselines, targets and means of verification.');
+  push('ok', `${MODE === 'toc' ? '' : ''}${T ? lines(d.lto).length + ' long-term, ' + filled.length + ' intermediate outcome' + (filled.length === 1 ? '' : 's') : filled.length + ' outcome' + (filled.length === 1 ? '' : 's')}, ${nOut} output${nOut === 1 ? '' : 's'}${MODE === 'toc' ? '' : ', ' + TT.length + ' indicators'}`, MODE === 'toc' ? 'Each step of the pathway is shown in the diagram. Add your own assumptions to make the logic explicit.' : 'Each outcome and output has standard indicators with baselines, targets and means of verification.');
   $('#qscore').textContent = score;
   $('#qbar').style.width = score + '%';
   $('#qbadge').textContent = bad + warn ? `(${bad + warn})` : '';
@@ -226,11 +241,15 @@ function toc(d, X) {
       outs: lines(o.p).map((p, j) => ({label: `${LV.out} ${n}.${j+1}`, text: p})),
       acts: lines(o.a).map((a, k) => ({label: `${n}.${k+1}`, text: a}))}; });
   let pos = 0;
-  TOCDATA = {title: d.title, goal: d.goal, labels: [LV.g, LV.lto || LV.oc, LV.oc, LV.out],
+  TOCDATA = {title: d.title, goal: d.goal, custom: lines(d.asm), labels: [LV.g, LV.lto || LV.oc, LV.oc, LV.out],
     assume: {act: 'Funds are released on time and local leaders support the project', out: `${g[0].toUpperCase() + g.slice(1)} take part actively in project activities`, goal: 'Political and security situation in ' + (d.loc || 'the project area') + ' remains stable'},
     ocs: ocData,
     ltos: gs.map((gp, k) => { const r = {label: `${LV.lto} ${k+1}`, text: gp.t || 'Add long-term outcome', assume: L.assume[(k + 1) % L.assume.length], ios: gp.ios.map(() => pos++)}; return r; })};
   drawToc();
+  if (MODE === 'toc') {
+    $('#ptitle').textContent = d.title || 'Your theory of change';
+    $('#meta').innerHTML = [d.org, d.loc, d.dur].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('');
+  }
   const para = (o, i, n) => { const ps = lines(o.p).map(lc), as = lines(o.a).map(lc);
     return `<p><strong>${esc(LV.oc)} ${esc(n)}.</strong> If we ${esc(list(as) || 'carry out the planned activities')}, then ${esc(list(ps) || 'the planned outputs will be delivered')}. If these outputs are delivered, then we expect ${esc(lc(o.o.trim()))}, provided that ${esc(lc(L.assume[i % L.assume.length]))}.</p>`; };
   const st = [];
@@ -261,8 +280,13 @@ function drawTpls() {
 }
 function drawToc() {
   if (!TOCDATA) return;
-  $('#tocsvg').innerHTML = TOC.draw(TOCDATA, tocT, tocP);
+  $('#tocsvg').innerHTML = TOC.draw(TOCDATA, tocT, tocP, {credit: credit()});
 }
+// "Made with LogframeKit" credit: always on unless a paid plan is active.
+function credit() { const c = $('#credit'); return !(LF.paid() && c && !c.checked); }
+(() => { const c = $('#credit'); if (!c) return;
+  if (LF.paid()) { c.disabled = false; $('#creditnote').textContent = 'Untick to remove the credit from diagrams and downloads.'; }
+  c.addEventListener('change', () => drawToc()); })();
 function savePref() { try { localStorage.setItem('lfk-toc', JSON.stringify({t: tocT, p: tocP})); } catch (e) {} }
 $('#tocpal').innerHTML = Object.entries(TOC.PAL).map(([k, v]) => `<option value="${k}">${esc(v.name)}</option>`).join('');
 $('#tocpal').value = tocP;
@@ -270,9 +294,9 @@ drawTpls();
 $('#tpls').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; tocT = b.dataset.t; savePref(); drawTpls(); drawToc(); });
 $('#tocpal').addEventListener('change', e => { tocP = e.target.value; savePref(); drawTpls(); drawToc(); });
 const tocName = ext => `${slug()}-theory-of-change-${tocT}.${ext}`;
-$('#tocsvgdl').addEventListener('click', () => { save(new Blob([TOC.draw(TOCDATA, tocT, tocP)], {type: 'image/svg+xml'}), tocName('svg')); flash('SVG downloaded.'); });
+$('#tocsvgdl').addEventListener('click', () => { save(new Blob([TOC.draw(TOCDATA, tocT, tocP, {credit: credit()})], {type: 'image/svg+xml'}), tocName('svg')); flash('SVG downloaded.'); });
 $('#tocpng').addEventListener('click', async () => {
-  try { save(await TOC.png(TOC.draw(TOCDATA, tocT, tocP)), tocName('png')); flash('Image downloaded.'); }
+  try { save(await TOC.png(TOC.draw(TOCDATA, tocT, tocP, {credit: credit()})), tocName('png')); flash('Image downloaded.'); }
   catch (e) { flash('The image could not be made in this browser. Try "Download SVG".'); }
 });
 
@@ -307,7 +331,7 @@ tr.goal td{background:#eafaf2}ol{margin:0;padding-left:14pt}p{margin:0 0 6pt}</s
 <h2>Logframe</h2><table border="1">${cleanTable($('#mx'))}</table>
 <h2>Theory of change</h2>${$('#tocn').innerHTML}
 <h2>Indicator tracking table</h2><table border="1">${cleanTable($('#tt'))}</table>
-<p style="color:#666;font-size:8pt;margin-top:12pt">Prepared with LogframeKit. Indicators adapted from published frameworks; check against your donor's requirements.</p></div></body></html>`;
+${credit() ? '<p style="color:#666;font-size:8pt;margin-top:12pt">Prepared with LogframeKit. Indicators adapted from published frameworks; check against your donor\'s requirements.</p>' : ''}</div></body></html>`;
   save(new Blob(['﻿', doc], {type:'application/msword'}), slug() + '-logframe.doc');
   flash('Word file downloaded.');
 }
@@ -379,10 +403,14 @@ $('#pfile').addEventListener('change', async e => {
   try { const j = JSON.parse(await f.text()); const p = j.project || j; if (!p || !Array.isArray(p.ocs)) throw 0; createProject(p); flash('Project opened.'); }
   catch (err) { flash('That file is not a LogframeKit project.'); }
 });
-$('#dlw').addEventListener('click', downloadWord);
-$('#dlx').addEventListener('click', downloadExcel);
-$('#cpy').addEventListener('click', () => copy('#mx'));
-$('#cpy2').addEventListener('click', () => copy('#tt'));
+on('#dlw', 'click', downloadWord);
+on('#dlx', 'click', downloadExcel);
+on('#cpy', 'click', () => copy('#mx'));
+on('#cpy2', 'click', () => copy('#tt'));
+on('#cpys', 'click', async () => {
+  const txt = [...document.querySelectorAll('#tocn p')].map(p => p.innerText).join('\n\n');
+  try { await navigator.clipboard.writeText(txt); flash('Statement copied.'); } catch (e) { flash('Copy was blocked. Select the text and copy it manually.'); }
+});
 
 /* ---------- start ---------- */
 LF.lib().then(d => {

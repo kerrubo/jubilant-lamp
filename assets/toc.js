@@ -1,7 +1,7 @@
 // Theory of change graphics: four templates drawn as SVG, four colour schemes, PNG/SVG export.
 // Text is measured with Arial so the downloaded image matches what is shown on screen.
 window.TOC = (() => {
-let W = 1200; const M = 40, FONT = 'Arial, Helvetica, sans-serif';
+let W = 1200, CREDIT = true; const M = 40, FONT = 'Arial, Helvetica, sans-serif';
 
 const PAL = {
   green: {name:'LogframeKit green', goal:'#00a862', goalInk:'#04170d', oc:'#d9f4e6', ocLine:'#7fd3a8', out:'#ffffff', outLine:'#b9c9c0', act:'#f1f5f3', actLine:'#dfe6e2', ink:'#0b0b10', mute:'#5b5f66', arrow:'#00824c', band:'#f7f9f8',
@@ -57,11 +57,11 @@ function header(d, p) {
   return {s: t.s + sub.s, h: M + t.h + 6 + sub.h + 26};
 }
 function assumptionsBand(d, p, y) {
-  const items = [d.assume.act, d.assume.out, ...d.ocs.map(o => o.assume), ...(d.ltos || []).map(o => o.assume), d.assume.goal].filter((v, i, a) => v && a.indexOf(v) === i);
+  const items = (d.custom && d.custom.length ? d.custom : [d.assume.act, d.assume.out, ...d.ocs.map(o => o.assume), ...(d.ltos || []).map(o => o.assume), d.assume.goal]).filter((v, i, a) => v && a.indexOf(v) === i);
   const b = box(M, y, W - 2 * M, {label:'Assumptions', body: items.join('  •  '), fill: p.band, stroke: p.actLine, ink: p.ink, labelInk: p.arrow, size: 13});
   return b;
 }
-const footer = (p, y) => `<text x="${W - M}" y="${y + 18}" font-family="${FONT}" font-size="11" fill="${p.mute}" text-anchor="end">Made with LogframeKit</text>`;
+const footer = (p, y) => !CREDIT ? '' : `<text x="${W - M}" y="${y + 18}" font-family="${FONT}" font-size="11" fill="${p.mute}" text-anchor="end">Made with LogframeKit</text>`;
 const wrapSvg = (h, p, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${h}" width="${W}" height="${h}" role="img" aria-label="Theory of change diagram"><rect width="${W}" height="${h}" fill="#ffffff"/>${arrowDef(p.arrow)}${body}</svg>`;
 const flat = d => ({
   acts: d.ocs.flatMap(o => o.acts),
@@ -181,7 +181,7 @@ function stairs(d, p) {
   const hd = header(d, p), cw = (W - 2 * M) / n, pad = 16, sc = stepCols(p, n), last = n - 1;
   const cols = C.map(c => c.items.map(it => it.text));
   const two = n === 5;
-  const calls = [d.assume.act, d.assume.out, d.ocs[0] ? d.ocs[0].assume : '', two && d.ltos[0] ? d.ltos[0].assume : ''].slice(0, n - 1);
+  const calls = (d.custom && d.custom.length ? C.slice(0, n - 1).map((_, i) => d.custom[i] || '') : [d.assume.act, d.assume.out, d.ocs[0] ? d.ocs[0].assume : '', two && d.ltos[0] ? d.ltos[0].assume : '']).slice(0, n - 1);
   const size = i => i === last ? 16 : 13;
   const content = cols.map((items, i) => wrap(C[i].h, cw - pad * 2, 16, true).length * lh(16) + 14 + (items.length ? items : ['Not added yet']).reduce((a, t) => a + wrap(t, cw - pad * 2 - 12, size(i), i === last).length * lh(size(i)) + 8, 0) + pad * 2);
   const callH = calls.map(c => c ? 17 + wrap(c, cw - 20, 12).length * lh(12) : 0);
@@ -208,7 +208,7 @@ function stairs(d, p) {
 }
 
 const DRAW = {chain, tree, logic, stairs};
-function draw(d, tpl, pal) { W = 1200; return (DRAW[tpl] || chain)(d, PAL[pal] || PAL.green); }
+function draw(d, tpl, pal, opt) { W = 1200; CREDIT = !opt || opt.credit !== false; return (DRAW[tpl] || chain)(d, PAL[pal] || PAL.green); }
 
 function png(svg, name) {
   return new Promise((ok, no) => {
