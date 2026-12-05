@@ -173,15 +173,13 @@ function check(d) {
 const lc = s => s ? s[0].toLowerCase() + s.slice(1) : s;
 const list = a => a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
 function toc(d, X) {
-  const col = (h, items) => `<div class="col"><h3>${esc(h)}</h3>${items.map(([k, t]) => `<div class="box"><span>${esc(k)}</span>${esc(t)}</div>`).join('') || '<div class="box">Not added yet</div>'}</div>`;
-  const acts = [], outs = [], ocsL = [];
-  ocs.forEach((o, i) => {
-    lines(o.a).forEach((a, k) => acts.push([`${i+1}.${k+1}`, a]));
-    lines(o.p).forEach((p, j) => outs.push([`${X.lv[2]} ${i+1}.${j+1}`, p]));
-    if (o.o.trim()) ocsL.push([`${X.lv[1]} ${i+1}`, o.o.trim()]);
-  });
-  $('#toc').innerHTML = col('Activities', acts) + col('Outputs', outs) + col('Outcomes', ocsL) + col('Goal', d.goal ? [[X.lv[0], d.goal]] : []);
-  const L = LIB[d.sector] || Object.values(LIB)[0];
+  const L = LIB[d.sector] || Object.values(LIB)[0], g = d.grp || 'target households';
+  TOCDATA = {title: d.title, goal: d.goal, labels: X.lv,
+    assume: {act: 'Funds are released on time and local leaders support the project', out: `${g[0].toUpperCase() + g.slice(1)} take part actively in project activities`, goal: 'Political and security situation in ' + (d.loc || 'the project area') + ' remains stable'},
+    ocs: ocs.map((o, i) => ({label: `${X.lv[1]} ${i+1}`, text: o.o.trim() || 'Add outcome statement', assume: L.assume[i % L.assume.length],
+      outs: lines(o.p).map((p, j) => ({label: `${X.lv[2]} ${i+1}.${j+1}`, text: p})),
+      acts: lines(o.a).map((a, k) => ({label: `${i+1}.${k+1}`, text: a}))}))};
+  drawToc();
   const st = ocs.filter(o => o.o.trim()).map((o, i) => {
     const ps = lines(o.p).map(lc), as = lines(o.a).map(lc);
     return `<p><strong>${esc(X.lv[1])} ${i+1}.</strong> If we ${esc(list(as) || 'carry out the planned activities')}, then ${esc(list(ps) || 'the planned outputs will be delivered')}. If these outputs are delivered, then we expect ${esc(lc(o.o.trim()))}, provided that ${esc(lc(L.assume[i % L.assume.length]))}.</p>`;
@@ -189,6 +187,38 @@ function toc(d, X) {
   if (d.goal) st.push(`<p><strong>Overall.</strong> If these outcomes are achieved, they will contribute to ${esc(lc(d.goal))}.</p>`);
   $('#tocn').innerHTML = st.join('') || '<p class="mute">Add outcomes, outputs and activities to see the theory of change.</p>';
 }
+
+/* ---------- theory of change graphics ---------- */
+let TOCDATA = null;
+const tocPref = (() => { try { return JSON.parse(localStorage.getItem('lfk-toc')) || {}; } catch (e) { return {}; } })();
+let tocT = TOC.TPL[tocPref.t] ? tocPref.t : 'chain', tocP = TOC.PAL[tocPref.p] ? tocPref.p : 'green';
+function thumb(t) {
+  const P = TOC.PAL[tocP], r = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${f}"/>`;
+  const svg = b => `<svg viewBox="0 0 120 70" aria-hidden="true">${b}</svg>`;
+  if (t === 'chain') return svg([0,1,2].map(i => r(6 + i*28, 14, 20, 10, [P.actLine,P.outLine,P.ocLine][i]) + r(6 + i*28, 28, 20, 10, [P.actLine,P.outLine,P.ocLine][i]) + `<path d="M${28+i*28} 26 l4 0" stroke="${P.arrow}" stroke-width="2"/>`).join('') + r(90, 20, 24, 14, P.goal));
+  if (t === 'tree') return svg(r(36, 6, 48, 12, P.goal) + `<path d="M60 18v6M30 24h60M30 24v5M90 24v5" stroke="${P.arrow}" stroke-width="1.5" fill="none"/>` + r(12, 30, 36, 10, P.oc) + r(72, 30, 36, 10, P.oc) + r(18, 44, 30, 7, P.outLine) + r(18, 54, 30, 7, P.outLine) + r(78, 44, 30, 7, P.outLine) + r(78, 54, 30, 7, P.outLine));
+  if (t === 'logic') return svg([0,1,2,3].map(i => `<polygon points="${4+i*28},8 ${26+i*28},8 ${31+i*28},16 ${26+i*28},24 ${4+i*28},24 ${(i?9:4)+i*28},16" fill="${P.steps[i]}"/>` + [0,1,2].map(k => r(8+i*28, 32+k*10, 16, 4, P.actLine)).join('')).join(''));
+  return svg([0,1,2,3].map(i => r(4 + i*28, 54 - (i+1)*11, 28, (i+1)*11 + 8, P.steps[i])).join(''));
+}
+function drawTpls() {
+  $('#tpls').innerHTML = Object.entries(TOC.TPL).map(([k, v]) => `<button type="button" data-t="${k}" aria-pressed="${k === tocT}">${thumb(k)}<span>${esc(v)}</span></button>`).join('');
+}
+function drawToc() {
+  if (!TOCDATA) return;
+  $('#tocsvg').innerHTML = TOC.draw(TOCDATA, tocT, tocP);
+}
+function savePref() { try { localStorage.setItem('lfk-toc', JSON.stringify({t: tocT, p: tocP})); } catch (e) {} }
+$('#tocpal').innerHTML = Object.entries(TOC.PAL).map(([k, v]) => `<option value="${k}">${esc(v.name)}</option>`).join('');
+$('#tocpal').value = tocP;
+drawTpls();
+$('#tpls').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; tocT = b.dataset.t; savePref(); drawTpls(); drawToc(); });
+$('#tocpal').addEventListener('change', e => { tocP = e.target.value; savePref(); drawTpls(); drawToc(); });
+const tocName = ext => `${slug()}-theory-of-change-${tocT}.${ext}`;
+$('#tocsvgdl').addEventListener('click', () => { save(new Blob([TOC.draw(TOCDATA, tocT, tocP)], {type: 'image/svg+xml'}), tocName('svg')); flash('SVG downloaded.'); });
+$('#tocpng').addEventListener('click', async () => {
+  try { save(await TOC.png(TOC.draw(TOCDATA, tocT, tocP)), tocName('png')); flash('Image downloaded.'); }
+  catch (e) { flash('The image could not be made in this browser. Try "Download SVG".'); }
+});
 
 /* ---------- copy and downloads ---------- */
 const slug = () => ($('#title').value.trim() || 'logframe').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50) || 'logframe';

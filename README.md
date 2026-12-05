@@ -15,6 +15,7 @@ Hosted on Netlify from the GitHub repository `kerrubo/jubilant-lamp` (branch `ma
 | `privacy.html` | Privacy notice |
 | `data/indicators.json` | **The indicator library.** Edit this file to add or change indicators, then run the build script |
 | `tools/build_pages.py` | Rebuilds the sector pages and `sitemap.xml` |
+| `assets/toc.js` | Draws the theory of change graphics and exports them as PNG/SVG |
 | `assets/site.css`, `assets/common.js` | Shared styles and helpers |
 | `assets/vendor/xlsx.full.min.js` | SheetJS 0.18.5 (Apache 2.0 licence), used for Excel downloads |
 | `manifest.webmanifest`, `sw.js`, `assets/icon-*.png` | Desktop/phone app install and offline use |
@@ -25,7 +26,7 @@ Hosted on Netlify from the GitHub repository `kerrubo/jubilant-lamp` (branch `ma
 - **My projects:** several projects saved in the browser; duplicate, delete, and "Save to file" / "Open file" to move a project between devices.
 - **Donor formats:** standard logframe, EU logframe matrix, FCDO-style (with milestones), US-style results framework.
 - **Quality check:** flags outcomes written as activities, outputs that read like outcomes, outcomes without outputs, activities without outputs, too many outcomes or outputs, missing goal, location or beneficiaries, repeated statements.
-- **Theory of change:** diagram and "if… then…" statement built from the logframe.
+- **Theory of change:** four drawn templates (results chain, outcome tree, logic model, staircase pathway) in four colour schemes (LogframeKit green, donor blue, warm earth, black and white for printing), downloadable as PNG or SVG (`assets/toc.js`), plus an "if… then…" statement.
 - **Downloads:** Word (.doc, landscape, includes logframe, theory of change and tracking table) and Excel (.xlsx, two sheets). Cell edits made on screen are included.
 - Opening `generator.html#wash` (or any sector key) starts a new project in that sector.
 
@@ -41,7 +42,7 @@ In Netlify: **Domain management → Add a domain**. Buying through Netlify sets 
 
 ## Releasing changes
 
-When you change any file, raise `VERSION` in `sw.js` (e.g. `lf-v3` → `lf-v4`) so visitors who installed the app receive the new copy.
+When you change any file, raise `VERSION` in `sw.js` (e.g. `lf-v4` → `lf-v5`) so visitors who installed the app receive the new copy.
 
 ## Adding indicators
 

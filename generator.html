@@ -126,20 +126,26 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
   </div>
 
 <style>
-.toc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;position:relative}
-.toc h3{font-size:14px;color:var(--mute);font-family:Inter,sans-serif;font-weight:600;margin-bottom:8px}
-.toc .col{display:grid;gap:10px;align-content:start;position:relative}
-.toc .col+.col::before{content:"→";position:absolute;left:-22px;top:28px;color:var(--gd);font-weight:700}
-.toc .box{border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;background:var(--bg)}
-.toc .col:nth-child(3) .box{background:color-mix(in srgb,var(--mist) 60%,transparent);border-color:color-mix(in srgb,var(--g) 40%,var(--line))}
-.toc .col:nth-child(4) .box{background:var(--g);color:#04170d;border-color:var(--g);font-weight:600}
-.toc .box span{display:block;font-size:12px;font-weight:600;color:var(--gd);margin-bottom:2px}
-.toc .col:nth-child(4) .box span{color:#04170d}
-@media(max-width:760px){.toc{grid-template-columns:minmax(0,1fr);gap:26px}.toc .col+.col::before{content:"↓";left:0;top:-22px}}
+.tocbar{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:10px;align-items:end}
+.tocbar .row{justify-content:flex-end}
+@media(max-width:700px){.tocbar{grid-template-columns:minmax(0,1fr)}.tocbar .row{justify-content:flex-start}}
+.tpls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:700px){.tpls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tpls button{display:grid;gap:6px;justify-items:start;min-height:0;padding:10px;text-align:left;font-weight:600;font-size:14px}
+.tpls button[aria-pressed=true]{border:2px solid var(--g);padding:9px}
+.tpls svg{width:100%;height:auto;border-radius:6px;background:#fff;border:1px solid var(--line)}
+.tocwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.tocwrap svg{display:block;width:100%;height:auto;min-width:760px}
 .tocn{display:grid;gap:10px;max-width:80ch}
 </style>
   <div role="tabpanel" id="t-toc" aria-labelledby="b-toc" hidden>
-    <div class="toc" id="toc"></div>
+    <div class="tpls" id="tpls" role="group" aria-label="Diagram style"></div>
+    <div class="tocbar">
+      <label>Colours<select id="tocpal"></select></label>
+      <div class="row"><button class="pri" type="button" id="tocpng">Download image (PNG)</button><button type="button" id="tocsvgdl">Download SVG</button></div>
+    </div>
+    <div class="tocwrap" id="tocsvg"></div>
+    <p class="note">PNG is ready to insert in Word, PowerPoint or Canva. SVG stays sharp at any size and can be edited in Illustrator, Inkscape or PowerPoint (Insert → Pictures, then "Convert to shape").</p>
     <h2>Theory of change statement</h2>
     <div class="tocn" id="tocn"></div>
   </div>
@@ -158,6 +164,7 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
 </footer>
 
 <script src="assets/common.js"></script>
+<script src="assets/toc.js"></script>
 <script src="assets/generator.js"></script>
 </body>
 </html>
