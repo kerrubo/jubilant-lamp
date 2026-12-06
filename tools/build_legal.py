@@ -64,7 +64,7 @@ TERMS = f"""
   <p>LogframeKit helps you draft logframes, indicator tables and theories of change in your web browser. It suggests indicators drawn from published standards. It is a drafting tool: you are responsible for checking that your final documents meet your donor's requirements. We do not guarantee that any proposal will be funded or accepted.</p>
 
   <h2>2. Your work belongs to you</h2>
-  <p>The projects you create are yours. They are saved in your own browser and are not sent to us (see the <a href="privacy.html">privacy notice</a>). You can use anything you make with LogframeKit, including downloads, in your own work and in work for clients. Because your projects live only on your device, keep your own backups using "Export project backup". We cannot recover projects that are deleted from your browser.</p>
+  <p>The projects you create are yours. They are saved in your own browser and are not sent to us, except the text of a document you choose to send for an AI draft (section 5a; see the <a href="privacy.html">privacy notice</a>). You can use anything you make with LogframeKit, including downloads, in your own work and in work for clients. Because your projects live only on your device, keep your own backups using "Export project backup". We cannot recover projects that are deleted from your browser.</p>
 
   <h2>3. Free and paid plans</h2>
   <ul>

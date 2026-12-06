@@ -8,7 +8,7 @@ so the sitemap and canonical links use it. Leave it empty to skip them.
 """
 import html, json, pathlib
 
-SITE_URL = ""  # e.g. "https://logframekit.com"
+SITE_URL = ""  # canonical links and sitemap.xml are now written by tools/build_seo.py
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = json.loads((ROOT / "data" / "indicators.json").read_text(encoding="utf-8"))

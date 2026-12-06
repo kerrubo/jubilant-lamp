@@ -751,8 +751,11 @@ Promise.all([LF.lib(), LFS.init(), window.LFL && LFL.ready]).then(async ([d]) =>
     } catch (err) {}
   }
   const last = LFS.current(), all = await LFS.list();
-  if (!all.length) return createProject(pending || sample(), pmsg);
+  // generator.html#ai (from the home page) opens the AI draft window.
+  const aiHash = () => { if (location.hash === '#ai' && $('#aidraft')) { history.replaceState(null, '', location.pathname); setTimeout(() => $('#aidraft').click(), 300); } };
+  if (!all.length) { await createProject(pending || sample(), pmsg); return aiHash(); }
   if (!(last && await openProject(last))) await openProject(all[0].id);
+  aiHash();
   if (pending) return newProject(pending, pmsg);
 }).catch(err => { console.error(err); $('#qlist').innerHTML = '<li class="bad"><div><strong>The builder could not start.</strong><small>Please refresh the page.</small></div></li>'; });
 }

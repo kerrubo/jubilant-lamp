@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /pass-success.html
 Disallow: /tools/
-Disallow: /api/
 Disallow: /tests/
+Disallow: /api/
+
+Sitemap: https://logframekit.netlify.app/sitemap.xml

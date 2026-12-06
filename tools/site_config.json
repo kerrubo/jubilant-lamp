@@ -1,9 +1,10 @@
 {
-  "_help": "Edit these, then run: python3 tools/build_legal.py  (rebuilds terms, refund policy and privacy pages and updates the contact email on every page)",
+  "_help": "Edit these, then run: python3 tools/build_pages.py && python3 tools/build_legal.py && python3 tools/build_seo.py  (site_url: the live address without a slash at the end, e.g. https://logframekit.com once that domain is connected)",
   "legal_name": "LogframeKit",
   "trading_name": "LogframeKit",
   "location": "Nairobi, Kenya",
   "email": "support@yourdomain.com",
   "updated": "6 December 2026",
-  "refund_days": 7
+  "refund_days": 7,
+  "site_url": "https://logframekit.netlify.app"
 }

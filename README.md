@@ -68,9 +68,19 @@ Only permissive licences (MIT, OFL). See [THIRD-PARTY-LICENSES.md](THIRD-PARTY-L
 Prices live in `netlify/lib/plans.mjs` (amounts in cents/kobo-style subunits: KES 500 = 50000). The shown prices on the home page and in `assets/pro.js` must match.
 The paywall runs in the browser: a determined technical person could bypass it with developer tools. Signed keys stop the easy tricks (editing saved settings, sharing made-up keys); that is the normal trade-off for a tool that keeps users' data on their own device.
 
+## Search engines and share previews
+
+`tools/build_seo.py` writes canonical links, Open Graph/Twitter share tags and (on the home page) JSON-LD for SoftwareApplication, WebSite, Organization and FAQPage, then `sitemap.xml` and `robots.txt`. The site address is `site_url` in `tools/site_config.json`. Rebuild everything in this order after content changes:
+
+```bash
+python3 tools/build_pages.py && python3 tools/build_legal.py && python3 tools/build_seo.py
+```
+
+`tools/render_og.py` redraws the 1200×630 share image (`assets/og-image.png`).
+
 ## Before going live
 
-See SETUP-PAYMENTS.md. Also: set `SITE_URL` in `tools/build_pages.py` once the domain is live and rerun it (sitemap and canonical links), add `Sitemap: https://YOURDOMAIN/sitemap.xml` to `robots.txt`, and submit the sitemap in Google Search Console.
+See SETUP-PAYMENTS.md. When a custom domain is connected, set `site_url` in `tools/site_config.json`, run the three build scripts, and submit `sitemap.xml` in Google Search Console.
 
 ## Releasing changes
 
