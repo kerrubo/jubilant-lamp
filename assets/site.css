@@ -107,3 +107,25 @@ dialog.pro::backdrop{background:rgb(0 0 0 / .45)}
 .pro-method input{width:auto;min-height:0}
 .pro-msg{margin:0;min-height:1.3em;font-weight:500}.pro-msg.bad{color:#c0392b}
 .lock{font-size:12px;margin-left:6px;opacity:.75}
+
+/* Logframe import preview */
+dialog.imp{border:1px solid var(--line);border-radius:14px;padding:0;width:min(880px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink)}
+dialog.imp::backdrop{background:rgb(0 0 0 / .45)}
+.imp-in{padding:20px;display:grid;gap:12px}
+.imp-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.imp-head h2{margin:0;font:600 21px "Space Grotesk",sans-serif}
+.imp-x{min-height:40px;padding:0 12px}
+.imp-in p{margin:0}
+.imp-chips{display:flex;flex-wrap:wrap;gap:8px}
+.imp-chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.imp-warn{border:1px solid #c98a00;background:light-dark(#fff7e0,#2a2108);border-radius:8px;padding:10px 12px;font-size:14px}
+.imp-warn ul{margin:6px 0 0;padding-left:1.2em}
+.imp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.imp-grid label{display:grid;gap:6px;font-weight:600}
+.imp-preview{border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-height:340px;overflow:auto;font-size:14px}
+.imp-tree,.imp-tree ul{list-style:none;margin:0;padding-left:0;display:grid;gap:4px}
+.imp-tree ul{padding-left:18px;margin-top:4px;border-left:2px solid var(--line)}
+.imp-lv{display:inline-block;font-size:12px;font-weight:600;color:var(--gd);background:var(--mist);border-radius:6px;padding:1px 6px;margin-right:4px}
+.imp-tree .act .imp-lv{color:var(--mute);background:none;border:1px solid var(--line)}
+.imp-meta{font-size:12px;color:var(--mute)}
+.imp-msg{color:#c0392b;font-weight:500;min-height:1.2em}

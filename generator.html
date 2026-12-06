@@ -90,6 +90,11 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
       <button type="button" id="pexpall" class="linkish">Back up all projects</button>
       <input type="file" id="pfile" accept=".json,application/json" hidden>
     </div>
+    <div class="backup">
+      <button type="button" id="limp">Import a logframe (Excel or Word)</button>
+      <button type="button" id="ltpl" class="linkish">Download sample Excel template</button>
+      <input type="file" id="lfile" accept=".xlsx,.docx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+    </div>
   </div>
   <div class="row"><button type="button" id="sample">Open the sample project</button><button type="button" id="clear">Clear form</button></div>
   <label>Project title<input id="title"></label>
@@ -145,7 +150,7 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
   <div role="tabpanel" id="t-lf" aria-labelledby="b-lf">
     <p class="note" id="fmtnote"></p>
     <div class="scroll"><table class="mx stack" id="mx"><tbody><tr><td>Loading indicators…</td></tr></tbody></table></div>
-    <div class="row"><p class="note" style="flex:1 1 300px">Click any cell to edit it. Edits are saved with the project and kept until you change that part of the form. Edited cells have an amber edge. Codes in green show each indicator's source.</p><button type="button" id="resetedits" hidden>Undo all table edits</button></div>
+    <div class="row"><p class="note" style="flex:1 1 300px">Click any cell to edit it. Edits are saved with the project and kept until you change that part of the form. Edited cells have an amber edge. Codes in green show each indicator's source.</p><button type="button" id="resetedits" hidden>Undo all table edits</button><button type="button" id="resetrows" hidden>Use suggested indicators instead of my own</button></div>
   </div>
 
 <style>

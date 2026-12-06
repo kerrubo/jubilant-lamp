@@ -280,22 +280,31 @@ function gen() {
   const live = new Set(['goal', ...P.ltos.map(x => x.id), ...P.ocs.map(o => o.id), ...P.ocs.flatMap(o => o.outs.map(q => q.id))]);
   for (const k of Object.keys(P.ind)) if (!live.has(k)) { delete P.ind[k]; indDirty = true; }
   const reserved = new Set(Object.values(P.ind).flatMap(v => v.ids));
+  // Rows with the user's own indicators (e.g. an imported logframe) use those instead of suggestions.
+  const own = (rowId, lv) => ((P.rows[rowId] || {}).ind || []).map((x, k) => {
+    const unit = /%|percent/i.test(x.tg + ' ' + x.b + ' ' + x.t) ? 'Percentage' : 'Number';
+    TT.push({row: rowId, id: 'own' + k, t: x.t, lv, src: '', u: unit, d: '', f: '', s: x.v});
+    return {id: 'own' + k, t: x.t, src: '', b: x.b, m: x.m, tg: x.tg, s: x.v};
+  });
+  const pickInd = (rowId, list, text, n, ctx, lv) => (P.rows[rowId] || {}).ind ? own(rowId, lv)
+    : chooseInd(rowId, list, text, n, ctx, reserved).map(x => ind(rowId, x, lv));
+  const asmOf = (rowId, dflt) => (P.rows[rowId] || {}).a || dflt;
   const outAssume = `${g[0].toUpperCase() + g.slice(1)} take part actively in project activities`;
-  M.push({id: 'goal', lv: LV.g, cls: 'goal', n: P.goal.trim() || 'Add your goal statement', I: chooseInd('goal', L.goal, P.goal, 2, '', reserved).map(x => ind('goal', x, LV.g)), a: 'Political and security situation in ' + l + ' remains stable'});
+  M.push({id: 'goal', lv: LV.g, cls: 'goal', n: P.goal.trim() || 'Add your goal statement', I: pickInd('goal', L.goal, P.goal, 2, '', LV.g), a: asmOf('goal', 'Political and security situation in ' + l + ' remains stable')});
   const ocRows = (o, i, nInd) => {
     const n = tr.num[o.id], ol = `${LV.oc} ${n}`;
-    M.push({id: o.id, lv: ol, cls: tr.T ? 'io' : 'oc1', n: o.o.trim() || 'Add outcome statement', I: chooseInd(o.id, L.outcome, o.o, nInd, '', reserved).map(x => ind(o.id, x, ol)), a: L.assume[i % L.assume.length]});
+    M.push({id: o.id, lv: ol, cls: tr.T ? 'io' : 'oc1', n: o.o.trim() || 'Add outcome statement', I: pickInd(o.id, L.outcome, o.o, nInd, '', ol), a: asmOf(o.id, L.assume[i % L.assume.length])});
     o.outs.forEach(q => {
       const pn = tr.num[q.id], pl = `${LV.out} ${pn}`;
-      M.push({id: q.id, lv: pl, cls: '', n: q.t.trim() || 'Add output', I: chooseInd(q.id, L.output, q.t, 1, o.o, reserved).map(x => ind(q.id, x, pl)), a: outAssume});
-      const acts = lines(q.acts);
-      if (acts.length) M.push({id: q.id + ':acts', lv: `${LV.act} ${pn}`, cls: 'act', n: acts.map((a, k) => `${pn}.${k+1} ${a}`), I: [], mov: 'Activity reports, attendance registers, photos, financial records', a: 'Funds are released on time and local leaders support the project'});
+      M.push({id: q.id, lv: pl, cls: '', n: q.t.trim() || 'Add output', I: pickInd(q.id, L.output, q.t, 1, o.o, pl), a: asmOf(q.id, outAssume)});
+      const acts = lines(q.acts), ar = P.rows[q.id + ':acts'] || {};
+      if (acts.length) M.push({id: q.id + ':acts', lv: `${LV.act} ${pn}`, cls: 'act', n: acts.map((a, k) => `${pn}.${k+1} ${a}`), I: [], mov: ar.v || 'Activity reports, attendance registers, photos, financial records', a: ar.a || 'Funds are released on time and local leaders support the project'});
     });
   };
   if (!tr.T) P.ocs.forEach((o, i) => ocRows(o, i, 2));
   else tr.groups.forEach((gp, k) => {
     const ll = `${LV.lto} ${k+1}`, lid = gp.l.id || 'lto-none';
-    if (gp.l.id) M.push({id: lid, lv: ll, cls: 'oc1', n: gp.l.t.trim() || 'Add long-term outcome', I: chooseInd(lid, L.outcome, gp.l.t, 2, '', reserved).map(x => ind(lid, x, ll)), a: L.assume[(k + 1) % L.assume.length]});
+    if (gp.l.id) M.push({id: lid, lv: ll, cls: 'oc1', n: gp.l.t.trim() || 'Add long-term outcome', I: pickInd(lid, L.outcome, gp.l.t, 2, '', ll), a: asmOf(lid, L.assume[(k + 1) % L.assume.length])});
     gp.ocs.forEach(o => ocRows(o, P.ocs.indexOf(o), 1));
   });
   staleEdits = 0;
@@ -328,6 +337,8 @@ function render(X) {
     TT.map(x => `<tr>${tc(x, 't', x.t)}<td>${esc(x.lv)}</td>${tc(x, 'src', x.src)}${tc(x, 'u', x.u)}${tc(x, 'd', x.d)}${tc(x, 's', x.s)}${tc(x, 'f', x.f)}${tc(x, 'r', 'M&E officer')}</tr>`).join('') + '</tbody>';
   const n = Object.keys(P.edits).length, rb = $('#resetedits');
   if (rb) { rb.hidden = !n; rb.textContent = `Undo all table edits (${n})`; }
+  const own = Object.values(P.rows).filter(r => r.ind).length, ob = $('#resetrows');
+  if (ob) ob.hidden = !own;
 }
 // Saves edits typed directly into table cells.
 const editTimers = {};
@@ -608,6 +619,25 @@ on('#dlx', 'click', () => runExport('excel', 'Excel file'));
 on('#dlp', 'click', () => runExport('pdf', 'PDF'));
 on('#cpy', 'click', () => pro('copy') && copy('#mx'));
 on('#cpy2', 'click', () => pro('copy') && copy('#tt'));
+// Import a logframe from Excel or Word (parsing in assets/importer.js, preview in assets/import-ui.js).
+async function importUi() {
+  await Promise.all([LF.load('assets/vendor/exceljs.min.js'), LF.load('assets/importer.js'), LF.load('assets/import-ui.js')]);
+  return window.LFIUI;
+}
+on('#limp', 'click', () => $('#lfile').click());
+on('#lfile', 'change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  flash('Reading ' + f.name + '…');
+  try {
+    const ui = await importUi();
+    await ui.open(f, {lib: LIB, sect: SECT, onImport: async p => {
+      await createProject(p);
+      toast('Logframe imported as a new project. Your other projects are unchanged.');
+    }});
+  } catch (err) { toast('The importer could not load. Check your connection and try again.'); }
+});
+on('#ltpl', 'click', async () => { try { (await importUi()).template(); } catch (err) { toast('The template could not be made. Check your connection and try again.'); } });
+on('#resetrows', 'click', () => { const snap = snapshot(); Object.values(P.rows).forEach(r => delete r.ind); gen(); touch(); toast('Your own indicators were replaced with suggestions.', restore(snap)); });
 on('#resetedits', 'click', () => { const snap = snapshot(); P.edits = {}; gen(); touch(); toast('Table edits undone.', restore(snap)); });
 on('#mx', 'input', e => { const td = e.target.closest('td[data-k]'); if (td) onCellInput(td); });
 on('#tt', 'input', e => { const td = e.target.closest('td[data-k]'); if (td) onCellInput(td); });

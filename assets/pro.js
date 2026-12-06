@@ -9,7 +9,8 @@ const REASONS = {
   copy: 'Copying the finished table is part of Pro.',
   projects: 'The free plan keeps one project in this browser. Pro lets you keep as many as you need.',
   format: 'EU, FCDO and USAID formats are part of Pro. The standard format stays free.',
-  credit: 'Removing the "Made with LogframeKit" credit is part of Pro.'
+  credit: 'Removing the "Made with LogframeKit" credit is part of Pro.',
+  import: 'Importing logframes from Excel and Word is part of Pro. The preview you just saw is free.'
 };
 const fmtMoney = (cur, n) => cur === 'KES' ? 'KSh ' + Number(n).toLocaleString('en-KE') : '$' + n;
 const fmtDate = ts => new Date(ts * 1000).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});

@@ -15,6 +15,8 @@ Hosted on Netlify from the GitHub repository `kerrubo/jubilant-lamp` (branch `ma
 | `assets/project.js` | Project format (version 2, stable IDs), upgrades old saves and backup files |
 | `assets/store.js` | Saves projects in the browser (IndexedDB, falling back to localStorage), handles several open tabs and full storage |
 | `assets/export.js` + `assets/vendor/` | Word (.docx), Excel (.xlsx) and PDF downloads (docx, ExcelJS, jsPDF + AutoTable, loaded only when needed) |
+| `assets/importer.js` | **Importer (parsing only).** Reads a logframe from .xlsx (ExcelJS) or .docx (built-in unzip + XML), finds the header row and levels, and returns a project plus a report. Size, zip and structure limits are in `LIMITS` at the top |
+| `assets/import-ui.js` | Import preview & confirm window, and the sample Excel template download |
 | `assets/toc.js` | Draws the theory of change diagrams and exports PNG/SVG |
 | `assets/license.js` | Checks licence keys in the browser with the site's public key; `LF.paid()` is true only for a genuine, unexpired key |
 | `assets/pro.js` | The "Unlock Pro" window (buy, "I have a key", "Recover my key") and the header badge |
@@ -33,6 +35,10 @@ Hosted on Netlify from the GitHub repository `kerrubo/jubilant-lamp` (branch `ma
 | `netlify.toml`, `package.json` | Netlify settings and the functions' dependencies |
 | `manifest.webmanifest`, `sw.js`, `assets/icon-*.png` | App install and offline use |
 
+## Third-party code
+
+Only permissive licences (MIT, OFL). See [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md).
+
 ## Free and Pro
 
 | Free | Pro (30-Day Proposal Pass or Monthly) |
@@ -41,6 +47,7 @@ Hosted on Netlify from the GitHub repository `kerrubo/jubilant-lamp` (branch `ma
 | One saved project (imports always allowed, so nobody is locked out of their data) | Many projects |
 | Standard format | EU, FCDO and USAID formats |
 | Theory of change diagrams (PNG/SVG) with the credit | Copy the finished tables; remove the credit |
+| Import preview and sample template | Import logframes from Excel and Word (always as a new project) |
 
 Prices live in `netlify/lib/plans.mjs` (amounts in cents/kobo-style subunits: KES 500 = 50000). The shown prices on the home page and in `assets/pro.js` must match.
 The paywall runs in the browser: a determined technical person could bypass it with developer tools. Signed keys stop the easy tricks (editing saved settings, sharing made-up keys); that is the normal trade-off for a tool that keeps users' data on their own device.

@@ -7,9 +7,12 @@
 //                                                       acts = activities, one per line
 //   ind:  {rowId: {sig, ids: [indicatorId]}},          indicators chosen per row (kept stable)
 //   edits: {"rowId|col": {v, b}},                      table cell edits; b = hash of the generated text
+//   rows: {rowId: {ind: [{t, b, m, tg, v}], v, a}},    the user's own content for a row (e.g. from an imported logframe):
+//                                                       indicators with baseline, milestone, target and means of verification,
+//                                                       and assumptions. Used instead of the suggested indicators for that row.
 //   note: ''                                           one-off message after a migration }
 window.LFP = (() => {
-const LIMIT = {text: 3000, short: 300, ocs: 30, outs: 30, ltos: 20, edits: 3000};
+const LIMIT = {text: 3000, short: 300, ocs: 30, outs: 30, ltos: 20, edits: 3000, inds: 8};
 const FIELDS = ['title','org','sector','fmt','loc','dur','grp','ben','goal','olv','asm'];
 const uid = p => p + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
 const str = (v, max = LIMIT.text) => (v === null || v === undefined ? '' : String(v)).slice(0, max);
@@ -17,7 +20,7 @@ const lines = s => String(s || '').split('\n').map(x => x.trim()).filter(Boolean
 
 function blank(over) {
   return Object.assign({schema: 2, title: '', org: '', sector: 'wash', fmt: 'std', loc: '', dur: '', grp: '', ben: '', goal: '',
-    olv: 'one', asm: '', ltos: [], ocs: [newOc()], ind: {}, edits: {}, note: ''}, over || {});
+    olv: 'one', asm: '', ltos: [], ocs: [newOc()], ind: {}, edits: {}, rows: {}, note: ''}, over || {});
 }
 function newOc(o = '', lto = '') { return {id: uid('o'), o, lto, outs: [newOut()]}; }
 function newOut(t = '', acts = '') { return {id: uid('p'), t, acts}; }
@@ -66,6 +69,19 @@ function normalize(x) {
   if (x.edits && typeof x.edits === 'object') Object.entries(x.edits).slice(0, LIMIT.edits).forEach(([k, v]) => {
     if (v && typeof v.v === 'string' && typeof v.b === 'string') p.edits[str(k, 60)] = {v: str(v.v), b: str(v.b, 20)};
   });
+  if (x.rows && typeof x.rows === 'object') {
+    const live = new Set(['goal', ...p.ltos.map(l => l.id), ...p.ocs.map(o => o.id), ...p.ocs.flatMap(o => o.outs.flatMap(q => [q.id, q.id + ':acts']))]);
+    for (const [k, r] of Object.entries(x.rows)) {
+      if (!live.has(k) || !r || typeof r !== 'object') continue;
+      const d = {};
+      if (Array.isArray(r.ind)) d.ind = r.ind.slice(0, LIMIT.inds).filter(i => i && typeof i.t === 'string' && i.t.trim())
+        .map(i => ({t: str(i.t), b: str(i.b, LIMIT.short), m: str(i.m, LIMIT.short), tg: str(i.tg, LIMIT.short), v: str(i.v)}));
+      if (d.ind && !d.ind.length) delete d.ind;
+      if (typeof r.v === 'string' && r.v.trim()) d.v = str(r.v);
+      if (typeof r.a === 'string' && r.a.trim()) d.a = str(r.a);
+      if (Object.keys(d).length) p.rows[k] = d;
+    }
+  }
   p.note = str(x.note, 500);
   return p;
 }
