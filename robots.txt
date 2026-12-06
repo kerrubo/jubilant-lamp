@@ -3,3 +3,4 @@ Allow: /
 Disallow: /pass-success.html
 Disallow: /tools/
 Disallow: /api/
+Disallow: /tests/

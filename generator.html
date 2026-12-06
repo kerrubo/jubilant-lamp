@@ -147,6 +147,7 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
     <button role="tab" aria-selected="false" aria-controls="t-tt" id="b-tt">Tracking table</button>
     <button role="tab" aria-selected="false" aria-controls="t-wp" id="b-wp">Work plan</button>
     <button role="tab" aria-selected="false" aria-controls="t-pirs" id="b-pirs">PIRS</button>
+    <button role="tab" aria-selected="false" aria-controls="t-risk" id="b-risk">Risks</button>
   </div>
 
   <div role="tabpanel" id="t-lf" aria-labelledby="b-lf">
@@ -207,6 +208,9 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
   <div role="tabpanel" id="t-pirs" aria-labelledby="b-pirs" hidden>
     <div id="pirsbox"></div>
   </div>
+  <div role="tabpanel" id="t-risk" aria-labelledby="b-risk" hidden>
+    <div id="riskbox"></div>
+  </div>
   <div role="tabpanel" id="t-tt" aria-labelledby="b-tt" hidden>
     <div class="scroll"><table class="stack" id="tt"></table></div>
     <div class="row"><button type="button" id="cpy2">Copy tracking table</button></div>
@@ -230,6 +234,7 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
 <script src="assets/export.js"></script>
 <script src="assets/workplan.js"></script>
 <script src="assets/pirs.js"></script>
+<script src="assets/risks.js"></script>
 <script src="assets/generator.js"></script>
 </body>
 </html>

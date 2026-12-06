@@ -22,6 +22,8 @@ Hosted on Netlify from the GitHub repository `kerrubo/jubilant-lamp` (branch `ma
 | `assets/export-workplan.js` | Work plan downloads: Excel and Word (Word switches to quarters beyond 24 months) |
 | `assets/pirs.js` | **PIRS.** Indicator reference sheets: suggested fields worked out from each indicator, editable on screen; changes stored in `project.pirs` |
 | `assets/export-pirs.js` | PIRS downloads: Word and PDF, one indicator per page |
+| `assets/risks.js` | **Risk register.** Assumptions from the logframe plus extra risks, with likelihood, impact, rating, category, mitigation and owner; stored in `project.risks` |
+| `assets/export-risks.js` | Risk register downloads: Excel and Word |
 | `assets/toc.js` | Draws the theory of change diagrams and exports PNG/SVG |
 | `assets/license.js` | Checks licence keys in the browser with the site's public key; `LF.paid()` is true only for a genuine, unexpired key |
 | `assets/pro.js` | The "Unlock Pro" window (buy, "I have a key", "Recover my key") and the header badge |
@@ -55,6 +57,7 @@ Only permissive licences (MIT, OFL). See [THIRD-PARTY-LICENSES.md](THIRD-PARTY-L
 | Import preview and sample template | Import logframes from Excel and Word (always as a new project) |
 | Plan the work plan on screen | Work plan downloads (Excel, Word) |
 | Fill in indicator sheets (PIRS) on screen | PIRS downloads (Word, PDF) |
+| Rate risks on screen | Risk register downloads (Excel, Word) |
 
 Prices live in `netlify/lib/plans.mjs` (amounts in cents/kobo-style subunits: KES 500 = 50000). The shown prices on the home page and in `assets/pro.js` must match.
 The paywall runs in the browser: a determined technical person could bypass it with developer tools. Signed keys stop the easy tricks (editing saved settings, sharing made-up keys); that is the normal trade-off for a tool that keeps users' data on their own device.

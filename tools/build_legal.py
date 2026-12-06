@@ -68,8 +68,8 @@ TERMS = f"""
 
   <h2>3. Free and paid plans</h2>
   <ul>
-    <li><strong>Free:</strong> build and edit a logframe or theory of change in the browser, keep one project, use the standard format, and download theory of change diagrams with a small "Made with LogframeKit" credit.</li>
-    <li><strong>30-Day Proposal Pass:</strong> a one-time payment that switches on Pro for 30 days: Word, Excel and PDF downloads, copying the finished tables, many saved projects, the EU, FCDO and USAID formats, and removing the credit. It does not renew.</li>
+    <li><strong>Free:</strong> build and edit a logframe or theory of change in the browser, plan the work plan, indicator reference sheets and risk register on screen, preview logframe imports, keep one project, use the standard format, and download theory of change diagrams with a small "Made with LogframeKit" credit.</li>
+    <li><strong>30-Day Proposal Pass:</strong> a one-time payment that switches on Pro for 30 days: Word, Excel and PDF downloads of the logframe, work plan, indicator reference sheets (PIRS) and risk register; importing logframes from Excel and Word; copying the finished tables; many saved projects; the EU, FCDO and USAID formats; and removing the credit. It does not renew.</li>
     <li><strong>Early Bird Monthly:</strong> the same Pro features, 30 days at a time. Paid by card, it renews automatically each month until you cancel. Paid by M-Pesa, it does not renew automatically: you pay again for each further month, and any unused days carry over when you pay early.</li>
   </ul>
   <p>Prices are shown on the site in Kenya shillings (KES) and US dollars (USD) before you pay. Launch prices are marked as early bird prices. If we change the monthly price, existing card subscribers keep their price for as long as their subscription stays active, unless we give you at least 30 days' notice by email first. Prices include any taxes we are required to charge.</p>

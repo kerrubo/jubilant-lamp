@@ -162,3 +162,16 @@ dialog.imp::backdrop{background:rgb(0 0 0 / .45)}
 .pf-grid label{display:grid;gap:4px;font-size:14px;font-weight:600}
 .pf-grid label:has(textarea){grid-column:1/-1}
 .pf-grid .pf-own input,.pf-grid .pf-own textarea,.pf-grid .pf-own select{border-color:var(--g);box-shadow:inset 3px 0 var(--g)}
+
+/* Risk register */
+.rk{border-collapse:collapse;font-size:13px;min-width:1100px}
+.rk th,.rk td{border:1px solid var(--line);padding:6px;vertical-align:top;text-align:left}
+.rk thead th{background:var(--ink);color:var(--bg)}
+.rk select{min-height:34px;padding:2px 4px;font-size:13px;width:auto}
+.rk textarea{min-height:52px;font-size:13px;min-width:200px}
+.rk input{min-height:34px;font-size:13px;min-width:110px}
+.rk-n{font-weight:600}.rk-w{color:var(--mute);min-width:110px}
+.rk-rate{display:inline-block;border-radius:999px;padding:2px 9px;font-weight:600;font-size:12px;border:1px solid var(--line);white-space:nowrap}
+.rk-rate.r1{background:#d9f2e6;border-color:#7fd3a8;color:#0b5d38}
+.rk-rate.r2{background:#fff2cc;border-color:#e0b84a;color:#6b4e00}
+.rk-rate.r3{background:#f8d7d5;border-color:#e06666;color:#7a1f1a}

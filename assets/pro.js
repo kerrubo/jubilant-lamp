@@ -75,7 +75,7 @@ function draw(keepInputs) {
       body = `<div class="pro-cur" role="group" aria-label="Currency"><button type="button" data-pro-act="cur" data-cur="KES" aria-pressed="${cur === 'KES'}">KES (M-Pesa or card)</button><button type="button" data-pro-act="cur" data-cur="USD" aria-pressed="${cur === 'USD'}">USD (card)</button></div>
         <p class="pro-early">Early bird launch prices: half the regular price.</p>
         <div class="pro-plans">
-        ${planCard('pass', '30-Day Proposal Pass', ' once', ['Word, Excel and PDF downloads', 'Keep many projects', 'EU, FCDO and USAID formats', 'Remove the LogframeKit credit', 'One payment, no renewal'])}
+        ${planCard('pass', '30-Day Proposal Pass', ' once', ['Word, Excel and PDF downloads', 'Import logframes from Excel and Word', 'Work plan (Gantt), PIRS and risk register downloads', 'Keep many projects; EU, FCDO and USAID formats', 'Remove the LogframeKit credit', 'One payment, no renewal'])}
         ${planCard('monthly', 'Early Bird Monthly', ' / month', ['Everything in the pass', 'Keeps the early bird price while you stay subscribed', 'For consultants with proposals every month'], mm)}
         </div>
         <label>Email for your key and receipt<input type="email" id="pro-email" autocomplete="email" placeholder="you@example.org" value="${esc(saved.email || '')}"></label>

@@ -313,6 +313,7 @@ function gen() {
   check(); toc();
   if (window.LFWP && wpMounted) LFWP.render();
   if (window.LFPIRS && pirsMounted && !$('#t-pirs').hidden) LFPIRS.render();
+  if (window.LFRISK && riskMounted && !$('#t-risk').hidden) LFRISK.render();
   if (indDirty || staleEdits) { indDirty = false; touch(); }
 }
 
@@ -610,6 +611,21 @@ if (window.LFPIRS && $('#pirsbox')) {
       LFXP[kind === 'pdf' ? 'pdf' : 'word']({...docMeta(), sheets: LFPIRS.sheets(P, pirsItems())}))});
   pirsMounted = true;
   on('#b-pirs', 'click', () => LFPIRS.render());
+}
+// Assumptions per logframe row (with table edits applied), for the risk register.
+function riskItems() {
+  return M.map(r => {
+    const ed = P.edits[`${r.id}|a`], txt = ed ? ed.v : r.a;
+    return {id: r.id, lv: r.lv, lines: String(txt || '').split('\n').map(x => x.replace(/^\s*[•\-*–]\s*/, '').trim()).filter(Boolean)};
+  }).filter(x => x.lines.length);
+}
+let riskMounted = false;
+if (window.LFRISK && $('#riskbox')) {
+  LFRISK.mount($('#riskbox'), {project: () => P, items: riskItems, changed: touch,
+    download: kind => runPro(kind === 'xlsx' ? 'Excel risk register' : 'Word risk register', ['assets/export-risks.js'], () =>
+      LFXR[kind === 'xlsx' ? 'excel' : 'word']({...docMeta(), risks: LFRISK.model(P, riskItems())}))});
+  riskMounted = true;
+  on('#b-risk', 'click', () => LFRISK.render());
 }
 let ft; function flash(m) { const el = $('#msg'); if (!el) return toast(m); el.textContent = m; clearTimeout(ft); ft = setTimeout(() => el.textContent = '', 4000); }
 

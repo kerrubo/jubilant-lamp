@@ -12,6 +12,8 @@
 //                                                       and assumptions. Used instead of the suggested indicators for that row.
 //   plan: {unit, start, months, acts: {outputId: [{t, s, e}]}}  activity work plan (assets/workplan.js); s, e = months, 0 = not scheduled
 //   pirs: {"rowId|indicatorId": {field: text}}      indicator reference sheet fields the user changed (assets/pirs.js)
+//   risks: {rows: {rowId: [{t, l, i, cat, mit, own}]}, extra: [{id, t, l, i, cat, mit, own}]}
+//                                                       risk register (assets/risks.js); l, i = 0 not rated, 1 low, 2 medium, 3 high
 //   note: ''                                           one-off message after a migration }
 window.LFP = (() => {
 const LIMIT = {text: 3000, short: 300, ocs: 30, outs: 30, ltos: 20, edits: 3000, inds: 8};
@@ -106,6 +108,18 @@ function normalize(x) {
       const f = {}; PF.forEach(n => { if (typeof v[n] === 'string') f[n] = str(v[n]); });
       if (Object.keys(f).length) p.pirs[k] = f;
     });
+  }
+  if (x.risks && typeof x.risks === 'object') {
+    const rowsLive = new Set(['goal', ...p.ltos.map(l => l.id), ...p.ocs.map(o => o.id), ...p.ocs.flatMap(o => o.outs.flatMap(q => [q.id, q.id + ':acts']))]);
+    const CATS = ['', 'Contextual', 'Programmatic', 'Institutional', 'Financial', 'Safeguarding'];
+    const lvl = v => Math.max(0, Math.min(3, parseInt(v) || 0));
+    const risk = r => ({t: str(r && r.t), l: lvl(r && r.l), i: lvl(r && r.i), cat: CATS.includes(r && r.cat) ? r.cat : '', mit: str(r && r.mit), own: str(r && r.own, LIMIT.short)});
+    const risks = {rows: {}, extra: []};
+    if (x.risks.rows && typeof x.risks.rows === 'object') for (const [k, list] of Object.entries(x.risks.rows)) {
+      if (rowsLive.has(k) && Array.isArray(list)) risks.rows[k] = list.slice(0, 20).map(risk);
+    }
+    if (Array.isArray(x.risks.extra)) risks.extra = x.risks.extra.slice(0, 30).map(r => ({id: okId(r && r.id, 'x'), ...risk(r)}));
+    p.risks = risks;
   }
   p.note = str(x.note, 500);
   return p;
