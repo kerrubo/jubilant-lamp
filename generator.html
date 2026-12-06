@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Logframe Builder with SMART Indicators, Work Plan &amp; PIRS | LogframeKit</title>
-<meta name="description" content="Free online logframe builder: write your results chain and get SMART indicators, baselines and targets. Add a Gantt work plan, PIRS and risk register, or draft it from a concept note with AI.">
+<meta name="description" content="Online logframe builder, free to draft: write your results chain and get SMART indicators, baselines and targets. Add a Gantt work plan, PIRS and risk register, or draft it from a concept note with AI.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <meta name="theme-color" content="#00a862">
@@ -69,7 +69,7 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LogframeKit">
 <meta property="og:title" content="Logframe Builder with SMART Indicators, Work Plan &amp; PIRS">
-<meta property="og:description" content="Free online logframe builder: write your results chain and get SMART indicators, baselines and targets. Add a Gantt work plan, PIRS and risk register, or draft it from a concept note with AI.">
+<meta property="og:description" content="Online logframe builder, free to draft: write your results chain and get SMART indicators, baselines and targets. Add a Gantt work plan, PIRS and risk register, or draft it from a concept note with AI.">
 <meta property="og:url" content="https://logframekit.netlify.app/generator">
 <meta property="og:image" content="https://logframekit.netlify.app/assets/og-image.png">
 <meta property="og:image:alt" content="LogframeKit: logframes and theories of change, with AI">
@@ -77,7 +77,7 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Logframe Builder with SMART Indicators, Work Plan &amp; PIRS">
-<meta name="twitter:description" content="Free online logframe builder: write your results chain and get SMART indicators, baselines and targets. Add a Gantt work plan, PIRS and risk register, or draft it from a concept note with AI.">
+<meta name="twitter:description" content="Online logframe builder, free to draft: write your results chain and get SMART indicators, baselines and targets. Add a Gantt work plan, PIRS and risk register, or draft it from a concept note with AI.">
 <meta name="twitter:image" content="https://logframekit.netlify.app/assets/og-image.png">
 <script type="application/ld+json">
 {
@@ -89,7 +89,7 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
    "url": "https://logframekit.netlify.app/generator",
    "applicationCategory": "BusinessApplication",
    "operatingSystem": "Web browser",
-   "description": "Free online logframe builder: write your results chain and get SMART indicators, baselines and targets. Add a Gantt work plan, PIRS and risk register, or draft it from a concept note with AI.",
+   "description": "Online logframe builder, free to draft: write your results chain and get SMART indicators, baselines and targets. Add a Gantt work plan, PIRS and risk register, or draft it from a concept note with AI.",
    "featureList": [
     "Logframe builder with standard, EU, FCDO and USAID formats",
     "SMART indicator suggestions with baselines and numeric targets",
@@ -253,7 +253,7 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
     <button class="pri" type="button" id="dlw">Download Word <span class="lock" aria-label="Pro feature">Pro</span></button>
     <button type="button" id="dlx">Download Excel <span class="lock" aria-label="Pro feature">Pro</span></button>
     <button type="button" id="dlp">Download PDF <span class="lock" aria-label="Pro feature">Pro</span></button>
-    <button type="button" id="cpy">Copy logframe</button>
+    <button type="button" id="cpy">Copy logframe <span class="lock">Pro</span></button>
     <span class="msg" id="msg"></span>
   </div>
   <div class="tabs" role="tablist">
@@ -306,7 +306,7 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
     <div class="tpls" id="tpls" role="group" aria-label="Diagram style"></div>
     <div class="tocbar">
       <label>Colours<select id="tocpal"></select></label>
-      <div class="row"><button class="pri" type="button" id="tocpng">Download image (PNG)</button><button type="button" id="tocsvgdl">Download SVG</button></div>
+      <div class="row"><button class="pri" type="button" id="tocpng">Download image (PNG) <span class="lock">Pro</span></button><button type="button" id="tocsvgdl">Download SVG <span class="lock">Pro</span></button></div>
     </div>
     <div class="tocwrap" id="tocsvg"></div>
     <label class="row" style="font-weight:400;gap:10px"><input type="checkbox" id="credit" checked disabled style="width:auto;min-height:0"> Show "Made with LogframeKit" on diagrams</label>
@@ -317,7 +317,7 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
     <label class="tocnarr">Optional: describe how change happens, in your own words. It is added to downloads above the statement.<textarea id="tocnarr" rows="5" placeholder="e.g. Communities in Witu face recurring conflict over land and water. If dialogue forums bring groups together and local structures can resolve disputes early, then trust grows and violence falls, because…"></textarea></label>
     <h2>Theory of change statement</h2>
     <div class="tocn" id="tocn"></div>
-    <div class="row"><button type="button" id="cpys">Copy statement</button></div>
+    <div class="row"><button type="button" id="cpys">Copy statement <span class="lock">Pro</span></button></div>
   </div>
 
   <div role="tabpanel" id="t-wp" aria-labelledby="b-wp" hidden>

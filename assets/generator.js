@@ -477,8 +477,9 @@ drawTpls();
 $('#tpls').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; tocT = b.dataset.t; savePref(); drawTpls(); drawToc(); });
 $('#tocpal').addEventListener('change', e => { tocP = e.target.value; savePref(); drawTpls(); drawToc(); });
 const tocName = ext => `${slug()}-theory-of-change-${tocT}.${ext}`;
-$('#tocsvgdl').addEventListener('click', () => { save(new Blob([TOC.draw(TOCDATA, tocT, tocP, {credit: credit()})], {type: 'image/svg+xml'}), tocName('svg')); flash('SVG downloaded.'); });
+$('#tocsvgdl').addEventListener('click', () => { if (!pro('diagram')) return; save(new Blob([TOC.draw(TOCDATA, tocT, tocP, {credit: credit()})], {type: 'image/svg+xml'}), tocName('svg')); flash('SVG downloaded.'); });
 $('#tocpng').addEventListener('click', async () => {
+  if (!pro('diagram')) return;
   try { save(await TOC.png(TOC.draw(TOCDATA, tocT, tocP, {credit: credit()})), tocName('png')); flash('Image downloaded.'); }
   catch (e) { flash('The image could not be made in this browser. Try "Download SVG".'); }
 });
@@ -727,6 +728,7 @@ on('#resetedits', 'click', () => { const snap = snapshot(); P.edits = {}; gen();
 on('#mx', 'input', e => { const td = e.target.closest('td[data-k]'); if (td) onCellInput(td); });
 on('#tt', 'input', e => { const td = e.target.closest('td[data-k]'); if (td) onCellInput(td); });
 on('#cpys', 'click', async () => {
+  if (!pro('copy')) return;
   const txt = $$('#tocn p').map(p => p.innerText).join('\n\n');
   try { await navigator.clipboard.writeText(txt); flash('Statement copied.'); } catch (e) { flash('Copy was blocked. Select the text and copy it manually.'); }
 });

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Free Theory of Change Maker: Diagrams, Templates &amp; AI Drafts | LogframeKit</title>
+<title>Theory of Change Maker: Diagrams, Templates &amp; AI Drafts | LogframeKit</title>
 <meta name="description" content="Make a theory of change diagram online in minutes: four templates, PNG and SVG downloads, a narrative and assumptions. Or upload a concept note and let AI draft your theory of change.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
@@ -68,13 +68,13 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
 <link rel="canonical" href="https://logframekit.netlify.app/theory-of-change">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LogframeKit">
-<meta property="og:title" content="Free Theory of Change Maker: Diagrams, Templates &amp; AI Drafts">
+<meta property="og:title" content="Theory of Change Maker: Diagrams, Templates &amp; AI Drafts">
 <meta property="og:description" content="Make a theory of change diagram online in minutes: four templates, PNG and SVG downloads, a narrative and assumptions. Or upload a concept note and let AI draft your theory of change.">
 <meta property="og:url" content="https://logframekit.netlify.app/theory-of-change">
 <meta property="og:image" content="https://logframekit.netlify.app/assets/examples/wash.png">
-<meta property="og:image:alt" content="Free Theory of Change Maker: Diagrams, Templates &amp; AI Drafts">
+<meta property="og:image:alt" content="Theory of Change Maker: Diagrams, Templates &amp; AI Drafts">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Free Theory of Change Maker: Diagrams, Templates &amp; AI Drafts">
+<meta name="twitter:title" content="Theory of Change Maker: Diagrams, Templates &amp; AI Drafts">
 <meta name="twitter:description" content="Make a theory of change diagram online in minutes: four templates, PNG and SVG downloads, a narrative and assumptions. Or upload a concept note and let AI draft your theory of change.">
 <meta name="twitter:image" content="https://logframekit.netlify.app/assets/examples/wash.png">
 <script type="application/ld+json">
@@ -189,10 +189,10 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
     },
     {
      "@type": "Question",
-     "name": "Is it really free?",
+     "name": "Is it free?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Building a theory of change, choosing a diagram style and downloading the diagram as PNG or SVG are free. Free diagrams carry a small \"Made with LogframeKit\" credit. LogframeKit Pro removes the credit and adds Word, Excel and PDF logframe downloads."
+      "text": "Building a theory of change and previewing it in all four templates is free, with no sign-up. Downloading the diagram as PNG or SVG, copying the statement and removing the \"Made with LogframeKit\" credit are part of LogframeKit Pro , from KSh 350 for a 48-hour Sprint Pass."
      }
     },
     {
@@ -232,7 +232,7 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
      "name": "Can I use the diagram in Word or PowerPoint?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes. Download a PNG to insert into Word, PowerPoint or Canva, or an SVG that stays sharp at any size and can be edited in PowerPoint, Illustrator or Inkscape."
+      "text": "Yes. With LogframeKit Pro, download a PNG to insert into Word, PowerPoint or Canva, or an SVG that stays sharp at any size and can be edited in PowerPoint, Illustrator or Inkscape."
      }
     }
    ],
@@ -251,8 +251,8 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
 
 <section class="band tochero">
   <div class="in">
-    <h1>Free theory of change maker</h1>
-    <p>Draw a clear theory of change diagram in minutes. Type your goal, outcomes and activities, pick a template (results chain, outcome tree, logic model or staircase pathway) and download it as an image for your proposal or presentation. Or upload a concept note and let AI draft the theory of change for you. No sign-up, and it works on your phone.</p>
+    <h1>Theory of change maker</h1>
+    <p>Draw a clear theory of change diagram in minutes. Type your goal, outcomes and activities, pick a template (results chain, outcome tree, logic model or staircase pathway) and preview it for free; download it as an image for your proposal or presentation with LogframeKit Pro. Or upload a concept note and let AI draft the theory of change for you. No sign-up to draft, and it works on your phone.</p>
     <p class="links"><a href="theory-of-change-examples.html">See examples</a> · <a href="how-to-write-a-theory-of-change.html">How to write a theory of change</a> · <a href="report-to-logframe.html">Draft it from a concept note with AI</a></p>
   </div>
 </section>
@@ -357,7 +357,7 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
     <div class="tpls" id="tpls" role="group" aria-label="Diagram style"></div>
     <div class="tocbar">
       <label>Colours<select id="tocpal"></select></label>
-      <div class="row"><button class="pri" type="button" id="tocpng">Download image (PNG)</button><button type="button" id="tocsvgdl">Download SVG</button></div>
+      <div class="row"><button class="pri" type="button" id="tocpng">Download image (PNG) <span class="lock">Pro</span></button><button type="button" id="tocsvgdl">Download SVG <span class="lock">Pro</span></button></div>
     </div>
     <div class="tocwrap" id="tocsvg"></div>
     <label class="row" style="font-weight:400;gap:10px"><input type="checkbox" id="credit" checked disabled style="width:auto;min-height:0"> Show "Made with LogframeKit" on diagrams</label>
@@ -368,7 +368,7 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
     <label class="tocnarr">Optional: describe how change happens, in your own words. It is added to downloads above the statement.<textarea id="tocnarr" rows="5" placeholder="e.g. Communities in Witu face recurring conflict over land and water. If dialogue forums bring groups together and local structures can resolve disputes early, then trust grows and violence falls, because…"></textarea></label>
     <h2>Theory of change statement</h2>
     <div class="tocn" id="tocn"></div>
-    <div class="row"><button type="button" id="cpys">Copy statement</button></div>
+    <div class="row"><button type="button" id="cpys">Copy statement <span class="lock">Pro</span></button></div>
   </div>
 
   <div class="cta-lf"><p class="mute">Need a logframe too? Your theory of change is saved as a project, so you can <a href="generator.html">open it in the logframe builder</a> to add indicators, targets and means of verification.</p></div>
@@ -417,12 +417,12 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
     <h2>Questions</h2>
     <div data-faq>
       <details><summary>What is a theory of change?</summary><p>It explains how and why your activities are expected to lead to a long-term change, step by step, and names the assumptions that must hold along the way. Read <a href="how-to-write-a-theory-of-change.html">how to write a theory of change</a>.</p></details>
-      <details><summary>Is it really free?</summary><p>Yes. Building a theory of change, choosing a diagram style and downloading the diagram as PNG or SVG are free. Free diagrams carry a small "Made with LogframeKit" credit. <a href="index.html#pricing">LogframeKit Pro</a> removes the credit and adds Word, Excel and PDF logframe downloads.</p></details>
+      <details><summary>Is it free?</summary><p>Building a theory of change and previewing it in all four templates is free, with no sign-up. Downloading the diagram as PNG or SVG, copying the statement and removing the "Made with LogframeKit" credit are part of <a href="index.html#pricing">LogframeKit Pro</a>, from KSh 350 for a 48-hour Sprint Pass.</p></details>
       <details><summary>Do I need a logframe as well?</summary><p>Only if your donor asks for one. Many do. See <a href="theory-of-change-vs-logframe.html">theory of change vs logframe</a>.</p></details>
       <details><summary>Where is my work saved?</summary><p>In your own browser, on your device. Use "Save to file" to keep a copy or move it to another computer.</p></details>
       <details><summary>Which theory of change templates can I use?</summary><p>Four: a results chain, an outcome tree, a logic model and a staircase pathway, each in four colour schemes including black and white for printing. You can switch between them at any time.</p></details>
       <details><summary>Can AI draft my theory of change from a concept note?</summary><p>Yes, with LogframeKit Pro. Upload a PDF, Word or text concept note and AI drafts the results chain, a narrative, causal pathways and assumptions for you to review. See <a href="report-to-logframe.html">AI report to logframe</a>.</p></details>
-      <details><summary>Can I use the diagram in Word or PowerPoint?</summary><p>Yes. Download a PNG to insert into Word, PowerPoint or Canva, or an SVG that stays sharp at any size and can be edited in PowerPoint, Illustrator or Inkscape.</p></details>
+      <details><summary>Can I use the diagram in Word or PowerPoint?</summary><p>Yes. With LogframeKit Pro, download a PNG to insert into Word, PowerPoint or Canva, or an SVG that stays sharp at any size and can be edited in PowerPoint, Illustrator or Inkscape.</p></details>
     </div>
     <h2>Related tools and guides</h2>
     <p class="links"><a href="generator.html">Logframe builder</a> · <a href="report-to-logframe.html">AI report to logframe</a> · <a href="pirs-generator.html">PIRS generator</a> · <a href="theory-of-change-vs-logframe.html">Theory of change vs logframe</a> · <a href="theory-of-change-examples.html">Theory of change examples</a></p>

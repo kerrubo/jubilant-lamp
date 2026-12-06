@@ -230,7 +230,7 @@ def example_page(key, ex):
   <h1>{e(ex["name"])} theory of change example</h1>
   <p>{e(ex["intro"])}</p>
   <p class="note">Illustrative example: a fictional project written to show the method. Adapt it to your own context and evidence.</p>
-  <div class="row"><a class="btn pri" href="theory-of-change.html#ex-{key}">Open this example in the theory of change maker</a><a class="btn" href="assets/examples/{key}.png" download="{key}-theory-of-change-example.png">Download the diagram (PNG)</a></div>
+  <div class="row"><a class="btn pri" href="theory-of-change.html#ex-{key}">Open this example in the theory of change maker</a></div>
 </div></section>
 <main class="band body"><div class="in">
 <figure><img src="assets/examples/{key}.png" alt="{e(alt)}" width="1200" loading="eager"><figcaption>{e(p["title"])}, drawn as a {TPLN[ex["tpl"]]}. Other styles are available in the maker.</figcaption></figure>

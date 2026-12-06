@@ -10,7 +10,8 @@ const NAMES = {sprint: '48-Hour Proposal Sprint Pass', monthly: '30-Day Continuo
 const contactHref = () => { const a = document.querySelector('a[data-contact]'); return a ? a.getAttribute('href') : 'mailto:support@yourdomain.com'; };
 const REASONS = {
   export: 'Word, Excel and PDF downloads are part of Pro.',
-  copy: 'Copying the finished table is part of Pro.',
+  copy: 'Copying finished tables and statements is part of Pro.',
+  diagram: 'Downloading theory of change diagrams (PNG and SVG) is part of Pro. You can build and preview them for free.',
   projects: 'The free plan keeps one project in this browser. Pro lets you keep as many as you need.',
   format: 'EU, FCDO and USAID formats are part of Pro. The standard format stays free.',
   credit: 'Removing the "Made with LogframeKit" credit is part of Pro.',
@@ -59,10 +60,12 @@ function statusBlock(s) {
   return `<div class="pro-st ok"><strong>Pro is active.</strong> ${esc(name)}, ${left} left (until ${fmtDate(s.exp, true)}). ${how}
     <div class="row"><button type="button" data-pro-act="copykey">Copy my key</button>${s.renews ? '<button type="button" data-pro-act="refresh">Check renewal</button>' : ''}<button type="button" data-pro-act="remove">Remove from this browser</button></div></div>`;
 }
+// Launch prices with the regular price struck through while founder places remain; regular prices after.
+const launchOn = () => !cfg || !cfg.launch || cfg.launch.active;
 function planCard(k, name, per, items, method) {
   const p = (cfg && cfg.prices && cfg.prices[k]) || PRICES[k];
   return `<div class="pro-plan"><h3>${name}</h3>
-    <div class="pro-amt"><s>${fmtMoney(cur, p.regular[cur])}</s> <strong>${fmtMoney(cur, p[cur])}</strong>${per}</div>
+    <div class="pro-amt">${launchOn() && p.regular[cur] !== p[cur] ? `<s>${fmtMoney(cur, p.regular[cur])}</s> ` : ''}<strong>${fmtMoney(cur, p[cur])}</strong>${per}</div>
     <ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>${method || ''}
     <button type="button" class="pri" data-pro-act="buy" data-plan="${k}">${k === 'sprint' ? 'Buy the Sprint Pass' : 'Start the Pro plan'}</button></div>`;
 }
@@ -80,10 +83,11 @@ function draw(keepInputs) {
         <label><input type="radio" name="pro-method" value="card" ${method === 'card' ? 'checked' : ''} ${cfg.cardMonthly && cfg.cardMonthly.KES ? '' : 'disabled'}> Card (renews automatically, cancel any time)</label></fieldset>`
         : `<p class="note">Paid by card. Renews automatically; cancel any time.</p>`;
       body = `<div class="pro-cur" role="group" aria-label="Currency"><button type="button" data-pro-act="cur" data-cur="KES" aria-pressed="${cur === 'KES'}">KES (M-Pesa or card)</button><button type="button" data-pro-act="cur" data-cur="USD" aria-pressed="${cur === 'USD'}">USD (card)</button></div>
-        <p class="pro-early">${esc((cfg && cfg.badge) || BADGE)}</p>
+        ${!launchOn() ? '<p class="note">The founder\'s launch offer has ended. Founders keep their launch price: pay with the same email address you used before.</p>' : ''}
+        ${launchOn() ? `<p class="pro-early">${esc((cfg && cfg.badge) || BADGE)}${cfg && cfg.launch && cfg.launch.limit ? ` · ${cfg.launch.remaining} of ${cfg.launch.limit} places left` : ''}</p>` : ''}
         <div class="pro-plans">
         ${planCard('sprint', NAMES.sprint, ' once', ['Full Pro for 48 hours from payment', 'Word, Excel and PDF exports', 'EU, FCDO and USAID templates', 'Unlimited projects', 'Gantt work plan, PIRS sheets and risk register', `Up to ${aiOf('sprint')} AI report-to-logframe drafts`, 'One payment, no renewal'])}
-        ${planCard('monthly', NAMES.monthly, ' / month', ['All Pro features for 30 days', `Up to ${aiOf('monthly')} AI report-to-logframe drafts`, 'Cards renew automatically; M-Pesa renews when you pay (unused days carry over)', 'Keeps the launch price while you stay subscribed'], mm)}
+        ${planCard('monthly', NAMES.monthly, ' / month', ['All Pro features for 30 days', `Up to ${aiOf('monthly')} AI report-to-logframe drafts`, 'Cards renew automatically; M-Pesa renews when you pay (unused days carry over)', ...(launchOn() ? ['Keeps the launch price while you stay subscribed'] : [])], mm)}
         </div>
         <div class="pro-team"><b>NGO Team / Organization</b> ${fmtMoney(cur, (cfg && cfg.team && cfg.team[cur]) || TEAM[cur])} / month · Multi-user team packs and custom donor templates. <a class="btn" href="${esc(contactHref())}?subject=LogframeKit%20team%20pack">Contact us for a team pack</a></div>
         <label>Email for your key and receipt<input type="email" id="pro-email" autocomplete="email" placeholder="you@example.org" value="${esc(saved.email || '')}"></label>

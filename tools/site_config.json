@@ -6,5 +6,7 @@
   "email": "support@yourdomain.com",
   "updated": "6 December 2026",
   "refund_days": 7,
-  "site_url": "https://logframekit.netlify.app"
+  "site_url": "https://logframekit.netlify.app",
+  "launch_offer": true,
+  "_launch_help": "true while the founder's launch offer runs (the site itself switches prices automatically after 25 buyers). When it has ended, set false and run build_seo.py so search engines see the regular prices."
 }

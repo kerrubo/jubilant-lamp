@@ -33,7 +33,7 @@ with sync_playwright() as p:
     pg.click('[data-pro-act=close]')
     # copy gated
     pg.click('#cpy'); pg.wait_for_timeout(300)
-    ok('8 copy table gated', 'Copying the finished table' in pg.inner_text('dialog.pro')); pg.click('[data-pro-act=close]')
+    ok('8 copy table gated', 'Copying finished tables' in pg.inner_text('dialog.pro')); pg.click('[data-pro-act=close]')
     # format gated
     pg.select_option('#fmt','eu'); pg.wait_for_timeout(300)
     ok('9 EU format gated and reverted', pg.input_value('#fmt')=='std' and 'EU, FCDO' in pg.inner_text('dialog.pro')); pg.click('[data-pro-act=close]')

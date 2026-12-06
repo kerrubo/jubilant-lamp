@@ -65,13 +65,17 @@ TOOLS = {
 
 def offers():
     p = prices()
+    if not CFG.get("launch_offer", True):
+        # Founder's offer over: search engines get the regular prices.
+        for k in ("sprint", "monthly"):
+            p[k]["KES"], p[k]["USD"] = p[k]["regular"]["KES"], p[k]["regular"]["USD"]
     out = [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "KES", "description": "Build and edit logframes and theories of change in the browser."}]
     for cur in ("KES", "USD"):
         out.append({"@type": "Offer", "name": p["sprint"]["name"], "price": str(p["sprint"][cur]), "priceCurrency": cur,
-                    "description": f"One payment for 48 hours of Pro: Word, Excel and PDF exports, EU/FCDO/USAID templates, unlimited projects, Gantt work plan, PIRS, risk register and up to {p['sprint']['ai']} AI report-to-logframe drafts. Founder's launch offer for the first 25 buyers (regular price {p['sprint']['regular'][cur]} {cur})."})
+                    "description": f"One payment for 48 hours of Pro: Word, Excel and PDF exports, EU/FCDO/USAID templates, unlimited projects, Gantt work plan, PIRS, risk register and up to {p['sprint']['ai']} AI report-to-logframe drafts. " + (f"Founder's launch offer for the first 25 buyers (regular price {p['sprint']['regular'][cur]} {cur})." if CFG.get("launch_offer", True) else "")})
     for cur in ("KES", "USD"):
         out.append({"@type": "Offer", "name": p["monthly"]["name"], "price": str(p["monthly"][cur]), "priceCurrency": cur,
-                    "description": f"All Pro features for 30 days with up to {p['monthly']['ai']} AI report-to-logframe drafts; renews automatically on cards, manually on M-Pesa. Founder's launch offer for the first 25 buyers (regular price {p['monthly']['regular'][cur]} {cur} per month).",
+                    "description": f"All Pro features for 30 days with up to {p['monthly']['ai']} AI report-to-logframe drafts; renews automatically on cards, manually on M-Pesa. " + (f"Founder's launch offer for the first 25 buyers (regular price {p['monthly']['regular'][cur]} {cur} per month)." if CFG.get("launch_offer", True) else ""),
                     "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(p["monthly"][cur]), "priceCurrency": cur, "billingDuration": "P1M"}})
     for cur in ("KES", "USD"):
         out.append({"@type": "Offer", "name": p["team"]["name"], "price": str(p["team"][cur]), "priceCurrency": cur,

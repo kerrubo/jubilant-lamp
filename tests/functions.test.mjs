@@ -6,6 +6,8 @@ process.env.LICENSE_PRIVATE_KEY = privateKey.export({type: 'pkcs8', format: 'pem
 process.env.PAYSTACK_SECRET_KEY = 'sk_test_x';
 process.env.SITE_URL = 'https://logframekit.example';
 process.env.PAYSTACK_PLAN_MONTHLY_KES = 'PLN_kes';
+process.env.PAYSTACK_PLAN_MONTHLY_REGULAR_KES = 'PLN_kes_regular';
+process.env.LFK_DEV_MEMORY_STORE = '1';
 // --- fake Paystack ---
 let calls = [], TX = {}, SUBS = [];
 globalThis.fetch = async (url, opt = {}) => {
@@ -149,6 +151,54 @@ t('config publishes the public key only', r.b.enabled && r.b.jwk.x && !r.b.jwk.d
 process.env.ADMIN_TOKEN = 'x'.repeat(32);
 r = await call('admin-revoke.mjs', post('/api/admin/revoke', {reference: 'lfk_pass1'}, {authorization: 'Bearer wrong'}));
 t('admin revoke needs the token', r.s === 401);
+// founder's launch offer switch
+const launch = await import(new URL('../netlify/lib/launch.mjs', import.meta.url).pathname);
+let st = await launch.status();
+t('launch offer active with founders counted', st.active && st.count >= 1 && st.limit === 25);
+process.env.LAUNCH_LIMIT = String(st.count + 1);
+const payAs = async (email, plan = 'sprint') => {
+  const rr = await call('checkout.mjs', post('/api/checkout', {plan, currency: 'KES', method: 'mpesa', email}));
+  const b = JSON.parse(calls.at(-1).opt.body);
+  TX[b.reference] = {status: 'success', reference: b.reference, amount: Number(b.amount), currency: 'KES', channel: 'mobile_money', paid_at: new Date().toISOString(), customer: {id: 5, email}, metadata: b.metadata};
+  return {quote: rr.b, init: b, lic: await call('license.mjs', req('/api/license?reference=' + b.reference))};
+};
+let x = await payAs('last.founder@example.org');
+t('last founder place: launch price KES 350 and key issued', x.init.amount === '35000' && x.quote.tier === 'launch' && x.lic.s === 200);
+st = await launch.status();
+t('offer ends automatically when the places are taken', !st.active && st.remaining === 0);
+x = await payAs('late.buyer@example.org');
+t('next new buyer is charged the regular price (KES 800 = 80000)', x.init.amount === '80000' && x.quote.tier === 'regular' && JSON.parse(x.init.metadata).tier === 'regular');
+t('regular-price payment gives a valid 48-hour key', x.lic.s === 200 && x.lic.b.plan === 'sprint');
+st = await launch.status();
+t('regular-price buyers do not take founder places', st.count === Number(process.env.LAUNCH_LIMIT));
+x = await payAs('late.buyer@example.org', 'monthly');
+t('regular Pro month = KES 1,800 (180000)', x.init.amount === '180000' && x.lic.s === 200 && x.lic.b.plan === 'monthly');
+x = await payAs('last.founder@example.org', 'monthly');
+t('founder keeps the launch price after the offer ends (KES 750)', x.init.amount === '75000' && x.quote.tier === 'launch' && x.lic.s === 200);
+r = await call('checkout.mjs', post('/api/checkout', {plan: 'monthly', currency: 'KES', method: 'card', email: 'late.buyer@example.org'}));
+t('card subscription after the offer uses the regular Paystack plan', JSON.parse(calls.at(-1).opt.body).plan === 'PLN_kes_regular');
+r = await call('checkout.mjs', post('/api/checkout', {plan: 'monthly', currency: 'KES', method: 'card', email: 'last.founder@example.org'}));
+t('founder card subscription stays on the launch plan', JSON.parse(calls.at(-1).opt.body).plan === 'PLN_kes');
+TX.lfk_rogue1 = {...TX.lfk_pass1, reference: 'lfk_rogue1', amount: 50000, customer: {id: 1, email: 'x@y.z'}};
+r = await call('license.mjs', req('/api/license?reference=lfk_rogue1'));
+t('amount that is neither launch nor regular is refused', r.s === 402);
+r = await call('license-config.mjs', req('/api/license-config'));
+t('config reports offer ended and regular prices', r.b.launch.active === false && r.b.prices.sprint.KES === 800 && r.b.prices.monthly.USD === 22 && r.b.prices.sprint.launchPrice.KES === 350);
+process.env.LAUNCH_LIMIT = '1000'; process.env.LAUNCH_OFFER = 'off';
+x = await payAs('someone.new@example.org');
+t('LAUNCH_OFFER=off ends the offer at once', x.init.amount === '80000');
+delete process.env.LAUNCH_OFFER;
+x = await payAs('someone.new2@example.org');
+t('with places available again, new buyers get the launch price', x.init.amount === '35000');
+const blob = JSON.stringify(await (await import(new URL('../netlify/lib/store.mjs', import.meta.url).pathname)).store('lfk-launch').get('state', {type: 'json'}));
+t('only email hashes are stored, never addresses', !blob.includes('@') && !blob.includes('founder'));
+process.env.ADMIN_TOKEN = 'y'.repeat(32);
+r = await call('admin-launch.mjs', post('/api/admin/launch', {}, {authorization: 'Bearer ' + 'y'.repeat(32)}));
+t('admin can see the founder count', r.s === 200 && typeof r.b.count === 'number');
+r = await call('admin-launch.mjs', post('/api/admin/launch', {}, {authorization: 'Bearer wrong'}));
+t('admin count needs the token', r.s === 401);
+delete process.env.LAUNCH_LIMIT;
+
 // not configured
 delete process.env.PAYSTACK_SECRET_KEY;
 r = await call('checkout.mjs', post('/api/checkout', {plan: 'sprint', currency: 'KES', email: 'a@b.co'}));

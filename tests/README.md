@@ -15,6 +15,7 @@ python3 tests/phase5_wp.py       # work plan (Gantt)
 python3 tests/phase6_pirs.py     # PIRS
 python3 tests/phase7_risk.py     # risk register
 python3 tests/phase8_ai.py       # AI drafting (Claude simulated; fair-use limit set to 3 in the test server)
+python3 tests/phase10_launch.py   # founder offer switch; all downloads Pro
 python3 tests/phase9_seo.py      # titles, descriptions, canonicals, share cards, JSON-LD, sitemap
 python3 tests/verify.py          # layout checks, footer pages, placeholder text
 ```

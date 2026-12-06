@@ -50,6 +50,7 @@ const hdr = fs.readFileSync(ROOT + '/_headers', 'utf8').match(/Content-Security-
 const MIME = {'.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml'};
 http.createServer(async (req, res) => {
   const u = new URL(req.url, 'http://localhost:' + PORT);
+  if (u.pathname === '/__test/env') { for (const [k, v] of u.searchParams) { if (v === '') delete process.env[k]; else process.env[k] = v; } res.writeHead(200); res.end('ok'); return; }
   if (u.pathname === '/__test/ai-calls') { res.writeHead(200, {'content-type': 'application/json'}); res.end(JSON.stringify(AI_CALLS)); return; }
   if (fns[u.pathname]) {
     const chunks = []; for await (const c of req) chunks.push(c);

@@ -351,6 +351,7 @@
 @media(max-width:1100px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.plans{grid-template-columns:minmax(0,1fr)}}
 .plan.team{border-style:dashed}
+.launch.ended{background:var(--mist);color:var(--ink)}
 .launch{justify-self:start;margin:0;background:#04170d;color:#eafaf2;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
 .plan{border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:10px;align-content:start}
 .plan.on{border:2px solid var(--g)}
@@ -365,11 +366,11 @@
     <h2>Pricing</h2>
     <p class="mute">Draft for free. Pay only when you need donor-ready files, for as long as you need them.</p>
     <p class="note">Tip: software and M&amp;E tool costs can often be included in the M&amp;E or indirect cost lines of a donor budget. Plan for it at proposal stage.</p>
-    <p class="launch">Founder's Launch Offer — First 25 Buyers Only</p>
+    <p class="launch" data-launch>Founder's Launch Offer — First 25 Buyers Only<span data-launch-left></span></p>
     <div class="plans">
       <div class="plan"><h3>Free</h3><div class="amt">KSh 0</div><div class="mute">$0</div><ul><li>Unlimited in-browser drafting</li><li>Logframe matrix view and indicator suggestions</li><li>Quality check</li><li>1 saved project</li><li>Theory of change preview</li></ul><a class="btn" href="generator.html">Start drafting</a></div>
-      <div class="plan on"><span class="tag">Launch offer · most popular</span><h3>48-Hour Proposal Sprint Pass</h3><div class="amt"><s class="was">KSh 800</s> KSh 350</div><div class="mute"><s>$12</s> $5 · one-time payment</div><ul><li>Full Pro for 48 hours from payment</li><li>Word, Excel and PDF exports</li><li>EU, FCDO and USAID templates</li><li>Unlimited projects</li><li>Gantt work plan, PIRS sheets and risk register</li><li>Up to 3 AI report-to-logframe drafts</li></ul><a class="btn pri" href="generator.html" data-unlock="">Get the Sprint Pass</a></div>
-      <div class="plan"><span class="tag">Launch offer</span><h3>30-Day Continuous Pro Plan</h3><div class="amt"><s class="was">KSh 1,800</s> KSh 750<small> / mo</small></div><div class="mute"><s>$22/mo</s> $9/mo</div><ul><li>All Pro features for 30 days</li><li>Up to 12 AI report-to-logframe drafts</li><li>Cards: renews automatically, cancel any time</li><li>M-Pesa: renew when you pay, unused days carry over</li><li>Keep the launch price while you stay subscribed</li></ul><a class="btn" href="generator.html" data-unlock="">Start the Pro plan</a></div>
+      <div class="plan on"><span class="tag" data-launch-tag>Launch offer · most popular</span><h3>48-Hour Proposal Sprint Pass</h3><div class="amt"><s class="was" data-was>KSh 800</s> <span data-price="sprint" data-cur="KES">KSh 350</span></div><div class="mute"><s data-was>$12</s> <span data-price="sprint" data-cur="USD">$5</span> · one-time payment</div><ul><li>Full Pro for 48 hours from payment</li><li>Word, Excel and PDF exports</li><li>EU, FCDO and USAID templates</li><li>Unlimited projects</li><li>Gantt work plan, PIRS sheets and risk register</li><li>Up to 3 AI report-to-logframe drafts</li></ul><a class="btn pri" href="generator.html" data-unlock="">Get the Sprint Pass</a></div>
+      <div class="plan"><span class="tag" data-launch-tag>Launch offer</span><h3>30-Day Continuous Pro Plan</h3><div class="amt"><s class="was" data-was>KSh 1,800</s> <span data-price="monthly" data-cur="KES">KSh 750</span><small> / mo</small></div><div class="mute"><s data-was>$22/mo</s> <span data-price="monthly" data-cur="USD">$9</span>/mo</div><ul><li>All Pro features for 30 days</li><li>Up to 12 AI report-to-logframe drafts</li><li>Cards: renews automatically, cancel any time</li><li>M-Pesa: renew when you pay, unused days carry over</li><li data-launch-only>Keep the launch price while you stay subscribed</li></ul><a class="btn" href="generator.html" data-unlock="">Start the Pro plan</a></div>
       <div class="plan team"><span class="tag">For organisations</span><h3>NGO Team / Organization</h3><div class="amt">KSh 3,000<small> / mo</small></div><div class="mute">$35/mo</div><ul><li>Multi-user team packs</li><li>Custom donor templates</li><li>Onboarding for your M&amp;E and proposal team</li></ul><a class="btn" href="mailto:support@yourdomain.com?subject=LogframeKit%20team%20pack" data-contact-team>Contact Us for Team Pack</a></div>
     </div>
     <p class="note">Pay with M-Pesa or card through Paystack. Your licence key appears right after payment and is emailed to you. <a href="refund-policy.html">Full refund on a first purchase</a>: within 48 hours for the Sprint Pass, 7 days for the Pro plan.</p>
@@ -408,6 +409,7 @@ details p{margin-top:8px;color:var(--mute)}
 <script src="assets/common.js"></script>
 <script src="assets/license.js"></script>
 <script src="assets/pro.js"></script>
+<script src="assets/pricing.js"></script>
 <script>
 {
   document.getElementById('yr').textContent = new Date().getFullYear();

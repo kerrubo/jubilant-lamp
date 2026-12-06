@@ -13,9 +13,13 @@ In Paystack: **Products → Plans → Create plan**
 - "30-Day Continuous Pro Plan KES": **KES 750**, interval Monthly. Copy its code (starts with `PLN_`).
 - "30-Day Continuous Pro Plan USD": **USD 9**, interval Monthly (only once USD is enabled).
 
-The amounts must be exactly KES 750 and USD 9: the site only issues a key when Paystack charged exactly the plan price (75000 / 900 in Paystack's smallest units). M-Pesa monthly payments do not need a plan: they are one-off payments of KES 750 that add 30 days. The 48-Hour Proposal Sprint Pass (KES 350 / USD 5) is a one-off payment and needs no plan.
+Also create the **regular-price** plans used automatically after the founder's offer ends:
+- "30-Day Continuous Pro Plan KES (regular)": **KES 1,800**, Monthly → `PAYSTACK_PLAN_MONTHLY_REGULAR_KES`
+- "30-Day Continuous Pro Plan USD (regular)": **USD 22**, Monthly → `PAYSTACK_PLAN_MONTHLY_REGULAR_USD`
 
-Prices live in `netlify/lib/plans.mjs` (founder's launch offer: Sprint KES 350 / USD 5, Pro KES 750 / USD 9 a month; regular KES 800 / USD 12 and KES 1,800 / USD 22). When the first 25 buyers have paid, change the prices there, in the Paystack plans, on the pricing section of `index.html` and in `assets/pro.js`, then run the build scripts (the pricing schema and terms read the new values).
+The launch-plan amounts must be exactly KES 750 and USD 9: the site only issues a key when Paystack charged exactly the plan price (75000 / 900 in Paystack's smallest units). M-Pesa monthly payments do not need a plan: they are one-off payments of KES 750 that add 30 days. The 48-Hour Proposal Sprint Pass (KES 350 / USD 5) is a one-off payment and needs no plan.
+
+Prices live in `netlify/lib/plans.mjs` (founder's launch offer: Sprint KES 350 / USD 5, Pro KES 750 / USD 9 a month; regular KES 800 / USD 12 and KES 1,800 / USD 22). **Founder's launch offer switch (automatic).** The server counts buyers who paid the launch price (one place per email address; only a hash of the address is stored, in Netlify Blobs). After 25, new checkouts are charged the regular prices (KES 800 / USD 12 Sprint, KES 1,800 / USD 22 a month) and the pricing page and Unlock Pro window switch on their own. Founders keep the launch price when they buy again or renew with the same email. Settings: `LAUNCH_LIMIT` (default `25`), `LAUNCH_OFFER=off` to end the offer early. To see the count: `curl -X POST https://YOUR-SITE/api/admin/launch -H "Authorization: Bearer YOUR_ADMIN_TOKEN"`. When the offer has ended, set `"launch_offer": false` in `tools/site_config.json` and run `python3 tools/build_seo.py` so search results show the regular prices.
 
 ## 3. Your private signing key
 
@@ -31,6 +35,8 @@ Netlify → your site → **Site configuration → Environment variables → Add
 | `LICENSE_PRIVATE_KEY` | The text from keygen.html |
 | `PAYSTACK_PLAN_MONTHLY_KES` | The KES plan code (`PLN_…`) |
 | `PAYSTACK_PLAN_MONTHLY_USD` | The USD plan code (leave out until USD is enabled) |
+| `PAYSTACK_PLAN_MONTHLY_REGULAR_KES` / `_USD` | Plan codes for KES 1,800 / USD 22 monthly, used after the founder's offer |
+| `LAUNCH_LIMIT` / `LAUNCH_OFFER` | Optional: founder places (default 25); `off` ends the offer early |
 | `SITE_URL` | Your site address without a slash at the end, e.g. `https://logframekit.com` |
 | `EMAIL_FROM` | e.g. `LogframeKit <support@yourdomain.com>` |
 | `RESEND_API_KEY` | From resend.com after verifying your domain (simplest option) |

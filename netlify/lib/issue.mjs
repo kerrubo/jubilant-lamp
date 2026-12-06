@@ -4,6 +4,7 @@
 import {PLANS, DAY, GRACE_DAYS, planCode} from './plans.mjs';
 import {paystack} from './paystack.mjs';
 import {sign} from './license.mjs';
+import {record, allPlanCodes} from './launch.mjs';
 import {isRevoked} from './revoked.mjs';
 
 const meta = m => { if (!m) return {}; if (typeof m === 'string') { try { return JSON.parse(m) || {}; } catch (e) { return {}; } } return m; };
@@ -22,11 +23,12 @@ export async function keyForTransaction(tx) {
   if (!tx || tx.status !== 'success') return {error: 'not_paid', pending: !!tx && ['ongoing', 'pending', 'processing', 'queued'].includes(tx.status)};
   const md = meta(tx.metadata), po = planOf(tx), cur = String(tx.currency || '').toUpperCase();
   let plan = md.plan;
-  if (!plan && po && [planCode('KES'), planCode('USD')].includes(po.plan_code)) plan = 'monthly';   // card renewals carry the plan, not our metadata
+  if (!plan && po && allPlanCodes().includes(po.plan_code)) plan = 'monthly';   // card renewals carry the plan, not our metadata
   if (!PLANS[plan]) return {error: 'unknown_plan'};
-  const expected = PLANS[plan][cur];
-  // The amount must match the plan exactly (a different amount means a different or tampered payment).
-  if (!expected || Number(tx.amount) !== expected) return {error: 'amount'};
+  // The amount must match the plan exactly, at the launch or the regular price (the server chose which
+  // when the payment started); any other amount means a different or tampered payment.
+  const amt = Number(tx.amount), launch = PLANS[plan][cur], regular = PLANS[plan].regular[cur];
+  if (!launch || (amt !== launch && amt !== regular)) return {error: 'amount'};
   if (await isRevoked(tx.reference)) return {error: 'refunded'};
   const paid = Math.floor(Date.parse(tx.paid_at || tx.paidAt || tx.transaction_date || tx.created_at) / 1000);
   if (!paid) return {error: 'no_date'};
@@ -38,5 +40,7 @@ export async function keyForTransaction(tx) {
     const sub = await findSubscription(payload.cus, payload.pl);
     if (sub) { payload.sub = sub.subscription_code; payload.exp = Math.max(payload.exp, Math.floor(Date.parse(sub.next_payment_date) / 1000) + GRACE_DAYS * DAY); }
   }
+  // A successful launch-price payment takes (or keeps) a founder's place.
+  if (amt === launch && md.tier !== 'regular') await record(tx.customer && tx.customer.email, tx.reference).catch(e => console.error('launch record', e.message));
   return {key: sign(payload), payload, email: tx.customer && tx.customer.email};
 }
