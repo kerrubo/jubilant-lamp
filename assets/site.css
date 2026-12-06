@@ -215,3 +215,5 @@ dialog.ai::backdrop{background:rgb(0 0 0 / .45)}
 .ai-acts{font-size:14px}
 .ai-foot{position:sticky;bottom:-20px;background:var(--bg);padding:10px 0}
 .tocnarr{display:grid;gap:6px;font-weight:400;color:var(--mute);font-size:14px}
+.pro-team{border:1px dashed var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px}
+.pro-team .btn{min-height:36px;padding:0 12px;font-size:14px}

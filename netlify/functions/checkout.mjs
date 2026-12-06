@@ -1,4 +1,4 @@
-// POST /api/checkout  {plan: 'pass'|'monthly', currency: 'KES'|'USD', method: 'mpesa'|'card', email, key?}
+// POST /api/checkout  {plan: 'sprint'|'monthly', currency: 'KES'|'USD', method: 'mpesa'|'card', email, key?}
 // Starts a Paystack payment and returns the Paystack checkout URL.
 import crypto from 'node:crypto';
 import {PLANS, CURRENCIES, planCode} from '../lib/plans.mjs';

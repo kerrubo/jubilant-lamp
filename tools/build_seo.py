@@ -27,15 +27,22 @@ def text(s):
     return re.sub(r"\s+", " ", html.unescape(s)).strip()
 
 def prices():
+    """Prices, names, AI limits and team price read from netlify/lib/plans.mjs (what Paystack charges)."""
     js = (ROOT / "netlify" / "lib" / "plans.mjs").read_text(encoding="utf-8")
     out = {}
-    for plan in ("pass", "monthly"):
-        m = re.search(plan + r":\s*\{[^}]*?KES:\s*(\d+),\s*USD:\s*(\d+)", js)
-        out[plan] = {"KES": int(m.group(1)) // 100, "USD": int(m.group(2)) // 100}
+    for plan in ("sprint", "monthly"):
+        line = re.search(r"^\s*" + plan + r":\s*\{.*$", js, re.M).group(0)
+        g = lambda pat: re.search(pat, line).group(1)
+        out[plan] = {"name": g(r"name:\s*'([^']+)'"), "ai": int(g(r"ai:\s*(\d+)")),
+                     "KES": int(g(r"\bKES:\s*(\d+)")) // 100, "USD": int(g(r"\bUSD:\s*(\d+)")) // 100,
+                     "regular": {"KES": int(g(r"regular:\s*\{KES:\s*(\d+)")) // 100, "USD": int(g(r"regular:\s*\{KES:\s*\d+,\s*USD:\s*(\d+)")) // 100}}
+    t = re.search(r"TEAM\s*=\s*\{name:\s*'([^']+)',\s*KES:\s*(\d+),\s*USD:\s*(\d+)", js)
+    out["team"] = {"name": t.group(1), "KES": int(t.group(2)), "USD": int(t.group(3))}
     return out
 
 FEATURES = [
     "Online logframe builder (works in the browser and offline)",
+    "Free tier: unlimited in-browser drafting, matrix view, quality check, 1 saved project and theory of change preview",
     "AI drafts of a logframe and theory of change from a PDF or Word concept note, proposal or report",
     "SMART indicator suggestions from SDG, WHO/UNICEF, World Vision, USAID and CRS sources, with baselines and numeric targets",
     "Theory of change diagrams in four templates (PNG and SVG)",
@@ -53,18 +60,23 @@ TOOLS = {
     "generator.html": ("LogframeKit Logframe Builder", ["Logframe builder with standard, EU, FCDO and USAID formats", "SMART indicator suggestions with baselines and numeric targets", "Quality check", "Gantt work plan, PIRS and risk register", "Word, Excel and PDF downloads"]),
     "theory-of-change.html": ("LogframeKit Theory of Change Maker", ["Theory of change diagrams: results chain, outcome tree, logic model and staircase pathway", "PNG and SVG downloads", "Theory of change narrative and if-then statement", "AI draft from a concept note", "One or two outcome levels"]),
     "pirs-generator.html": ("LogframeKit PIRS Generator", ["USAID-style Performance Indicator Reference Sheets for every indicator", "Definitions, data collection plan, baselines, targets and data quality", "Editable fields saved with the project", "Word and PDF downloads"]),
-    "report-to-logframe.html": ("LogframeKit AI Report to Logframe", ["AI draft of a logframe and theory of change from a PDF, Word or text concept note or report", "SMART indicators, assumptions, causal pathways and narrative", "Review and edit before saving", "Up to 10 AI drafts per pass or month"]),
+    "report-to-logframe.html": ("LogframeKit AI Report to Logframe", ["AI draft of a logframe and theory of change from a PDF, Word or text concept note or report", "SMART indicators, assumptions, causal pathways and narrative", "Review and edit before saving", "Up to 3 AI drafts with the 48-hour Sprint Pass, 12 per 30-day Pro month"]),
 }
 
 def offers():
     p = prices()
     out = [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "KES", "description": "Build and edit logframes and theories of change in the browser."}]
     for cur in ("KES", "USD"):
-        out.append({"@type": "Offer", "name": "30-Day Proposal Pass", "price": str(p["pass"][cur]), "priceCurrency": cur,
-                       "description": "One payment for 30 days of Pro: Word, Excel and PDF downloads, AI drafts, work plan, PIRS and risk register."})
+        out.append({"@type": "Offer", "name": p["sprint"]["name"], "price": str(p["sprint"][cur]), "priceCurrency": cur,
+                    "description": f"One payment for 48 hours of Pro: Word, Excel and PDF exports, EU/FCDO/USAID templates, unlimited projects, Gantt work plan, PIRS, risk register and up to {p['sprint']['ai']} AI report-to-logframe drafts. Founder's launch offer for the first 25 buyers (regular price {p['sprint']['regular'][cur]} {cur})."})
     for cur in ("KES", "USD"):
-        out.append({"@type": "Offer", "name": "Early Bird Monthly", "price": str(p["monthly"][cur]), "priceCurrency": cur,
-                       "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(p["monthly"][cur]), "priceCurrency": cur, "billingDuration": "P1M"}})
+        out.append({"@type": "Offer", "name": p["monthly"]["name"], "price": str(p["monthly"][cur]), "priceCurrency": cur,
+                    "description": f"All Pro features for 30 days with up to {p['monthly']['ai']} AI report-to-logframe drafts; renews automatically on cards, manually on M-Pesa. Founder's launch offer for the first 25 buyers (regular price {p['monthly']['regular'][cur]} {cur} per month).",
+                    "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(p["monthly"][cur]), "priceCurrency": cur, "billingDuration": "P1M"}})
+    for cur in ("KES", "USD"):
+        out.append({"@type": "Offer", "name": p["team"]["name"], "price": str(p["team"][cur]), "priceCurrency": cur,
+                    "description": "Multi-user team packs and custom donor templates for organisations. Contact us to order.",
+                    "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(p["team"][cur]), "priceCurrency": cur, "billingDuration": "P1M"}})
     return out
 
 def faq(page_html):

@@ -25,7 +25,9 @@ ok('S9 all JSON-LD is valid JSON', True)
 home=[j for f,j in lds if f=='index.html'][0]['@graph']; T={g['@type']:g for g in home}
 ok('S10 home: SoftwareApplication, FAQPage, WebSite, Organization', set(T)>= {'SoftwareApplication','FAQPage','WebSite','Organization'})
 offers={(o['name'],o['price'],o['priceCurrency']) for o in T['SoftwareApplication']['offers']}
-ok('S11 offers: Free, Pass 500 KES / $7, Monthly 500 KES / $9', {('Free','0','KES'),('30-Day Proposal Pass','500','KES'),('30-Day Proposal Pass','7','USD'),('Early Bird Monthly','500','KES'),('Early Bird Monthly','9','USD')}<=offers, offers)
+ok('S11 offers: Free, Sprint 350 KES / $5, Pro 750 KES / $9 a month, Team 3000 KES / $35', {('Free','0','KES'),('48-Hour Proposal Sprint Pass','350','KES'),('48-Hour Proposal Sprint Pass','5','USD'),('30-Day Continuous Pro Plan','750','KES'),('30-Day Continuous Pro Plan','9','USD'),('NGO Team / Organization','3000','KES'),('NGO Team / Organization','35','USD')}<=offers, offers)
+ok('S11b offer descriptions state 48 hours / 30 days and 3 / 12 AI drafts', any('48 hours' in o.get('description','') and 'up to 3 AI' in o.get('description','') for o in T['SoftwareApplication']['offers']) and any('30 days' in o.get('description','') and 'up to 12 AI' in o.get('description','') for o in T['SoftwareApplication']['offers']))
+ok('S11c no old prices left on any page', not [f for f,s_ in pages.items() if re.search(r'KSh 500|Proposal Pass \(|Early Bird|30-Day Proposal Pass|up to 10 AI', s_)], [f for f,s_ in pages.items() if re.search(r'KSh 500|Early Bird|30-Day Proposal Pass|up to 10 AI', s_)])
 fl=' '.join(T['SoftwareApplication']['featureList'])
 ok('S12 feature list covers AI, SMART, Gantt, PIRS, risk, EU/FCDO/USAID, Word/Excel/PDF', all(k in fl for k in ['AI','SMART','Gantt','PIRS','risk register','EU, FCDO and USAID','Word, Excel and PDF']))
 vis=re.findall(r'<details><summary>(.*?)</summary>',re.search(r'<div data-faq>(.*?)</div>',pages['index.html'],re.S).group(1))

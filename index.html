@@ -56,6 +56,7 @@
    "description": "Build donor-ready logframes and theories of change online, or draft them from a concept note with AI. SMART indicators, Gantt work plan, PIRS, risk register and EU, FCDO & USAID Word, Excel and PDF exports.",
    "featureList": [
     "Online logframe builder (works in the browser and offline)",
+    "Free tier: unlimited in-browser drafting, matrix view, quality check, 1 saved project and theory of change preview",
     "AI drafts of a logframe and theory of change from a PDF or Word concept note, proposal or report",
     "SMART indicator suggestions from SDG, WHO/UNICEF, World Vision, USAID and CRS sources, with baselines and numeric targets",
     "Theory of change diagrams in four templates (PNG and SVG)",
@@ -77,38 +78,66 @@
     },
     {
      "@type": "Offer",
-     "name": "30-Day Proposal Pass",
-     "price": "500",
+     "name": "48-Hour Proposal Sprint Pass",
+     "price": "350",
      "priceCurrency": "KES",
-     "description": "One payment for 30 days of Pro: Word, Excel and PDF downloads, AI drafts, work plan, PIRS and risk register."
+     "description": "One payment for 48 hours of Pro: Word, Excel and PDF exports, EU/FCDO/USAID templates, unlimited projects, Gantt work plan, PIRS, risk register and up to 3 AI report-to-logframe drafts. Founder's launch offer for the first 25 buyers (regular price 800 KES)."
     },
     {
      "@type": "Offer",
-     "name": "30-Day Proposal Pass",
-     "price": "7",
+     "name": "48-Hour Proposal Sprint Pass",
+     "price": "5",
      "priceCurrency": "USD",
-     "description": "One payment for 30 days of Pro: Word, Excel and PDF downloads, AI drafts, work plan, PIRS and risk register."
+     "description": "One payment for 48 hours of Pro: Word, Excel and PDF exports, EU/FCDO/USAID templates, unlimited projects, Gantt work plan, PIRS, risk register and up to 3 AI report-to-logframe drafts. Founder's launch offer for the first 25 buyers (regular price 12 USD)."
     },
     {
      "@type": "Offer",
-     "name": "Early Bird Monthly",
-     "price": "500",
+     "name": "30-Day Continuous Pro Plan",
+     "price": "750",
      "priceCurrency": "KES",
+     "description": "All Pro features for 30 days with up to 12 AI report-to-logframe drafts; renews automatically on cards, manually on M-Pesa. Founder's launch offer for the first 25 buyers (regular price 1800 KES per month).",
      "priceSpecification": {
       "@type": "UnitPriceSpecification",
-      "price": "500",
+      "price": "750",
       "priceCurrency": "KES",
       "billingDuration": "P1M"
      }
     },
     {
      "@type": "Offer",
-     "name": "Early Bird Monthly",
+     "name": "30-Day Continuous Pro Plan",
      "price": "9",
      "priceCurrency": "USD",
+     "description": "All Pro features for 30 days with up to 12 AI report-to-logframe drafts; renews automatically on cards, manually on M-Pesa. Founder's launch offer for the first 25 buyers (regular price 22 USD per month).",
      "priceSpecification": {
       "@type": "UnitPriceSpecification",
       "price": "9",
+      "priceCurrency": "USD",
+      "billingDuration": "P1M"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "NGO Team / Organization",
+     "price": "3000",
+     "priceCurrency": "KES",
+     "description": "Multi-user team packs and custom donor templates for organisations. Contact us to order.",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "3000",
+      "priceCurrency": "KES",
+      "billingDuration": "P1M"
+     }
+    },
+    {
+     "@type": "Offer",
+     "name": "NGO Team / Organization",
+     "price": "35",
+     "priceCurrency": "USD",
+     "description": "Multi-user team packs and custom donor templates for organisations. Contact us to order.",
+     "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "35",
       "priceCurrency": "USD",
       "billingDuration": "P1M"
      }
@@ -135,7 +164,7 @@
      "name": "Can I generate a logframe from a PDF concept note?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes, with LogframeKit Pro. Upload a PDF, Word or text concept note, proposal or report and AI drafts the goal, outcomes, outputs, activities, SMART indicators, assumptions and a theory of change. You review and edit the draft before it is saved. Each pass or month includes up to 10 AI drafts."
+      "text": "Yes, with LogframeKit Pro. Upload a PDF, Word or text concept note, proposal or report and AI drafts the goal, outcomes, outputs, activities, SMART indicators, assumptions and a theory of change. You review and edit the draft before it is saved. The 48-Hour Sprint Pass includes up to 3 AI drafts and the 30-Day Pro Plan up to 12."
      }
     },
     {
@@ -159,7 +188,7 @@
      "name": "How much does it cost?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Building and editing is free. LogframeKit Pro costs KSh 500 or $7 for a 30-day Proposal Pass, or KSh 500 or $9 a month (early bird prices), paid with M-Pesa or card. See pricing ."
+      "text": "Drafting is free. For the founder's launch offer (first 25 buyers), the 48-Hour Proposal Sprint Pass costs KSh 350 or $5 once, and the 30-Day Continuous Pro Plan costs KSh 750 or $9 a month, paid with M-Pesa or card. Team packs for organisations start at KSh 3,000 or $35 a month. See pricing ."
      }
     },
     {
@@ -318,12 +347,15 @@
 
 <style>
 .price .in{display:grid;gap:22px}
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1100px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan.team{border-style:dashed}
+.launch{justify-self:start;margin:0;background:#04170d;color:#eafaf2;border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px}
 .plan{border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:10px;align-content:start}
 .plan.on{border:2px solid var(--g)}
 .plan h3{font-size:20px}
-.plan .amt{font:600 30px "Space Grotesk",sans-serif;white-space:nowrap}
+.plan .amt{font:600 28px "Space Grotesk",sans-serif;white-space:nowrap}
 .plan .amt s.was{font-size:18px;color:var(--mute);font-weight:500}.plan .amt small{font-size:16px}
 .plan ul{margin:0;padding-left:1.1em;color:var(--mute);display:grid;gap:4px}
 .tag{font-size:13px;font-weight:600;color:var(--gd)}
@@ -331,14 +363,16 @@
 <section class="band price" id="pricing">
   <div class="in">
     <h2>Pricing</h2>
-    <p class="mute">Build your logframe free. Pay only when you need the donor-ready files. Early bird launch prices are half the regular price.</p>
+    <p class="mute">Draft for free. Pay only when you need donor-ready files, for as long as you need them.</p>
     <p class="note">Tip: software and M&amp;E tool costs can often be included in the M&amp;E or indirect cost lines of a donor budget. Plan for it at proposal stage.</p>
+    <p class="launch">Founder's Launch Offer — First 25 Buyers Only</p>
     <div class="plans">
-      <div class="plan"><h3>Free</h3><div class="amt">KSh 0</div><div class="mute">$0</div><ul><li>Build and edit a logframe or theory of change</li><li>Indicator suggestions and tracking table on screen</li><li>Quality check</li><li>Plan the work plan, PIRS and risks on screen</li><li>One saved project</li><li>Theory of change diagrams with a small LogframeKit credit</li></ul><a class="btn" href="generator.html">Start building</a></div>
-      <div class="plan on"><span class="tag">Early bird · most popular</span><h3>30-Day Proposal Pass</h3><div class="amt"><s class="was">KSh 1,000</s> KSh 500</div><div class="mute"><s>$14</s> $7 · one payment, no renewal</div><ul><li>Word, Excel and PDF downloads, formatted for donors</li><li>Import your existing logframe from Excel or Word</li><li>Activity work plan (Gantt chart) in Excel and Word</li><li>USAID-style indicator reference sheets (PIRS)</li><li>Risk register from your assumptions</li><li>Keep many projects; EU, FCDO and USAID formats</li><li>Remove the LogframeKit credit</li><li>30 days of Pro</li></ul><a class="btn pri" href="generator.html" data-unlock="">Get the pass</a></div>
-      <div class="plan"><span class="tag">Early bird</span><h3>Monthly</h3><div class="amt"><s class="was">KSh 1,000</s> KSh 500<small> / month</small></div><div class="mute"><s>$15</s> $9 / month</div><ul><li>Everything in the pass</li><li>Card: renews automatically, cancel any time</li><li>M-Pesa: pay each month, no automatic charges</li><li>Keep the early bird price while you stay subscribed</li></ul><a class="btn" href="generator.html" data-unlock="">Start monthly</a></div>
+      <div class="plan"><h3>Free</h3><div class="amt">KSh 0</div><div class="mute">$0</div><ul><li>Unlimited in-browser drafting</li><li>Logframe matrix view and indicator suggestions</li><li>Quality check</li><li>1 saved project</li><li>Theory of change preview</li></ul><a class="btn" href="generator.html">Start drafting</a></div>
+      <div class="plan on"><span class="tag">Launch offer · most popular</span><h3>48-Hour Proposal Sprint Pass</h3><div class="amt"><s class="was">KSh 800</s> KSh 350</div><div class="mute"><s>$12</s> $5 · one-time payment</div><ul><li>Full Pro for 48 hours from payment</li><li>Word, Excel and PDF exports</li><li>EU, FCDO and USAID templates</li><li>Unlimited projects</li><li>Gantt work plan, PIRS sheets and risk register</li><li>Up to 3 AI report-to-logframe drafts</li></ul><a class="btn pri" href="generator.html" data-unlock="">Get the Sprint Pass</a></div>
+      <div class="plan"><span class="tag">Launch offer</span><h3>30-Day Continuous Pro Plan</h3><div class="amt"><s class="was">KSh 1,800</s> KSh 750<small> / mo</small></div><div class="mute"><s>$22/mo</s> $9/mo</div><ul><li>All Pro features for 30 days</li><li>Up to 12 AI report-to-logframe drafts</li><li>Cards: renews automatically, cancel any time</li><li>M-Pesa: renew when you pay, unused days carry over</li><li>Keep the launch price while you stay subscribed</li></ul><a class="btn" href="generator.html" data-unlock="">Start the Pro plan</a></div>
+      <div class="plan team"><span class="tag">For organisations</span><h3>NGO Team / Organization</h3><div class="amt">KSh 3,000<small> / mo</small></div><div class="mute">$35/mo</div><ul><li>Multi-user team packs</li><li>Custom donor templates</li><li>Onboarding for your M&amp;E and proposal team</li></ul><a class="btn" href="mailto:support@yourdomain.com?subject=LogframeKit%20team%20pack" data-contact-team>Contact Us for Team Pack</a></div>
     </div>
-    <p class="note">Pay with M-Pesa or card through Paystack. Your licence key appears right after payment and is emailed to you. <a href="refund-policy.html">7-day refund on your first purchase</a>.</p>
+    <p class="note">Pay with M-Pesa or card through Paystack. Your licence key appears right after payment and is emailed to you. <a href="refund-policy.html">Full refund on a first purchase</a>: within 48 hours for the Sprint Pass, 7 days for the Pro plan.</p>
   </div>
 </section>
 
@@ -353,10 +387,10 @@ details p{margin-top:8px;color:var(--mute)}
     <h2>Questions</h2>
     <div data-faq>
     <details><summary>Where do the indicators come from?</summary><p>From published frameworks: the UN SDG global indicator framework, WHO/UNICEF monitoring programmes, World Vision's child well-being compendium, US standard foreign assistance indicators, the CRS Social Cohesion Indicators Bank, Kenya's Social Cohesion Index, and humanitarian cluster indicators. Each indicator shows its source. Indicators marked "Common practice" are widely used but have no single owner.</p></details>
-    <details><summary>Can I generate a logframe from a PDF concept note?</summary><p>Yes, with LogframeKit Pro. Upload a PDF, Word or text concept note, proposal or report and AI drafts the goal, outcomes, outputs, activities, SMART indicators, assumptions and a theory of change. You review and edit the draft before it is saved. Each pass or month includes up to 10 AI drafts.</p></details>
+    <details><summary>Can I generate a logframe from a PDF concept note?</summary><p>Yes, with LogframeKit Pro. Upload a PDF, Word or text concept note, proposal or report and AI drafts the goal, outcomes, outputs, activities, SMART indicators, assumptions and a theory of change. You review and edit the draft before it is saved. The 48-Hour Sprint Pass includes up to 3 AI drafts and the 30-Day Pro Plan up to 12.</p></details>
     <details><summary>Does it support EU, USAID and FCDO formats?</summary><p>Yes. The same logframe can be laid out as a standard logframe, an EU logframe matrix, an FCDO-style logframe with milestones, or a USAID-style results framework, and downloaded as Word, Excel or PDF.</p></details>
     <details><summary>Can it make a work plan, PIRS and risk register?</summary><p>Yes. Plan activities on a Gantt work plan, fill in USAID-style Performance Indicator Reference Sheets, and rate risks from your assumptions. Downloads of these are part of Pro.</p></details>
-    <details><summary>How much does it cost?</summary><p>Building and editing is free. LogframeKit Pro costs KSh 500 or $7 for a 30-day Proposal Pass, or KSh 500 or $9 a month (early bird prices), paid with M-Pesa or card. See <a href="#pricing">pricing</a>.</p></details>
+    <details><summary>How much does it cost?</summary><p>Drafting is free. For the founder's launch offer (first 25 buyers), the 48-Hour Proposal Sprint Pass costs KSh 350 or $5 once, and the 30-Day Continuous Pro Plan costs KSh 750 or $9 a month, paid with M-Pesa or card. Team packs for organisations start at KSh 3,000 or $35 a month. See <a href="#pricing">pricing</a>.</p></details>
     <details><summary>Is my project information stored?</summary><p>Your projects stay in your own browser; we do not receive them. Only if you use AI drafting is the text of the document you choose sent to our AI provider to draft your logframe, and it is not stored on our servers. See the <a href="privacy.html">privacy notice</a>.</p></details>
     <details><summary>Can I use my donor's format?</summary><p>The builder lays out your logframe as a standard logframe, an EU logframe matrix, an FCDO-style logframe with milestones, or a US-style results framework. Download it to Word or Excel and adjust it to your donor's exact template.</p></details>
     <details><summary>New to logframes or theories of change?</summary><p>Read <a href="how-to-write-a-logframe.html">how to write a logframe</a>, <a href="how-to-write-a-theory-of-change.html">how to write a theory of change</a>, or browse <a href="theory-of-change-examples.html">theory of change examples</a>.</p></details>

@@ -1,7 +1,7 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
 const ROOT = new URL('..', import.meta.url).pathname.replace(/\/$/, ''), PORT = 8773;
 const {privateKey} = crypto.generateKeyPairSync('ec', {namedCurve: 'P-256'});
-Object.assign(process.env, {ANTHROPIC_API_KEY: 'sk-ant-test', LFK_DEV_MEMORY_STORE: '1', AI_MAX_RUNS: '3', LICENSE_PRIVATE_KEY: Buffer.from(privateKey.export({type: 'pkcs8', format: 'pem'})).toString('base64'), PAYSTACK_SECRET_KEY: 'sk_test_x', SITE_URL: 'http://localhost:' + PORT, PAYSTACK_PLAN_MONTHLY_KES: 'PLN_kes'});
+Object.assign(process.env, {ANTHROPIC_API_KEY: 'sk-ant-test', LFK_DEV_MEMORY_STORE: '1', LICENSE_PRIVATE_KEY: Buffer.from(privateKey.export({type: 'pkcs8', format: 'pem'})).toString('base64'), PAYSTACK_SECRET_KEY: 'sk_test_x', SITE_URL: 'http://localhost:' + PORT, PAYSTACK_PLAN_MONTHLY_KES: 'PLN_kes'});
 const TX = {}; const realFetch = globalThis.fetch;
 globalThis.fetch = async (url, opt = {}) => {
   const u = new URL(url);

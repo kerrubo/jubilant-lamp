@@ -38,11 +38,11 @@ async function start(o) {
 }
 async function usage() {
   const u = dlg.querySelector('#ai-usage'), s = LFL.status();
-  if (!s.paid) { u.textContent = 'AI drafting is part of LogframeKit Pro: up to 10 drafts with each pass or month.'; return; }
+  if (!s.paid) { u.textContent = 'AI drafting is part of LogframeKit Pro: up to 3 drafts with a 48-hour Sprint Pass, 12 with each 30-day Pro month.'; return; }
   try {
     const r = await fetch('/api/ai/usage', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({key: s.key})}), j = await r.json();
     if (!j.enabled) u.textContent = 'The AI drafting service is not switched on yet.';
-    else if (j.used !== null) u.textContent = `You have used ${j.used} of ${j.limit} AI drafts in this ${s.plan === 'monthly' ? 'month' : 'pass'}.`;
+    else if (j.used !== null) u.textContent = `You have used ${j.used} of ${j.limit} AI drafts in your ${s.plan === 'monthly' ? '30-day Pro plan' : '48-hour Sprint Pass'}.`;
   } catch (e) { u.textContent = ''; }
 }
 const msg = (t, bad) => { const m = dlg.querySelector('.ai-msg'); if (m) { m.textContent = t; m.classList.toggle('bad', !!bad); } };

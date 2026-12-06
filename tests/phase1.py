@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 U='http://localhost:8773/'
 import json as _j, urllib.request as _u
 def pro_key():
-    r=_u.Request(U+'api/checkout',data=_j.dumps({'plan':'pass','currency':'KES','method':'mpesa','email':'t@e.co'}).encode(),headers={'content-type':'application/json'})
+    r=_u.Request(U+'api/checkout',data=_j.dumps({'plan':'sprint','currency':'KES','method':'mpesa','email':'t@e.co'}).encode(),headers={'content-type':'application/json'})
     ref=_j.load(_u.urlopen(r))['reference']
     return _j.load(_u.urlopen(U+'api/license?reference='+ref))['key']
 KEY=pro_key()

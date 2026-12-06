@@ -9,7 +9,7 @@ def post(path, body):
     try: resp=u.urlopen(r); return resp.status, json.load(resp)
     except u.HTTPError as e: return e.code, json.load(e)
 def pro_key():
-    ref=post('api/checkout',{'plan':'pass','currency':'KES','method':'mpesa','email':'t@e.co'})[1]['reference']
+    ref=post('api/checkout',{'plan':'sprint','currency':'KES','method':'mpesa','email':'t@e.co'})[1]['reference']
     return json.load(u.urlopen(U+'api/license?reference='+ref))['key']
 CN=open(HERE+'fixtures/concept.txt').read()
 # ---- server-side checks
@@ -38,7 +38,10 @@ for _ in range(20):
 ok('A11 provider error reported clearly', r['status']=='error' and 'not counted' in r['error'], r)
 s,j=post('api/ai/usage',{'key':key}); ok('A12 failed draft not counted (still 1 used)', j['used']==1, j)
 post('.netlify/functions/generate-from-report',{'key':key,'text':CN}); post('.netlify/functions/generate-from-report',{'key':key,'text':CN})
-s,j=post('.netlify/functions/generate-from-report',{'key':key,'text':CN}); ok('A13 fair-use limit enforced (test limit 3)', s==429 and 'used all 3' in j['error'], (s,j))
+s,j=post('.netlify/functions/generate-from-report',{'key':key,'text':CN}); ok('A13 Sprint Pass AI limit of 3 enforced', s==429 and 'used all 3' in j['error'], (s,j))
+mref=post('api/checkout',{'plan':'monthly','currency':'KES','method':'mpesa','email':'t@e.co'})[1]['reference']
+mkey=json.load(u.urlopen(U+'api/license?reference='+mref))['key']
+s,j=post('api/ai/usage',{'key':mkey}); ok('A13b 30-day Pro plan allows 12 AI drafts', j.get('limit')==12, j)
 n_before=len(json.load(u.urlopen(U+'__test/ai-calls')))
 u.urlopen(u.Request(U+'.netlify/functions/ai-worker-background',data=json.dumps({'job':'0'*32,'token':'bad','text':CN}).encode(),headers={'content-type':'application/json'})); time.sleep(2)
 ok('A14 worker ignores calls without a valid token (no AI call made)', len(json.load(u.urlopen(U+'__test/ai-calls')))==n_before)
@@ -50,7 +53,7 @@ with sync_playwright() as p:
     pg.click('#aidraft'); pg.wait_for_selector('dialog.ai[open]')
     t=pg.inner_text('dialog.ai')
     ok('B1 privacy notice shown on the upload box', 'Privacy' in t and 'does not store the text' in t and 'Anthropic' in t)
-    ok('B2 free user told about Pro and 10 drafts', '10 drafts' in t)
+    ok('B2 free user told about Pro and the 3 / 12 draft limits', '3 drafts' in t and '12' in t)
     pg.set_input_files('#ai-file', HERE+'fixtures/concept.pdf'); pg.wait_for_selector('.ai-docbox', timeout=20000)
     ok('B3 PDF text extracted in the browser (pdf.js)', 'Kilifi' in pg.inner_text('.ai-docbox') and 'pages' in pg.inner_text('.ai-docbox'), pg.inner_text('.ai-docbox')[:200])
     pg.set_input_files('#ai-file', HERE+'fixtures/concept.docx'); pg.wait_for_timeout(800)
@@ -67,7 +70,7 @@ with sync_playwright() as p:
     newkey=pro_key(); pg.evaluate(f"LFL.activate('{newkey}')"); pg.wait_for_timeout(400)
     n0=len(pg.evaluate("LFS.list()"))
     pg.click('#aidraft'); pg.wait_for_selector('dialog.ai[open]'); pg.wait_for_timeout(500)
-    ok('B9 Pro user sees usage count', 'used 0 of 3' in pg.inner_text('#ai-usage'), pg.inner_text('#ai-usage'))
+    ok('B9 Sprint user sees usage count out of 3', 'used 0 of 3' in pg.inner_text('#ai-usage') and 'Sprint Pass' in pg.inner_text('#ai-usage'), pg.inner_text('#ai-usage'))
     pg.click('.ai-paste summary'); pg.fill('#ai-text', CN); pg.click('[data-a=usetext]'); pg.wait_for_timeout(200)
     ok('B10 pasted text accepted', 'Pasted text' in pg.inner_text('.ai-docbox'))
     pg.click('dialog.ai [data-a=go]')

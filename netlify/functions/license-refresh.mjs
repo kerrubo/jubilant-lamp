@@ -13,7 +13,7 @@ export default async (req) => {
   const p = verify(b.key);
   if (!p) return json(400, {error: 'That licence key is not valid.'});
   if (await isRevoked(p.ref)) return json(403, {error: 'This payment was refunded, so its key no longer works.', revoked: true});
-  if (!p.cus || !p.pl) return json(409, {error: p.plan === 'pass' ? 'Passes do not renew. Buy another pass when you need one.' : 'M-Pesa monthly plans renew when you pay again. Use "Pay for another month" to extend.'});
+  if (!p.cus || !p.pl) return json(409, {error: p.plan === 'sprint' ? 'Sprint passes do not renew. Buy another pass when you need one.' : 'M-Pesa monthly plans renew when you pay again. Use "Pay for another month" to extend.'});
   const sub = await findSubscription(p.cus, p.pl);
   if (!sub) return json(410, {error: 'Your card subscription has ended. You can start a new one any time.'});
   const exp = Math.max(p.exp, Math.floor(Date.parse(sub.next_payment_date) / 1000) + GRACE_DAYS * DAY);

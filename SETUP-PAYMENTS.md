@@ -10,10 +10,12 @@ Until these steps are done the site works as normal, and the "Unlock Pro" window
 ## 2. Monthly plans (card renewals)
 
 In Paystack: **Products → Plans → Create plan**
-- "Early Bird Monthly KES": KES 500, interval Monthly. Copy its code (starts with `PLN_`).
-- "Early Bird Monthly USD": USD 9, interval Monthly (only once USD is enabled).
+- "30-Day Continuous Pro Plan KES": **KES 750**, interval Monthly. Copy its code (starts with `PLN_`).
+- "30-Day Continuous Pro Plan USD": **USD 9**, interval Monthly (only once USD is enabled).
 
-M-Pesa monthly payments do not need a plan: they are one-off payments that add 30 days.
+The amounts must be exactly KES 750 and USD 9: the site only issues a key when Paystack charged exactly the plan price (75000 / 900 in Paystack's smallest units). M-Pesa monthly payments do not need a plan: they are one-off payments of KES 750 that add 30 days. The 48-Hour Proposal Sprint Pass (KES 350 / USD 5) is a one-off payment and needs no plan.
+
+Prices live in `netlify/lib/plans.mjs` (founder's launch offer: Sprint KES 350 / USD 5, Pro KES 750 / USD 9 a month; regular KES 800 / USD 12 and KES 1,800 / USD 22). When the first 25 buyers have paid, change the prices there, in the Paystack plans, on the pricing section of `index.html` and in `assets/pro.js`, then run the build scripts (the pricing schema and terms read the new values).
 
 ## 3. Your private signing key
 
@@ -72,12 +74,12 @@ The "Draft from a report" button sends the document's text to an AI model. It st
 |---|---|
 | `ANTHROPIC_API_KEY` | The key from step 1 (mark as secret) |
 | `AI_MODEL` | Optional. Default `claude-haiku-5-5` (fast and cheapest) |
-| `AI_MAX_RUNS` | Optional. Drafts per pass or month, default `10` |
+| `AI_MAX_RUNS_SPRINT` / `AI_MAX_RUNS_MONTHLY` | Optional. AI drafts per Sprint Pass (default `3`) and per 30-day Pro period (default `12`) |
 | `AI_DAILY_CAP` | Optional. Drafts per day for the whole site, default `300` |
 | `AI_PROVIDER` / `OPENAI_API_KEY` | Optional alternative: set `AI_PROVIDER=openai`, `OPENAI_API_KEY` and an `AI_MODEL` such as `gpt-4o-mini` |
 
-4. Redeploy. Each draft is checked against the buyer's licence and counted in Netlify Blobs; failed drafts are not counted.
+4. Redeploy. Each draft is checked against the buyer's licence and counted in Netlify Blobs (3 per Sprint Pass, 12 per Pro period); failed drafts are not counted.
 
-Rough cost with Claude Haiku 5.5 (from USD 0.10 per million input tokens and 0.50 per million output tokens): a 15,000-word document is about 20,000 input tokens and a draft about 4,000 output tokens, so roughly USD 0.004 (under KES 1) per draft. Ten drafts cost under KES 10 against a KES 500 pass. Check current prices at platform.claude.com/docs/en/about-claude/pricing.
+Rough cost with Claude Haiku 5.5 (from USD 0.10 per million input tokens and 0.50 per million output tokens): a 15,000-word document is about 20,000 input tokens and a draft about 4,000 output tokens, so roughly USD 0.004 (under KES 1) per draft. Three drafts with a Sprint Pass cost about KES 3 against KES 350, and twelve with a Pro month about KES 12 against KES 750. Check current prices at platform.claude.com/docs/en/about-claude/pricing.
 
 The AI work runs in a background function (`ai-worker-background`), so drafts that take longer than a normal function's time limit still finish.

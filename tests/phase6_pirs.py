@@ -6,7 +6,7 @@ U='http://localhost:8773/'; R=[]
 def ok(n,c,x=''): R.append(c); print(('PASS ' if c else 'FAIL ')+n+('' if c or x=='' else '  -> '+str(x)[:300]))
 import urllib.request as u
 def pro_key():
-    r=u.Request(U+'api/checkout',data=json.dumps({'plan':'pass','currency':'KES','method':'mpesa','email':'t@e.co'}).encode(),headers={'content-type':'application/json'})
+    r=u.Request(U+'api/checkout',data=json.dumps({'plan':'sprint','currency':'KES','method':'mpesa','email':'t@e.co'}).encode(),headers={'content-type':'application/json'})
     ref=json.load(u.urlopen(r))['reference']; return json.load(u.urlopen(U+'api/license?reference='+ref))['key']
 with sync_playwright() as p:
     b=p.chromium.launch(); ctx=b.new_context(accept_downloads=True); pg=ctx.new_page(); errs=[]

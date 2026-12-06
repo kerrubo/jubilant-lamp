@@ -54,7 +54,7 @@ Only permissive licences (MIT, OFL). See [THIRD-PARTY-LICENSES.md](THIRD-PARTY-L
 
 ## Free and Pro
 
-| Free | Pro (30-Day Proposal Pass or Monthly) |
+| Free (KSh 0) | Pro: 48-Hour Proposal Sprint Pass (KSh 350 / $5 launch offer) or 30-Day Continuous Pro Plan (KSh 750 / $9 a month) |
 |---|---|
 | Build and edit, indicators, tracking table and quality check on screen | Word, Excel and PDF downloads |
 | One saved project (imports always allowed, so nobody is locked out of their data) | Many projects |
@@ -64,9 +64,9 @@ Only permissive licences (MIT, OFL). See [THIRD-PARTY-LICENSES.md](THIRD-PARTY-L
 | Plan the work plan on screen | Work plan downloads (Excel, Word) |
 | Fill in indicator sheets (PIRS) on screen | PIRS downloads (Word, PDF) |
 | Rate risks on screen | Risk register downloads (Excel, Word) |
-| Read a document for AI drafting | AI drafts of a logframe and theory of change (10 per pass or month) |
+| Read a document for AI drafting | AI drafts of a logframe and theory of change (3 per Sprint Pass, 12 per Pro month) |
 
-Prices live in `netlify/lib/plans.mjs` (amounts in cents/kobo-style subunits: KES 500 = 50000). The shown prices on the home page and in `assets/pro.js` must match.
+Prices, key durations (48 hours / 30 days) and AI limits (3 / 12) live in `netlify/lib/plans.mjs` (amounts in Paystack's smallest units: KES 350 = 35000, USD 5 = 500). Paystack must charge exactly these amounts. The prices shown on the home page and in `assets/pro.js` must match; `tools/build_seo.py` reads them for the structured data. The NGO Team tier (KSh 3,000 / $35 a month) is contact-only. The "Founder's Launch Offer — First 25 Buyers Only" badge is display text: change the prices when the 25th buyer has paid.
 The paywall runs in the browser: a determined technical person could bypass it with developer tools. Signed keys stop the easy tricks (editing saved settings, sharing made-up keys); that is the normal trade-off for a tool that keeps users' data on their own device.
 
 ## Search engines and share previews

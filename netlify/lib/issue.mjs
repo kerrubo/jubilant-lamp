@@ -25,13 +25,14 @@ export async function keyForTransaction(tx) {
   if (!plan && po && [planCode('KES'), planCode('USD')].includes(po.plan_code)) plan = 'monthly';   // card renewals carry the plan, not our metadata
   if (!PLANS[plan]) return {error: 'unknown_plan'};
   const expected = PLANS[plan][cur];
-  if (!expected || Number(tx.amount) < expected) return {error: 'amount'};
+  // The amount must match the plan exactly (a different amount means a different or tampered payment).
+  if (!expected || Number(tx.amount) !== expected) return {error: 'amount'};
   if (await isRevoked(tx.reference)) return {error: 'refunded'};
   const paid = Math.floor(Date.parse(tx.paid_at || tx.paidAt || tx.transaction_date || tx.created_at) / 1000);
   if (!paid) return {error: 'no_date'};
-  // Paying early (e.g. renewing a monthly M-Pesa plan before it ends) keeps the unused days.
+  // Paying early (e.g. renewing a monthly M-Pesa plan, or a second sprint, before it ends) keeps the unused time.
   const prev = Number(md.prev_exp) || 0, start = prev > paid ? prev : paid;
-  const payload = {v: 1, ref: tx.reference, plan, ch: tx.channel || '', iat: Math.floor(Date.now() / 1000), exp: start + PLANS[plan].days * DAY};
+  const payload = {v: 1, ref: tx.reference, plan, ch: tx.channel || '', iat: Math.floor(Date.now() / 1000), exp: start + PLANS[plan].secs};
   if (plan === 'monthly' && po) {
     payload.cus = tx.customer && tx.customer.id; payload.pl = po.id;
     const sub = await findSubscription(payload.cus, payload.pl);

@@ -22,32 +22,32 @@ const call = async (fn, r) => { const res = await (await import(R + fn)).default
 let n = 0; const t = (name, c) => { assert.ok(c, name); console.log('PASS', name); n++; };
 
 // checkout
-let r = await call('checkout.mjs', post('/api/checkout', {plan: 'pass', currency: 'KES', method: 'mpesa', email: 'a@b.co'}));
+let r = await call('checkout.mjs', post('/api/checkout', {plan: 'sprint', currency: 'KES', method: 'mpesa', email: 'a@b.co'}));
 t('checkout returns Paystack URL', r.s === 200 && r.b.url.startsWith('https://checkout.paystack.com'));
 let init = JSON.parse(calls.at(-1).opt.body);
-t('server sets the amount (KES 500 = 50000)', init.amount === '50000' && init.currency === 'KES');
+t('server sets the Sprint amount (KES 350 = 35000)', init.amount === '35000' && init.currency === 'KES');
 t('M-Pesa offered first', init.channels[0] === 'mobile_money');
 t('callback to success page', init.callback_url === 'https://logframekit.example/pass-success.html');
-r = await call('checkout.mjs', post('/api/checkout', {plan: 'pass', currency: 'KES', email: 'a@b.co', amount: 1}));
-t('client cannot change the amount', JSON.parse(calls.at(-1).opt.body).amount === '50000');
+r = await call('checkout.mjs', post('/api/checkout', {plan: 'sprint', currency: 'KES', email: 'a@b.co', amount: 1}));
+t('client cannot change the amount', JSON.parse(calls.at(-1).opt.body).amount === '35000');
 r = await call('checkout.mjs', post('/api/checkout', {plan: 'monthly', currency: 'USD', method: 'mpesa', email: 'a@b.co'}));
 t('USD monthly needs card plan code (not set) -> clear error', r.s === 503);
 r = await call('checkout.mjs', post('/api/checkout', {plan: 'monthly', currency: 'KES', method: 'card', email: 'a@b.co'}));
 init = JSON.parse(calls.at(-1).opt.body);
 t('card monthly uses the plan code', r.s === 200 && init.plan === 'PLN_kes' && init.channels.join() === 'card');
-r = await call('checkout.mjs', post('/api/checkout', {plan: 'pass', currency: 'USD', email: 'a@b.co'}));
-t('USD pass = $7 card', JSON.parse(calls.at(-1).opt.body).amount === '700');
+r = await call('checkout.mjs', post('/api/checkout', {plan: 'sprint', currency: 'USD', email: 'a@b.co'}));
+t('USD Sprint = $5 card (500)', JSON.parse(calls.at(-1).opt.body).amount === '500');
 r = await call('checkout.mjs', post('/api/checkout', {plan: 'gold', currency: 'KES', email: 'a@b.co'}));
 t('unknown plan rejected', r.s === 400);
-r = await call('checkout.mjs', post('/api/checkout', {plan: 'pass', currency: 'KES', email: 'not-an-email'}));
+r = await call('checkout.mjs', post('/api/checkout', {plan: 'sprint', currency: 'KES', email: 'not-an-email'}));
 t('bad email rejected', r.s === 400);
 
 // licence from a paid M-Pesa pass
 const paidAt = '2026-12-05T10:00:00.000Z';
-TX.lfk_pass1 = {status: 'success', reference: 'lfk_pass1', amount: 50000, currency: 'KES', channel: 'mobile_money', paid_at: paidAt, customer: {id: 9, email: 'kerubo@example.com'}, metadata: JSON.stringify({app: 'logframekit', plan: 'pass', method: 'mpesa'})};
+TX.lfk_pass1 = {status: 'success', reference: 'lfk_pass1', amount: 35000, currency: 'KES', channel: 'mobile_money', paid_at: paidAt, customer: {id: 9, email: 'kerubo@example.com'}, metadata: JSON.stringify({app: 'logframekit', plan: 'sprint', method: 'mpesa'})};
 r = await call('license.mjs', req('/api/license?reference=lfk_pass1'));
-t('paid pass gives a key', r.s === 200 && r.b.key.startsWith('LFK1.') && r.b.plan === 'pass');
-t('expiry is 30 days after payment', r.b.exp === Date.parse(paidAt) / 1000 + 30 * 86400);
+t('paid Sprint Pass gives a key', r.s === 200 && r.b.key.startsWith('LFK1.') && r.b.plan === 'sprint');
+t('Sprint key expires 48 hours after payment', r.b.exp === Date.parse(paidAt) / 1000 + 48 * 3600);
 t('email masked', r.b.email === 'k***@example.com');
 const key1 = r.b.key;
 // signature verifies with the public key (as the browser does)
@@ -57,7 +57,7 @@ const forged = 'LFK1.' + Buffer.from(JSON.stringify({...JSON.parse(Buffer.from(b
 const [, fb, fs] = forged.split('.');
 t('edited key (longer expiry) fails verification', !crypto.verify('sha256', Buffer.from('LFK1.' + fb), {key: publicKey, dsaEncoding: 'ieee-p1363'}, Buffer.from(fs, 'base64url')));
 r = await call('license.mjs', req('/api/license?reference=lfk_pass1'));
-t('recover gives the same plan and expiry', r.s === 200 && r.b.exp === Date.parse(paidAt) / 1000 + 30 * 86400);
+t('recover gives the same plan and expiry', r.s === 200 && r.b.exp === Date.parse(paidAt) / 1000 + 48 * 3600);
 TX.lfk_low = {...TX.lfk_pass1, reference: 'lfk_low', amount: 100};
 r = await call('license.mjs', req('/api/license?reference=lfk_low'));
 t('underpaid amount refused', r.s === 402);
@@ -79,7 +79,7 @@ const current = sign({v: 1, ref: 'lfk_old', plan: 'monthly', ch: 'mobile_money',
 r = await call('checkout.mjs', post('/api/checkout', {plan: 'monthly', currency: 'KES', method: 'mpesa', email: 'a@b.co', key: current}));
 const md = JSON.parse(JSON.parse(calls.at(-1).opt.body).metadata);
 t('early renewal records current expiry', md.prev_exp === prevExp);
-TX.lfk_renew = {status: 'success', reference: 'lfk_renew', amount: 50000, currency: 'KES', channel: 'mobile_money', paid_at: new Date().toISOString(), customer: {id: 9, email: 'k@e.com'}, metadata: JSON.stringify(md)};
+TX.lfk_renew = {status: 'success', reference: 'lfk_renew', amount: 75000, currency: 'KES', channel: 'mobile_money', paid_at: new Date().toISOString(), customer: {id: 9, email: 'k@e.com'}, metadata: JSON.stringify(md)};
 r = await call('license.mjs', req('/api/license?reference=lfk_renew'));
 t('renewal adds 30 days on top of remaining days', r.b.exp === prevExp + 30 * 86400);
 const fake = current.slice(0, -4) + 'AAAA';
@@ -89,7 +89,7 @@ t('forged key does not add days', !('prev_exp' in JSON.parse(JSON.parse(calls.at
 // card subscription: key runs to next payment date + grace, refresh works
 const next = '2027-01-05T00:00:00.000Z';
 SUBS = [{status: 'active', subscription_code: 'SUB_1', next_payment_date: next}];
-TX.lfk_card = {status: 'success', reference: 'lfk_card', amount: 50000, currency: 'KES', channel: 'card', paid_at: paidAt, customer: {id: 77, email: 'c@d.com'}, plan: {id: 555, plan_code: 'PLN_kes'}, metadata: JSON.stringify({app: 'logframekit', plan: 'monthly', method: 'card'})};
+TX.lfk_card = {status: 'success', reference: 'lfk_card', amount: 75000, currency: 'KES', channel: 'card', paid_at: paidAt, customer: {id: 77, email: 'c@d.com'}, plan: {id: 555, plan_code: 'PLN_kes'}, metadata: JSON.stringify({app: 'logframekit', plan: 'monthly', method: 'card'})};
 r = await call('license.mjs', req('/api/license?reference=lfk_card'));
 t('card monthly key renews and runs to next payment + 3 days', r.s === 200 && r.b.renews && r.b.exp === Date.parse(next) / 1000 + 3 * 86400);
 const next2 = '2027-02-05T00:00:00.000Z'; SUBS = [{status: 'active', subscription_code: 'SUB_1', next_payment_date: next2}];
@@ -100,9 +100,33 @@ SUBS = [{status: 'cancelled', subscription_code: 'SUB_1', next_payment_date: nex
 r = await call('license-refresh.mjs', post('/api/license/refresh', {key: refreshed}));
 t('cancelled subscription cannot refresh', r.s === 410);
 r = await call('license-refresh.mjs', post('/api/license/refresh', {key: key1}));
-t('a pass cannot be refreshed', r.s === 409);
+t('a Sprint Pass cannot be refreshed', r.s === 409);
 r = await call('license-refresh.mjs', post('/api/license/refresh', {key: 'LFK1.abc.def'}));
 t('invalid key rejected by refresh', r.s === 400);
+
+// strict amounts and monthly plan
+TX.lfk_over = {...TX.lfk_pass1, reference: 'lfk_over', amount: 50000};
+r = await call('license.mjs', req('/api/license?reference=lfk_over'));
+t('Sprint paid with a different (higher) amount is refused', r.s === 402);
+TX.lfk_oldpass = {...TX.lfk_pass1, reference: 'lfk_oldpass', metadata: JSON.stringify({app: 'logframekit', plan: 'pass'})};
+r = await call('license.mjs', req('/api/license?reference=lfk_oldpass'));
+t('old plan name not accepted', r.s === 402);
+TX.lfk_usd = {...TX.lfk_pass1, reference: 'lfk_usd', amount: 500, currency: 'USD', channel: 'card'};
+r = await call('license.mjs', req('/api/license?reference=lfk_usd'));
+t('USD Sprint (500 cents) accepted', r.s === 200 && r.b.plan === 'sprint');
+TX.lfk_month1 = {...TX.lfk_pass1, reference: 'lfk_month1', amount: 75000, metadata: JSON.stringify({app: 'logframekit', plan: 'monthly', method: 'mpesa'})};
+r = await call('license.mjs', req('/api/license?reference=lfk_month1'));
+t('M-Pesa Pro month (KES 750 = 75000) gives 30 days', r.s === 200 && r.b.plan === 'monthly' && r.b.exp === Date.parse(paidAt) / 1000 + 30 * 86400);
+TX.lfk_month2 = {...TX.lfk_month1, reference: 'lfk_month2', amount: 35000};
+r = await call('license.mjs', req('/api/license?reference=lfk_month2'));
+t('Pro month paid at the Sprint price is refused', r.s === 402);
+TX.lfk_monthusd = {...TX.lfk_month1, reference: 'lfk_monthusd', amount: 900, currency: 'USD'};
+r = await call('license.mjs', req('/api/license?reference=lfk_monthusd'));
+t('USD Pro month (900 cents) accepted', r.s === 200);
+r = await call('checkout.mjs', post('/api/checkout', {plan: 'monthly', currency: 'KES', method: 'mpesa', email: 'a@b.co'}));
+t('checkout charges KES 750 (75000) for an M-Pesa Pro month', JSON.parse(calls.at(-1).opt.body).amount === '75000');
+r = await call('license-config.mjs', req('/api/license-config'));
+t('config shows plan names, 48/720 hours and AI limits 3/12, team price', r.b.prices.sprint.hours === 48 && r.b.prices.monthly.hours === 720 && r.b.prices.sprint.ai === 3 && r.b.prices.monthly.ai === 12 && r.b.prices.sprint.KES === 350 && r.b.team.KES === 3000);
 
 // webhook signature
 const evt = JSON.stringify({event: 'charge.success', data: TX.lfk_pass1});
@@ -127,6 +151,6 @@ r = await call('admin-revoke.mjs', post('/api/admin/revoke', {reference: 'lfk_pa
 t('admin revoke needs the token', r.s === 401);
 // not configured
 delete process.env.PAYSTACK_SECRET_KEY;
-r = await call('checkout.mjs', post('/api/checkout', {plan: 'pass', currency: 'KES', email: 'a@b.co'}));
+r = await call('checkout.mjs', post('/api/checkout', {plan: 'sprint', currency: 'KES', email: 'a@b.co'}));
 t('without keys, checkout says payments are off', r.s === 503);
 console.log(`\n${n} passed`);

@@ -8,8 +8,8 @@ export default async (req) => {
   if (!configured() || !aiConfigured()) return json(200, {enabled: false});
   let b; try { b = await req.json(); } catch (e) { return json(400, {error: 'Bad request.'}); }
   const p = verify(b.key);
-  if (!p) return json(200, {enabled: true, used: 0, limit: maxRuns(), pro: false});
-  try { return json(200, {enabled: true, used: await used(p), limit: maxRuns(), pro: p.exp > Date.now() / 1000}); }
-  catch (e) { return json(200, {enabled: true, used: null, limit: maxRuns(), pro: p.exp > Date.now() / 1000}); }
+  if (!p) return json(200, {enabled: true, used: 0, limit: 0, pro: false});
+  try { return json(200, {enabled: true, used: await used(p), limit: maxRuns(p), pro: p.exp > Date.now() / 1000}); }
+  catch (e) { return json(200, {enabled: true, used: null, limit: maxRuns(p), pro: p.exp > Date.now() / 1000}); }
 };
 export const config = {path: '/api/ai/usage'};

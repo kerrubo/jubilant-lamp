@@ -22,7 +22,7 @@ export default async (req) => {
   let r;
   try { r = await reserve(p); } catch (e) { console.error('usage store', e.message); return json(503, {error: 'The AI service is not available right now. Please try again later.'}); }
   if (!r.ok) return json(429, r.reason === 'limit'
-    ? {error: `You have used all ${r.limit} AI drafts included in this ${p.plan === 'monthly' ? 'month' : 'pass'}. They reset when your next pass or month starts.`, used: r.used, limit: r.limit}
+    ? {error: `You have used all ${r.limit} AI drafts included in your ${p.plan === 'monthly' ? '30-day Pro plan period' : '48-hour Sprint Pass'}. They reset with your next ${p.plan === 'monthly' ? 'month' : 'pass'}.`, used: r.used, limit: r.limit}
     : {error: 'The AI service is very busy today. Please try again tomorrow.', used: r.used, limit: r.limit});
   const job = newJobId(), usageKey = periodKey(p);
   try {

@@ -3,7 +3,11 @@
 // Needs common.js and license.js first.
 window.LFPRO = (() => {
 const esc = s => LF.esc(s);
-const PRICES = {pass: {KES: 500, USD: 7, regular: {KES: 1000, USD: 14}}, monthly: {KES: 500, USD: 9, regular: {KES: 1000, USD: 15}}};
+// Shown until /api/license-config answers; the server's prices (netlify/lib/plans.mjs) are what Paystack charges.
+const PRICES = {sprint: {KES: 350, USD: 5, ai: 3, regular: {KES: 800, USD: 12}}, monthly: {KES: 750, USD: 9, ai: 12, regular: {KES: 1800, USD: 22}}};
+const TEAM = {KES: 3000, USD: 35}, BADGE = "Founder's Launch Offer — First 25 Buyers Only";
+const NAMES = {sprint: '48-Hour Proposal Sprint Pass', monthly: '30-Day Continuous Pro Plan'};
+const contactHref = () => { const a = document.querySelector('a[data-contact]'); return a ? a.getAttribute('href') : 'mailto:support@yourdomain.com'; };
 const REASONS = {
   export: 'Word, Excel and PDF downloads are part of Pro.',
   copy: 'Copying the finished table is part of Pro.',
@@ -11,10 +15,11 @@ const REASONS = {
   format: 'EU, FCDO and USAID formats are part of Pro. The standard format stays free.',
   credit: 'Removing the "Made with LogframeKit" credit is part of Pro.',
   import: 'Importing logframes from Excel and Word is part of Pro. The preview you just saw is free.',
-  ai: 'Drafting a logframe and theory of change from a report with AI is part of Pro (up to 10 drafts with each pass or month).'
+  ai: 'Drafting a logframe and theory of change from a report with AI is part of Pro: up to 3 drafts with a 48-hour Sprint Pass, 12 with each 30-day Pro month.'
 };
 const fmtMoney = (cur, n) => cur === 'KES' ? 'KSh ' + Number(n).toLocaleString('en-KE') : '$' + n;
-const fmtDate = ts => new Date(ts * 1000).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
+const fmtDate = (ts, time) => new Date(ts * 1000).toLocaleString('en-GB', time ? {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'} : {day: 'numeric', month: 'short', year: 'numeric'});
+const aiOf = k => (cfg && cfg.prices && cfg.prices[k] && cfg.prices[k].ai) || PRICES[k].ai;
 let cur = (() => { try { const s = localStorage.getItem('lfk-cur'); if (s) return s; } catch (e) {}
   const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || ''); return /Nairobi/.test(tz) || /-KE$/i.test(navigator.language || '') ? 'KES' : 'USD'; })();
 let dlg, tab = 'buy', cfg = null, reasonText = '', extra = null;
@@ -44,13 +49,14 @@ const val = sel => (dlg.querySelector(sel) || {}).value || '';
 
 function statusBlock(s) {
   if (!s.paid) {
-    if (s.reason === 'expired') return `<div class="pro-st warn">Your ${s.plan === 'monthly' ? 'monthly plan' : 'pass'} ended on ${fmtDate(s.exp)}. Pay again to switch Pro back on. Your projects are all still here.</div>`;
+    if (s.reason === 'expired') return `<div class="pro-st warn">Your ${s.plan === 'monthly' ? '30-day Pro plan' : 'Sprint Pass'} ended on ${fmtDate(s.exp)}. Pay again to switch Pro back on. Your projects are all still here.</div>`;
     if (s.reason === 'signature' || s.reason === 'format') return `<div class="pro-st warn">The saved licence key is not valid. Paste the key from your email, or recover it below.</div>`;
     return '';
   }
-  const name = s.plan === 'monthly' ? 'Early Bird Monthly' : '30-Day Proposal Pass';
-  const how = s.renews ? 'Your card renews automatically.' : s.plan === 'monthly' ? 'M-Pesa plans do not renew by themselves. Pay again before the end date; unused days carry over.' : 'Passes do not renew.';
-  return `<div class="pro-st ok"><strong>Pro is active.</strong> ${esc(name)}, ${s.daysLeft} day${s.daysLeft === 1 ? '' : 's'} left (until ${fmtDate(s.exp)}). ${how}
+  const name = NAMES[s.plan] || 'LogframeKit Pro';
+  const how = s.renews ? 'Your card renews automatically.' : s.plan === 'monthly' ? 'M-Pesa plans do not renew by themselves. Pay again before the end date; unused days carry over.' : 'The Sprint Pass does not renew.';
+  const left = s.left.endsWith('h') ? `${s.hoursLeft} hour${s.hoursLeft === 1 ? '' : 's'}` : `${s.daysLeft} day${s.daysLeft === 1 ? '' : 's'}`;
+  return `<div class="pro-st ok"><strong>Pro is active.</strong> ${esc(name)}, ${left} left (until ${fmtDate(s.exp, true)}). ${how}
     <div class="row"><button type="button" data-pro-act="copykey">Copy my key</button>${s.renews ? '<button type="button" data-pro-act="refresh">Check renewal</button>' : ''}<button type="button" data-pro-act="remove">Remove from this browser</button></div></div>`;
 }
 function planCard(k, name, per, items, method) {
@@ -58,7 +64,7 @@ function planCard(k, name, per, items, method) {
   return `<div class="pro-plan"><h3>${name}</h3>
     <div class="pro-amt"><s>${fmtMoney(cur, p.regular[cur])}</s> <strong>${fmtMoney(cur, p[cur])}</strong>${per}</div>
     <ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>${method || ''}
-    <button type="button" class="pri" data-pro-act="buy" data-plan="${k}">${k === 'pass' ? 'Buy the pass' : 'Start monthly'}</button></div>`;
+    <button type="button" class="pri" data-pro-act="buy" data-plan="${k}">${k === 'sprint' ? 'Buy the Sprint Pass' : 'Start the Pro plan'}</button></div>`;
 }
 function draw(keepInputs) {
   const s = LFL.status(), on = cfg && cfg.enabled;
@@ -74,11 +80,12 @@ function draw(keepInputs) {
         <label><input type="radio" name="pro-method" value="card" ${method === 'card' ? 'checked' : ''} ${cfg.cardMonthly && cfg.cardMonthly.KES ? '' : 'disabled'}> Card (renews automatically, cancel any time)</label></fieldset>`
         : `<p class="note">Paid by card. Renews automatically; cancel any time.</p>`;
       body = `<div class="pro-cur" role="group" aria-label="Currency"><button type="button" data-pro-act="cur" data-cur="KES" aria-pressed="${cur === 'KES'}">KES (M-Pesa or card)</button><button type="button" data-pro-act="cur" data-cur="USD" aria-pressed="${cur === 'USD'}">USD (card)</button></div>
-        <p class="pro-early">Early bird launch prices: half the regular price.</p>
+        <p class="pro-early">${esc((cfg && cfg.badge) || BADGE)}</p>
         <div class="pro-plans">
-        ${planCard('pass', '30-Day Proposal Pass', ' once', ['Word, Excel and PDF downloads', 'AI drafts from a concept note or report (10 per pass)', 'Import logframes from Excel and Word', 'Work plan (Gantt), PIRS and risk register downloads', 'Keep many projects; EU, FCDO and USAID formats', 'Remove the LogframeKit credit', 'One payment, no renewal'])}
-        ${planCard('monthly', 'Early Bird Monthly', ' / month', ['Everything in the pass, with 10 AI drafts each month', 'Keeps the early bird price while you stay subscribed', 'For consultants with proposals every month'], mm)}
+        ${planCard('sprint', NAMES.sprint, ' once', ['Full Pro for 48 hours from payment', 'Word, Excel and PDF exports', 'EU, FCDO and USAID templates', 'Unlimited projects', 'Gantt work plan, PIRS sheets and risk register', `Up to ${aiOf('sprint')} AI report-to-logframe drafts`, 'One payment, no renewal'])}
+        ${planCard('monthly', NAMES.monthly, ' / month', ['All Pro features for 30 days', `Up to ${aiOf('monthly')} AI report-to-logframe drafts`, 'Cards renew automatically; M-Pesa renews when you pay (unused days carry over)', 'Keeps the launch price while you stay subscribed'], mm)}
         </div>
+        <div class="pro-team"><b>NGO Team / Organization</b> ${fmtMoney(cur, (cfg && cfg.team && cfg.team[cur]) || TEAM[cur])} / month · Multi-user team packs and custom donor templates. <a class="btn" href="${esc(contactHref())}?subject=LogframeKit%20team%20pack">Contact us for a team pack</a></div>
         <label>Email for your key and receipt<input type="email" id="pro-email" autocomplete="email" placeholder="you@example.org" value="${esc(saved.email || '')}"></label>
         <p class="note">Payments are handled by Paystack (M-Pesa and cards). LogframeKit never sees your card or M-Pesa PIN. By paying you agree to the <a href="terms.html" target="_blank">terms</a> and <a href="refund-policy.html" target="_blank">refund policy</a>.</p>`;
     }
@@ -101,7 +108,7 @@ function draw(keepInputs) {
 async function buy(plan) {
   const email = val('#pro-email').trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg('Enter your email first. Your licence key is sent there.', true); dlg.querySelector('#pro-email').focus(); return; }
-  const method = cur === 'USD' ? 'card' : plan === 'pass' ? 'mpesa' : (dlg.querySelector('[name=pro-method]:checked') || {}).value || 'mpesa';
+  const method = cur === 'USD' ? 'card' : plan === 'sprint' ? 'mpesa' : (dlg.querySelector('[name=pro-method]:checked') || {}).value || 'mpesa';
   msg('Opening Paystack…');
   dlg.querySelectorAll('[data-pro-act=buy]').forEach(b => b.disabled = true);
   try {
@@ -155,12 +162,13 @@ function badge() {
   let b = document.getElementById('probadge');
   if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = 'probadge'; b.className = 'probadge'; b.addEventListener('click', () => open('')); nav.appendChild(b); }
   const s = LFL.status();
-  b.textContent = s.paid ? `Pro · ${s.daysLeft}d left` : s.reason === 'expired' ? 'Pro ended · Renew' : 'Unlock Pro';
+  b.textContent = s.paid ? `Pro · ${s.left} left` : s.reason === 'expired' ? 'Pro ended · Renew' : 'Unlock Pro';
   b.classList.toggle('on', s.paid);
 }
 window.addEventListener('lfk-plan', () => { badge(); if (dlg && dlg.open) draw(true); });
 document.addEventListener('click', e => { const a = e.target.closest('[data-unlock]'); if (a) { e.preventDefault(); open(a.dataset.unlock || ''); } });
 badge();
+setInterval(badge, 60000);   // keeps the hours/days left up to date
 if (location.hash === '#recover') open('', {tab: 'recover'});
 return {open, need, badge};
 })();

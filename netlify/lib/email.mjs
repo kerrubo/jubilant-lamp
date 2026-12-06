@@ -1,15 +1,16 @@
 // Sends the licence key by email. Works with Resend (RESEND_API_KEY) or any SMTP server
 // (SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS). EMAIL_FROM sets the sender, e.g.
 // "LogframeKit <support@yourdomain.com>". With neither configured, nothing is sent.
-const PLAN_NAMES = {pass: '30-Day Proposal Pass', monthly: 'Early Bird Monthly'};
-const fmt = ts => new Date(ts * 1000).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Nairobi'});
+import {PLANS} from './plans.mjs';
+const PLAN_NAMES = Object.fromEntries(Object.entries(PLANS).map(([k, v]) => [k, v.name]));
+const fmt = ts => new Date(ts * 1000).toLocaleString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Nairobi', timeZoneName: 'short'});
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
 export function keyEmail({key, payload, site}) {
   const plan = PLAN_NAMES[payload.plan] || 'LogframeKit Pro', until = fmt(payload.exp);
   const renew = payload.plan === 'monthly' && payload.sub ? 'Your card subscription renews automatically. You can cancel it at any time from the link in your Paystack receipt.'
     : payload.plan === 'monthly' ? 'M-Pesa payments do not renew automatically. To keep Pro, pay again before the date above; unused days carry over.'
-    : 'This pass does not renew. Buy another pass whenever you need one.';
+    : 'This Sprint Pass lasts 48 hours and does not renew. Buy another pass whenever you need one.';
   const subject = `Your LogframeKit licence key (${plan})`;
   const text = `Thank you for buying ${plan}.\n\nYour licence key:\n${key}\n\nPro is active until ${until}.\n${renew}\n\nTo activate: open ${site}/generator.html, click "Unlock Pro", choose "I have a key" and paste the key.\nLost this email? Recover your key at ${site}/generator.html#recover with your Paystack reference: ${payload.ref}\n\nQuestions: reply to this email.\nLogframeKit`;
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#0b0b10;max-width:560px">

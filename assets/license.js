@@ -44,7 +44,9 @@ function emit() { if (window.LF) LF._paid = state.valid; window.dispatchEvent(ne
 function status() {
   const p = state.p;
   return {paid: state.valid, plan: p && p.plan, exp: p && p.exp, ref: p && p.ref, renews: !!(p && p.cus && p.pl), reason: state.reason,
-    daysLeft: p ? Math.max(0, Math.ceil((p.exp - now()) / 86400)) : 0, key: state.key};
+    daysLeft: p ? Math.max(0, Math.ceil((p.exp - now()) / 86400)) : 0, hoursLeft: p ? Math.max(0, Math.ceil((p.exp - now()) / 3600)) : 0,
+    // Short label for what is left: "47h" under two days, otherwise "12d".
+    left: p ? ((p.exp - now()) <= 2 * 86400 ? Math.max(0, Math.ceil((p.exp - now()) / 3600)) + 'h' : Math.ceil((p.exp - now()) / 86400) + 'd') : '', key: state.key};
 }
 async function load() {
   const key = ls.get(KEY);
