@@ -10,6 +10,7 @@
 //   rows: {rowId: {ind: [{t, b, m, tg, v}], v, a}},    the user's own content for a row (e.g. from an imported logframe):
 //                                                       indicators with baseline, milestone, target and means of verification,
 //                                                       and assumptions. Used instead of the suggested indicators for that row.
+//   plan: {unit, start, months, acts: {outputId: [{t, s, e}]}}  activity work plan (assets/workplan.js); s, e = months, 0 = not scheduled
 //   note: ''                                           one-off message after a migration }
 window.LFP = (() => {
 const LIMIT = {text: 3000, short: 300, ocs: 30, outs: 30, ltos: 20, edits: 3000, inds: 8};
@@ -81,6 +82,19 @@ function normalize(x) {
       if (typeof r.a === 'string' && r.a.trim()) d.a = str(r.a);
       if (Object.keys(d).length) p.rows[k] = d;
     }
+  }
+  if (x.plan && typeof x.plan === 'object') {
+    const months = Math.max(1, Math.min(60, parseInt(x.plan.months) || 12)), outIds = new Set(p.ocs.flatMap(o => o.outs.map(q => q.id)));
+    const plan = {unit: x.plan.unit === 'quarter' ? 'quarter' : 'month', start: /^\d{4}-(0[1-9]|1[0-2])$/.test(x.plan.start || '') ? x.plan.start : '', months, acts: {}};
+    if (x.plan.acts && typeof x.plan.acts === 'object') for (const [k, list] of Object.entries(x.plan.acts)) {
+      if (!outIds.has(k) || !Array.isArray(list)) continue;
+      plan.acts[k] = list.slice(0, 60).map(a => {
+        let s = Math.max(0, Math.min(months, parseInt(a && a.s) || 0)), e = Math.max(0, Math.min(months, parseInt(a && a.e) || 0));
+        if (!s || !e) { s = 0; e = 0; } else if (e < s) [s, e] = [e, s];
+        return {t: str(a && a.t), s, e};
+      });
+    }
+    p.plan = plan;
   }
   p.note = str(x.note, 500);
   return p;

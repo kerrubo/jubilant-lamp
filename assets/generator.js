@@ -311,6 +311,7 @@ function gen() {
   if (MODE !== 'toc') render(X);
   if (staleEdits) toast(`Table edits in ${staleEdits} cell${staleEdits > 1 ? 's were' : ' was'} cleared because that part of the form changed.`);
   check(); toc();
+  if (window.LFWP && wpMounted) LFWP.render();
   if (indDirty || staleEdits) { indDirty = false; touch(); }
 }
 
@@ -556,11 +557,37 @@ async function runExport(kind, label) {
   catch (e) { console.error(e); flash(`The ${label} could not be made. Check your internet connection and try again.`); }
   finally { exporting = false; }
 }
+/* ---------- Pro proposal features (separate modules) ---------- */
+// Outputs in logframe order with their activities, for the work plan.
+function wpItems() {
+  const tr = tree(), LV = LVs();
+  return tr.groups.flatMap(g => g.ocs).flatMap(o => o.outs.map(q => ({id: q.id, num: tr.num[q.id], label: LV.out, t: q.t.trim(), acts: lines(q.acts)})));
+}
+const docMeta = () => ({title: P.title.trim() || 'Logframe', meta: [P.org, SECT[P.sector], P.loc, P.dur].map(x => String(x || '').trim()).filter(Boolean).join(' · '),
+  file: slug(), credit: credit()});
+// Runs a Pro download from one of the export modules, loading it on first use.
+async function runPro(label, mods, fn) {
+  if (exporting || !pro('export')) return;
+  exporting = true; flash(`Preparing ${label}…`);
+  try { for (const m of ['assets/export-kit.js', ...mods]) await LF.load(m); await flush(); await fn(); flash(`${label} downloaded.`); }
+  catch (e) { console.error(e); flash(`The ${label} could not be made. Check your internet connection and try again.`); }
+  finally { exporting = false; }
+}
+let wpMounted = false;
+if (window.LFWP && $('#wpbox')) {
+  LFWP.mount($('#wpbox'), {project: () => P, items: wpItems, changed: touch,
+    download: kind => runPro(kind === 'xlsx' ? 'Excel work plan' : 'Word work plan', ['assets/export-workplan.js'], () => {
+      const items = wpItems(), plan = LFWP.model(P, items), quarterModel = LFWP.model({...P, plan: {...P.plan, unit: 'quarter'}}, items);
+      return LFXW[kind === 'xlsx' ? 'excel' : 'word']({...docMeta(), plan, quarterModel});
+    })});
+  wpMounted = true;
+}
 let ft; function flash(m) { const el = $('#msg'); if (!el) return toast(m); el.textContent = m; clearTimeout(ft); ft = setTimeout(() => el.textContent = '', 4000); }
 
 /* ---------- tabs ---------- */
-$$('[role=tab]').forEach(b => b.addEventListener('click', () => {
-  $$('[role=tab]').forEach(x => { x.setAttribute('aria-selected', x === b); $('#' + x.getAttribute('aria-controls')).hidden = x !== b; });
+// Only the output tabs (the Pro window has tabs of its own without aria-controls).
+$$('[role=tab][aria-controls]').forEach(b => b.addEventListener('click', () => {
+  $$('[role=tab][aria-controls]').forEach(x => { x.setAttribute('aria-selected', x === b); $('#' + x.getAttribute('aria-controls')).hidden = x !== b; });
 }));
 
 /* ---------- events ---------- */

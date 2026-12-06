@@ -17,6 +17,9 @@ Hosted on Netlify from the GitHub repository `kerrubo/jubilant-lamp` (branch `ma
 | `assets/export.js` + `assets/vendor/` | Word (.docx), Excel (.xlsx) and PDF downloads (docx, ExcelJS, jsPDF + AutoTable, loaded only when needed) |
 | `assets/importer.js` | **Importer (parsing only).** Reads a logframe from .xlsx (ExcelJS) or .docx (built-in unzip + XML), finds the header row and levels, and returns a project plus a report. Size, zip and structure limits are in `LIMITS` at the top |
 | `assets/import-ui.js` | Import preview & confirm window, and the sample Excel template download |
+| `assets/workplan.js` | **Work plan (Gantt).** Model and on-screen editor; timings stored in `project.plan` (months), matched to activity lines by text |
+| `assets/export-kit.js` | Shared helpers for the Pro export modules (load libraries, save files) |
+| `assets/export-workplan.js` | Work plan downloads: Excel and Word (Word switches to quarters beyond 24 months) |
 | `assets/toc.js` | Draws the theory of change diagrams and exports PNG/SVG |
 | `assets/license.js` | Checks licence keys in the browser with the site's public key; `LF.paid()` is true only for a genuine, unexpired key |
 | `assets/pro.js` | The "Unlock Pro" window (buy, "I have a key", "Recover my key") and the header badge |
@@ -48,6 +51,7 @@ Only permissive licences (MIT, OFL). See [THIRD-PARTY-LICENSES.md](THIRD-PARTY-L
 | Standard format | EU, FCDO and USAID formats |
 | Theory of change diagrams (PNG/SVG) with the credit | Copy the finished tables; remove the credit |
 | Import preview and sample template | Import logframes from Excel and Word (always as a new project) |
+| Plan the work plan on screen | Work plan downloads (Excel, Word) |
 
 Prices live in `netlify/lib/plans.mjs` (amounts in cents/kobo-style subunits: KES 500 = 50000). The shown prices on the home page and in `assets/pro.js` must match.
 The paywall runs in the browser: a determined technical person could bypass it with developer tools. Signed keys stop the easy tricks (editing saved settings, sharing made-up keys); that is the normal trade-off for a tool that keeps users' data on their own device.

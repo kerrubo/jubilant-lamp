@@ -145,6 +145,7 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
     <button role="tab" aria-selected="false" aria-controls="t-qc" id="b-qc">Quality check <span id="qbadge"></span></button>
     <button role="tab" aria-selected="false" aria-controls="t-toc" id="b-toc">Theory of change</button>
     <button role="tab" aria-selected="false" aria-controls="t-tt" id="b-tt">Tracking table</button>
+    <button role="tab" aria-selected="false" aria-controls="t-wp" id="b-wp">Work plan</button>
   </div>
 
   <div role="tabpanel" id="t-lf" aria-labelledby="b-lf">
@@ -199,6 +200,9 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
     <div class="row"><button type="button" id="cpys">Copy statement</button></div>
   </div>
 
+  <div role="tabpanel" id="t-wp" aria-labelledby="b-wp" hidden>
+    <div id="wpbox"></div>
+  </div>
   <div role="tabpanel" id="t-tt" aria-labelledby="b-tt" hidden>
     <div class="scroll"><table class="stack" id="tt"></table></div>
     <div class="row"><button type="button" id="cpy2">Copy tracking table</button></div>
@@ -220,6 +224,7 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
 <script src="assets/store.js"></script>
 <script src="assets/toc.js"></script>
 <script src="assets/export.js"></script>
+<script src="assets/workplan.js"></script>
 <script src="assets/generator.js"></script>
 </body>
 </html>
