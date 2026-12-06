@@ -1,8 +1,8 @@
 // Keeps the site working offline once it has been opened.
 // When you change any file, raise the version number so visitors get the new copy.
-const VERSION = 'lf-v13';
+const VERSION = 'lf-v14';
 const FILES = ['./', 'index.html', 'generator.html', 'indicators.html', 'privacy.html', 'how-to-write-a-logframe.html', 'theory-of-change.html',
-  'assets/site.css', 'assets/common.js', 'assets/generator.js', 'assets/project.js', 'assets/store.js', 'assets/toc.js', 'assets/export.js', 'assets/license.js', 'assets/pro.js', 'assets/importer.js', 'assets/import-ui.js', 'assets/workplan.js', 'assets/export-kit.js', 'assets/export-workplan.js', 'data/indicators.json',
+  'assets/site.css', 'assets/common.js', 'assets/generator.js', 'assets/project.js', 'assets/store.js', 'assets/toc.js', 'assets/export.js', 'assets/license.js', 'assets/pro.js', 'assets/importer.js', 'assets/import-ui.js', 'assets/workplan.js', 'assets/export-kit.js', 'assets/export-workplan.js', 'assets/pirs.js', 'assets/export-pirs.js', 'data/indicators.json',
   'terms.html', 'refund-policy.html', 'assets/fonts/inter-latin-400-normal.woff2', 'assets/fonts/inter-latin-600-normal.woff2',
   'assets/icon-192.png', 'assets/icon-512.png', 'manifest.webmanifest'];
 

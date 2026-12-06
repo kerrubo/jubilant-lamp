@@ -147,3 +147,18 @@ dialog.imp::backdrop{background:rgb(0 0 0 / .45)}
 .wp-c:hover{background:var(--mist)}
 .wp-c.on{background:var(--g)}
 .wp-c.on:hover{background:var(--gd)}
+
+/* PIRS */
+.pirs{display:grid;gap:8px;margin-top:10px}
+.pirs details{border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.pirs summary{cursor:pointer;padding:12px 14px;font-weight:600;line-height:1.4}
+.pf-n{display:inline-block;font-size:12px;color:var(--bg);background:var(--ink);border-radius:6px;padding:1px 7px;margin-right:6px}
+.pf-lv{font-weight:400;color:var(--mute);font-size:13px}
+.pf-ed{font-size:12px;font-weight:600;color:var(--gd);border:1px solid var(--g);border-radius:999px;padding:0 7px}
+.pf-body{padding:0 14px 14px;display:grid;gap:12px}
+.pf-body fieldset{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0}
+.pf-body legend{font-weight:600;padding:0 4px}
+.pf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.pf-grid label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.pf-grid label:has(textarea){grid-column:1/-1}
+.pf-grid .pf-own input,.pf-grid .pf-own textarea,.pf-grid .pf-own select{border-color:var(--g);box-shadow:inset 3px 0 var(--g)}

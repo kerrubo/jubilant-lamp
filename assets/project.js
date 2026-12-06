@@ -11,6 +11,7 @@
 //                                                       indicators with baseline, milestone, target and means of verification,
 //                                                       and assumptions. Used instead of the suggested indicators for that row.
 //   plan: {unit, start, months, acts: {outputId: [{t, s, e}]}}  activity work plan (assets/workplan.js); s, e = months, 0 = not scheduled
+//   pirs: {"rowId|indicatorId": {field: text}}      indicator reference sheet fields the user changed (assets/pirs.js)
 //   note: ''                                           one-off message after a migration }
 window.LFP = (() => {
 const LIMIT = {text: 3000, short: 300, ocs: 30, outs: 30, ltos: 20, edits: 3000, inds: 8};
@@ -95,6 +96,16 @@ function normalize(x) {
       });
     }
     p.plan = plan;
+  }
+  if (x.pirs && typeof x.pirs === 'object') {
+    const rowsLive = new Set(['goal', ...p.ltos.map(l => l.id), ...p.ocs.map(o => o.id), ...p.ocs.flatMap(o => o.outs.map(q => q.id))]);
+    const PF = ['def', 'unit', 'dis', 'why', 'type', 'src', 'method', 'freq', 'who', 'report', 'base', 'baseYr', 'tgt', 'tgtYr', 'tgtWhy', 'limits', 'dqa', 'std', 'notes'];
+    p.pirs = {};
+    Object.entries(x.pirs).slice(0, 300).forEach(([k, v]) => {
+      if (typeof k !== 'string' || k.length > 80 || !rowsLive.has(k.split('|')[0]) || !v || typeof v !== 'object') return;
+      const f = {}; PF.forEach(n => { if (typeof v[n] === 'string') f[n] = str(v[n]); });
+      if (Object.keys(f).length) p.pirs[k] = f;
+    });
   }
   p.note = str(x.note, 500);
   return p;

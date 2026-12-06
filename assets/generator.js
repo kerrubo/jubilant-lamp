@@ -312,6 +312,7 @@ function gen() {
   if (staleEdits) toast(`Table edits in ${staleEdits} cell${staleEdits > 1 ? 's were' : ' was'} cleared because that part of the form changed.`);
   check(); toc();
   if (window.LFWP && wpMounted) LFWP.render();
+  if (window.LFPIRS && pirsMounted && !$('#t-pirs').hidden) LFPIRS.render();
   if (indDirty || staleEdits) { indDirty = false; touch(); }
 }
 
@@ -581,6 +582,34 @@ if (window.LFWP && $('#wpbox')) {
       return LFXW[kind === 'xlsx' ? 'excel' : 'word']({...docMeta(), plan, quarterModel});
     })});
   wpMounted = true;
+}
+// Indicators in the logframe for the PIRS, with the user's table edits applied.
+function pirsItems() {
+  const lineList = key => P.edits[key] ? P.edits[key].v.split('\n').map(x => x.replace(/^\s*\d+[.)]\s*/, '').replace(/\s*\[[^\]]*\]\s*$/, '').trim()).filter(Boolean) : null;
+  const ttEdit = (r, id, c) => (P.edits[`tt:${r}:${id}|${c}`] || {}).v;
+  const out = [];
+  M.forEach(r => {
+    if (!r.I.length) return;
+    const L = {i: lineList(`${r.id}|i`), b: lineList(`${r.id}|b`), m: lineList(`${r.id}|m`), t: lineList(`${r.id}|t`), v: lineList(`${r.id}|v`)};
+    const pick = (arr, k, d) => arr && arr.length === r.I.length ? arr[k] : d;
+    r.I.forEach((x, k) => {
+      const tt = TT.find(y => y.row === r.id && y.id === x.id) || {};
+      out.push({key: `${r.id}|${x.id}`, t: ttEdit(r.id, x.id, 't') || pick(L.i, k, x.t), lv: r.lv, result: Array.isArray(r.n) ? r.n.join('; ') : r.n,
+        type: r.cls.includes('goal') ? 'Impact' : /oc1|io/.test(r.cls) ? 'Outcome' : 'Output',
+        u: ttEdit(r.id, x.id, 'u') || tt.u, d: ttEdit(r.id, x.id, 'd') || tt.d, f: ttEdit(r.id, x.id, 'f') || tt.f,
+        s: ttEdit(r.id, x.id, 's') || pick(L.v, k, x.s), src: ttEdit(r.id, x.id, 'src') || x.src || '',
+        b: pick(L.b, k, x.b), m: pick(L.m, k, x.m), tg: pick(L.t, k, x.tg)});
+    });
+  });
+  return out;
+}
+let pirsMounted = false;
+if (window.LFPIRS && $('#pirsbox')) {
+  LFPIRS.mount($('#pirsbox'), {project: () => P, items: pirsItems, changed: touch,
+    download: kind => runPro(kind === 'pdf' ? 'PIRS (PDF)' : 'PIRS (Word)', ['assets/export-pirs.js'], () =>
+      LFXP[kind === 'pdf' ? 'pdf' : 'word']({...docMeta(), sheets: LFPIRS.sheets(P, pirsItems())}))});
+  pirsMounted = true;
+  on('#b-pirs', 'click', () => LFPIRS.render());
 }
 let ft; function flash(m) { const el = $('#msg'); if (!el) return toast(m); el.textContent = m; clearTimeout(ft); ft = setTimeout(() => el.textContent = '', 4000); }
 
