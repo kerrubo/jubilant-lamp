@@ -1,6 +1,6 @@
 // Keeps the site working offline once it has been opened.
 // When you change any file, raise the version number so visitors get the new copy.
-const VERSION = 'lf-v17';
+const VERSION = 'lf-v18';
 const FILES = ['./', 'index.html', 'generator.html', 'indicators.html', 'privacy.html', 'how-to-write-a-logframe.html', 'theory-of-change.html',
   'assets/site.css', 'assets/common.js', 'assets/generator.js', 'assets/project.js', 'assets/store.js', 'assets/toc.js', 'assets/export.js', 'assets/license.js', 'assets/pro.js', 'assets/importer.js', 'assets/import-ui.js', 'assets/workplan.js', 'assets/export-kit.js', 'assets/export-workplan.js', 'assets/pirs.js', 'assets/export-pirs.js', 'assets/risks.js', 'assets/export-risks.js', 'assets/ai-extract.js', 'assets/ai-ui.js', 'data/indicators.json',
   'terms.html', 'refund-policy.html', 'assets/fonts/inter-latin-400-normal.woff2', 'assets/fonts/inter-latin-600-normal.woff2',

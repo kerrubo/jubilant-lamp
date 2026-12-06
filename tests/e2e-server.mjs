@@ -57,6 +57,8 @@ http.createServer(async (req, res) => {
     res.writeHead(r.status, Object.fromEntries(r.headers)); res.end(Buffer.from(await r.arrayBuffer())); return;
   }
   let p = path.join(ROOT, decodeURIComponent(u.pathname)); if (p.endsWith('/')) p += 'index.html';
+  // Like Netlify: /page serves page.html.
+  if (!path.extname(p) && fs.existsSync(p + '.html')) p += '.html';
   if (!p.startsWith(ROOT) || !fs.existsSync(p)) { res.writeHead(404); res.end('nf'); return; }
   res.writeHead(200, {'content-type': MIME[path.extname(p)] || 'application/octet-stream', 'content-security-policy': hdr}); fs.createReadStream(p).pipe(res);
 }).listen(PORT, () => console.log('ready'));

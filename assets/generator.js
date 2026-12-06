@@ -752,7 +752,13 @@ Promise.all([LF.lib(), LFS.init(), window.LFL && LFL.ready]).then(async ([d]) =>
   }
   const last = LFS.current(), all = await LFS.list();
   // generator.html#ai (from the home page) opens the AI draft window.
-  const aiHash = () => { if (location.hash === '#ai' && $('#aidraft')) { history.replaceState(null, '', location.pathname); setTimeout(() => $('#aidraft').click(), 300); } };
+  // Links from landing pages: #ai opens the AI window; #pirs, #workplan and #risks open those tabs.
+  const TABS = {'#pirs': '#b-pirs', '#workplan': '#b-wp', '#risks': '#b-risk'};
+  const aiHash = () => {
+    const h = location.hash;
+    if (h === '#ai' && $('#aidraft')) { history.replaceState(null, '', location.pathname); setTimeout(() => $('#aidraft').click(), 300); }
+    else if (TABS[h] && $(TABS[h])) { history.replaceState(null, '', location.pathname); $(TABS[h]).click(); setTimeout(() => $('.out').scrollIntoView({behavior: 'smooth', block: 'start'}), 200); }
+  };
   if (!all.length) { await createProject(pending || sample(), pmsg); return aiHash(); }
   if (!(last && await openProject(last))) await openProject(all[0].id);
   aiHash();

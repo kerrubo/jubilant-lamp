@@ -17,7 +17,7 @@ MAIL = f'<a href="mailto:{e(EMAIL)}" data-contact>{e(EMAIL)}</a>'
 WHO = e(NAME) if LEGAL == NAME else f"{e(NAME)} ({e(LEGAL)})"
 NAV = ('<a href="index.html">Home</a><a href="generator.html">Logframe builder</a><a href="theory-of-change.html">Theory of change</a>'
        '<a href="guides.html">Guides</a><a href="indicators.html">Indicators</a><a href="index.html#pricing">Pricing</a>')
-FOOT_LINKS = ('<a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund-policy.html">Refunds</a> · '
+FOOT_LINKS = ('<a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund-policy.html">Refunds</a> · <a href="report-to-logframe.html">AI report to logframe</a> · <a href="pirs-generator.html">PIRS generator</a> · '
               '<a href="guides.html">Guides</a> · <a href="indicators.html">Indicators</a> · Contact: ' + MAIL)
 
 

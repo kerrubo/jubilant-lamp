@@ -109,7 +109,7 @@ def page(key, fname, title, intro):
 </div></main>
 <footer class="band foot">
   <span>© <span id="yr"></span> LogframeKit</span>
-  <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund-policy.html">Refunds</a> · <a href="guides.html">Guides</a> · <a href="generator.html">Logframe builder</a> · <a href="theory-of-change.html">Theory of change</a> · Contact: <a href="mailto:__EMAIL__" data-contact>__EMAIL__</a></span>
+  <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund-policy.html">Refunds</a> · <a href="report-to-logframe.html">AI report to logframe</a> · <a href="pirs-generator.html">PIRS generator</a> · <a href="guides.html">Guides</a> · <a href="generator.html">Logframe builder</a> · <a href="theory-of-change.html">Theory of change</a> · Contact: <a href="mailto:__EMAIL__" data-contact>__EMAIL__</a></span>
 </footer>
 <script src="assets/common.js"></script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
@@ -144,7 +144,7 @@ def head(title, desc, fname, extra=""):
 
 FOOT = """<footer class="band foot">
   <span>© <span id="yr"></span> LogframeKit</span>
-  <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund-policy.html">Refunds</a> · <a href="guides.html">Guides</a> · <a href="generator.html">Logframe builder</a> · <a href="theory-of-change.html">Theory of change</a> · Contact: <a href="mailto:__EMAIL__" data-contact>__EMAIL__</a></span>
+  <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="refund-policy.html">Refunds</a> · <a href="report-to-logframe.html">AI report to logframe</a> · <a href="pirs-generator.html">PIRS generator</a> · <a href="guides.html">Guides</a> · <a href="generator.html">Logframe builder</a> · <a href="theory-of-change.html">Theory of change</a> · Contact: <a href="mailto:__EMAIL__" data-contact>__EMAIL__</a></span>
 </footer>
 <script src="assets/common.js"></script>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>

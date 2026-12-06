@@ -38,6 +38,7 @@ Hosted on Netlify from the GitHub repository `kerrubo/jubilant-lamp` (branch `ma
 | `terms.html`, `refund-policy.html`, `privacy.html` | Policy pages, **generated** by `tools/build_legal.py` from `tools/site_config.json` |
 | `tools/site_config.json` | Business name, contact email, refund days. Edit, then run `python3 tools/build_legal.py` |
 | `tools/keygen.html` | Owner tool: makes the private signing key in your browser (see SETUP-PAYMENTS.md) |
+| `pirs-generator.html`, `report-to-logframe.html` | SEO landing pages for the PIRS generator and AI report-to-logframe (served at /pirs-generator and /report-to-logframe); `theory-of-change.html` doubles as the theory of change landing page. Questions inside `<div data-faq>` become FAQPage structured data automatically |
 | `how-to-write-a-logframe.html`, `how-to-write-a-theory-of-change.html`, `theory-of-change-vs-logframe.html`, `guides.html` | Guides |
 | `theory-of-change-examples.html`, `theory-of-change-example-*.html` | Examples, **generated** from `data/toc-examples.json` by `tools/build_pages.py` |
 | `indicators.html`, `*-indicators.html` | Indicator bank; sector pages **generated** from `data/indicators.json` |
@@ -70,7 +71,7 @@ The paywall runs in the browser: a determined technical person could bypass it w
 
 ## Search engines and share previews
 
-`tools/build_seo.py` writes canonical links, Open Graph/Twitter share tags and (on the home page) JSON-LD for SoftwareApplication, WebSite, Organization and FAQPage, then `sitemap.xml` and `robots.txt`. The site address is `site_url` in `tools/site_config.json`. Rebuild everything in this order after content changes:
+`tools/build_seo.py` writes canonical links (clean addresses without .html, which Netlify serves automatically), Open Graph/Twitter share tags and (on the home page) JSON-LD for SoftwareApplication, WebSite, Organization and FAQPage, then `sitemap.xml` and `robots.txt`. The site address is `site_url` in `tools/site_config.json`. Rebuild everything in this order after content changes:
 
 ```bash
 python3 tools/build_pages.py && python3 tools/build_legal.py && python3 tools/build_seo.py

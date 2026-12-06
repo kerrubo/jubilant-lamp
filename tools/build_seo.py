@@ -15,6 +15,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CFG = json.loads((ROOT / "tools" / "site_config.json").read_text(encoding="utf-8"))
 SITE = CFG["site_url"].rstrip("/")
 OG_IMAGE = SITE + "/assets/og-image.png"
+# Netlify serves page.html at /page, so canonical and sitemap addresses drop ".html".
+def clean(name): return (SITE + "/") if name == "index.html" else f"{SITE}/{name[:-5]}"
 SKIP = {"404.html", "pass-success.html"}       # not for search engines (they carry noindex)
 BLOCK = re.compile(r"\n?<!-- seo:start.*?<!-- seo:end -->\n?", re.S)
 OLD = re.compile(r'\n?<(?:meta (?:property="og:[^"]+"|name="twitter:[^"]+")[^>]*|link rel="canonical"[^>]*)>', re.I)
@@ -46,41 +48,69 @@ FEATURES = [
     "Quality check for logframe logic",
 ]
 
-def home_jsonld(page_html, desc):
+# Tool pages get their own SoftwareApplication entry (name, features) besides the home page's.
+TOOLS = {
+    "generator.html": ("LogframeKit Logframe Builder", ["Logframe builder with standard, EU, FCDO and USAID formats", "SMART indicator suggestions with baselines and numeric targets", "Quality check", "Gantt work plan, PIRS and risk register", "Word, Excel and PDF downloads"]),
+    "theory-of-change.html": ("LogframeKit Theory of Change Maker", ["Theory of change diagrams: results chain, outcome tree, logic model and staircase pathway", "PNG and SVG downloads", "Theory of change narrative and if-then statement", "AI draft from a concept note", "One or two outcome levels"]),
+    "pirs-generator.html": ("LogframeKit PIRS Generator", ["USAID-style Performance Indicator Reference Sheets for every indicator", "Definitions, data collection plan, baselines, targets and data quality", "Editable fields saved with the project", "Word and PDF downloads"]),
+    "report-to-logframe.html": ("LogframeKit AI Report to Logframe", ["AI draft of a logframe and theory of change from a PDF, Word or text concept note or report", "SMART indicators, assumptions, causal pathways and narrative", "Review and edit before saving", "Up to 10 AI drafts per pass or month"]),
+}
+
+def offers():
     p = prices()
-    offers = [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "KES", "description": "Build and edit logframes and theories of change in the browser."}]
+    out = [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "KES", "description": "Build and edit logframes and theories of change in the browser."}]
     for cur in ("KES", "USD"):
-        offers.append({"@type": "Offer", "name": "30-Day Proposal Pass", "price": str(p["pass"][cur]), "priceCurrency": cur,
+        out.append({"@type": "Offer", "name": "30-Day Proposal Pass", "price": str(p["pass"][cur]), "priceCurrency": cur,
                        "description": "One payment for 30 days of Pro: Word, Excel and PDF downloads, AI drafts, work plan, PIRS and risk register."})
     for cur in ("KES", "USD"):
-        offers.append({"@type": "Offer", "name": "Early Bird Monthly", "price": str(p["monthly"][cur]), "priceCurrency": cur,
+        out.append({"@type": "Offer", "name": "Early Bird Monthly", "price": str(p["monthly"][cur]), "priceCurrency": cur,
                        "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(p["monthly"][cur]), "priceCurrency": cur, "billingDuration": "P1M"}})
+    return out
+
+def faq(page_html):
+    """FAQPage from the questions visible in a data-faq block (skipped if the page already has its own)."""
+    if '"FAQPage"' in page_html:
+        return None
+    m = re.search(r"<div data-faq>(.*?)</div>\s*(?:<h2|</div>|</section>)", page_html, re.S)
+    qa = re.findall(r"<details><summary>(.*?)</summary>(.*?)</details>", m.group(1), re.S) if m else []
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": text(q), "acceptedAnswer": {"@type": "Answer", "text": text(a_)}} for q, a_ in qa]} if qa else None
+
+def page_jsonld(fname, page_html, desc):
+    graph = []
+    if fname in TOOLS:
+        name, feats = TOOLS[fname]
+        graph.append({"@type": "SoftwareApplication", "name": name, "url": clean(fname), "applicationCategory": "BusinessApplication",
+                      "operatingSystem": "Web browser", "description": desc, "featureList": feats, "offers": offers(),
+                      "publisher": {"@type": "Organization", "name": "LogframeKit", "url": SITE + "/"}})
+    f = faq(page_html)
+    if f:
+        f["@id"] = clean(fname) + "#faq"; graph.append(f)
+    return ('<script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1) + "\n</script>") if graph else ""
+
+def home_jsonld(page_html, desc):
     org = {"@type": "Organization", "@id": SITE + "/#org", "name": "LogframeKit", "url": SITE + "/", "logo": SITE + "/assets/icon-512.png"}
     if CFG.get("email") and "yourdomain" not in CFG["email"]:
         org["email"] = CFG["email"]
     app = {"@type": "SoftwareApplication", "@id": SITE + "/#app", "name": "LogframeKit", "url": SITE + "/",
            "applicationCategory": "BusinessApplication", "applicationSubCategory": "Monitoring and evaluation (M&E) software",
            "operatingSystem": "Web browser (Windows, macOS, Linux, Android, iOS)", "image": OG_IMAGE, "description": desc,
-           "featureList": FEATURES, "offers": offers, "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en"}
+           "featureList": FEATURES, "offers": offers(), "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en"}
     site = {"@type": "WebSite", "@id": SITE + "/#site", "name": "LogframeKit", "url": SITE + "/", "publisher": {"@id": SITE + "/#org"}}
     graph = [org, site, app]
-    # FAQPage from the visible questions in the "Questions" section.
-    sec = re.search(r"<h2>Questions</h2>(.*?)</section>", page_html, re.S)
-    qa = re.findall(r"<details><summary>(.*?)</summary>(.*?)</details>", sec.group(1), re.S) if sec else []
-    if qa:
-        graph.append({"@type": "FAQPage", "@id": SITE + "/#faq", "mainEntity": [
-            {"@type": "Question", "name": text(q), "acceptedAnswer": {"@type": "Answer", "text": text(ans)}} for q, ans in qa]})
+    f = faq(page_html)
+    if f:
+        f["@id"] = SITE + "/#faq"; graph.append(f)
     return '<script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1) + "\n</script>"
 
 def block(fname, s):
     title = text(re.search(r"<title>(.*?)</title>", s, re.S).group(1))
     m = re.search(r'<meta name="description" content="([^"]*)"', s)
     desc = html.unescape(m.group(1)) if m else ""
-    url = SITE + "/" if fname == "index.html" else f"{SITE}/{fname}"
+    url = clean(fname)
     share_title = re.sub(r"\s*\|\s*LogframeKit$", "", title)
     img = re.search(r'<img[^>]+src="(assets/examples/[^"]+\.png)"', s)
     image, alt = (f"{SITE}/{img.group(1)}", share_title) if img else (OG_IMAGE, "LogframeKit: logframes and theories of change, with AI")
-    kind = "website" if fname in ("index.html", "generator.html", "theory-of-change.html") else "article"
+    kind = "website" if fname == "index.html" or fname in TOOLS else "article"
     tags = [f'<link rel="canonical" href="{a(url)}">',
             f'<meta property="og:type" content="{kind}">', '<meta property="og:site_name" content="LogframeKit">',
             f'<meta property="og:title" content="{a(share_title)}">', f'<meta property="og:description" content="{a(desc)}">',
@@ -92,6 +122,9 @@ def block(fname, s):
              f'<meta name="twitter:description" content="{a(desc)}">', f'<meta name="twitter:image" content="{a(image)}">']
     if fname == "index.html":
         tags.append(home_jsonld(s, desc))
+    else:
+        ld = page_jsonld(fname, s, desc)
+        if ld: tags.append(ld)
     return "<!-- seo:start (generated by tools/build_seo.py; do not edit by hand) -->\n" + "\n".join(tags) + "\n<!-- seo:end -->\n"
 
 def lastmod(p):
@@ -113,7 +146,7 @@ for p in sorted(ROOT.glob("*.html")):
     p.write_text(s, encoding="utf-8")
     pages.append(p)
 
-urls = "\n".join(f"  <url><loc>{SITE + '/' if p.name == 'index.html' else SITE + '/' + p.name}</loc><lastmod>{lastmod(p)}</lastmod></url>" for p in pages)
+urls = "\n".join(f"  <url><loc>{clean(p.name)}</loc><lastmod>{lastmod(p)}</lastmod></url>" for p in pages)
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n', encoding="utf-8")
 (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\nDisallow: /pass-success.html\nDisallow: /tools/\nDisallow: /tests/\nDisallow: /api/\n\n" + f"Sitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 print(f"SEO tags written to {len(pages)} pages; sitemap.xml has {len(pages)} URLs; site: {SITE}")
