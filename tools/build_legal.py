@@ -69,7 +69,7 @@ TERMS = f"""
   <h2>3. Free and paid plans</h2>
   <ul>
     <li><strong>Free:</strong> build and edit a logframe or theory of change in the browser, plan the work plan, indicator reference sheets and risk register on screen, preview logframe imports, keep one project, use the standard format, and download theory of change diagrams with a small "Made with LogframeKit" credit.</li>
-    <li><strong>30-Day Proposal Pass:</strong> a one-time payment that switches on Pro for 30 days: Word, Excel and PDF downloads of the logframe, work plan, indicator reference sheets (PIRS) and risk register; importing logframes from Excel and Word; copying the finished tables; many saved projects; the EU, FCDO and USAID formats; and removing the credit. It does not renew.</li>
+    <li><strong>30-Day Proposal Pass:</strong> a one-time payment that switches on Pro for 30 days: Word, Excel and PDF downloads of the logframe, work plan, indicator reference sheets (PIRS) and risk register; up to 10 AI drafts from a concept note or report; importing logframes from Excel and Word; copying the finished tables; many saved projects; the EU, FCDO and USAID formats; and removing the credit. It does not renew.</li>
     <li><strong>Early Bird Monthly:</strong> the same Pro features, 30 days at a time. Paid by card, it renews automatically each month until you cancel. Paid by M-Pesa, it does not renew automatically: you pay again for each further month, and any unused days carry over when you pay early.</li>
   </ul>
   <p>Prices are shown on the site in Kenya shillings (KES) and US dollars (USD) before you pay. Launch prices are marked as early bird prices. If we change the monthly price, existing card subscribers keep their price for as long as their subscription stays active, unless we give you at least 30 days' notice by email first. Prices include any taxes we are required to charge.</p>
@@ -84,6 +84,9 @@ TERMS = f"""
     <li>A key stops working at the end of the period you paid for, or if the payment is refunded or reversed.</li>
     <li>If you lose your key you can recover it on the site with the Paystack reference from your receipt.</li>
   </ul>
+
+  <h2>5a. AI drafts</h2>
+  <p>Pro includes up to 10 AI drafts from a report with each 30-Day Pass, and up to 10 each month on a monthly plan; unused drafts do not carry over. A draft that fails because of a technical problem is not counted. AI drafts are suggestions: they can contain mistakes or invented figures, so you are responsible for checking every statement, indicator, baseline and target before you use or submit it. Only upload documents you have the right to share, and remove personal data first.</p>
 
   <h2>6. Cancelling</h2>
   <p>You can cancel a card subscription at any time using the link in your Paystack emails, or by emailing us. Cancelling stops future payments; Pro stays on until the end of the period you have already paid for. Refunds are covered by the <a href="refund-policy.html">refund policy</a>.</p>
@@ -159,10 +162,14 @@ PRIVACY = f"""
   <h2>4. Emails</h2>
   <p>We use your email address to send your licence key and to reply when you contact us. We use an email delivery service to send these messages. We do not send marketing emails unless you ask to receive them.</p>
 
+  <h2>4a. AI drafting from a report</h2>
+  <p>If you use "Draft from a report", the document you choose is read in your browser and only its text is sent, over an encrypted connection, to our AI provider (Anthropic) to draft your logframe and theory of change. LogframeKit does not store the text or the file: the text passes through our server to the provider and the generated draft is kept only until your browser collects it (at most about an hour). The provider processes the text under its commercial terms, which do not allow it to use the text to train its models; it may keep it for a limited period for safety and abuse monitoring. We keep a count of how many drafts each licence has used, without any document content. Please do not upload documents you are not allowed to share with a service provider, and remove personal data (such as names and phone numbers) first.</p>
+
   <h2>5. Why we use your data (lawful basis)</h2>
   <table class="stack"><thead><tr><th>What</th><th>Why</th><th>Lawful basis</th></tr></thead><tbody>
     <tr><td>Email and payment details</td><td>Issue and recover your licence key, send receipts, handle refunds and support</td><td>Performing our contract with you</td></tr>
     <tr><td>Payment records</td><td>Accounting and tax</td><td>Legal obligation</td></tr>
+    <tr><td>Document text you choose to send for AI drafting</td><td>Draft your logframe and theory of change</td><td>Performing our contract with you (at your request)</td></tr>
     <tr><td>Server and security logs (IP address, browser type)</td><td>Keep the site running and protect it from abuse</td><td>Legitimate interest</td></tr>
   </tbody></table>
 
@@ -171,6 +178,7 @@ PRIVACY = f"""
     <li><strong>Paystack</strong> (payment processing).</li>
     <li><strong>Netlify</strong> (website hosting and the small server functions that issue licence keys; it processes IP addresses in server logs).</li>
     <li><strong>Our email delivery provider</strong> (sending licence key emails).</li>
+    <li><strong>Anthropic</strong> (AI drafting from a report, only when you use that feature).</li>
   </ul>
   <p>Some of these providers process data outside Kenya, for example in Nigeria, the European Union or the United States. We use providers that protect data with appropriate safeguards, as the Data Protection Act, 2019 requires for transfers outside Kenya. We share data with authorities only where Kenyan law requires it.</p>
 

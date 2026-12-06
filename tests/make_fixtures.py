@@ -114,3 +114,35 @@ d=docx.Document(); d.add_paragraph('Goal: something'); d.save(D+'notable.docx')
 # Excel saved with .docx name
 open(D+'misnamed.docx','wb').write(open(D+'standard.xlsx','rb').read())
 for f in sorted(os.listdir(D)): print(f, os.path.getsize(D+f))
+
+# ---- AI drafting: concept notes in different formats ----
+CN = """Concept note: Kilifi Girls Education Project
+Organisation: Pwani Learning Trust. Location: Kilifi County, Kenya. Duration: 3 years. Beneficiaries: 4,500 girls aged 10-17.
+Problem: Only 41% of girls in Kilifi complete secondary school. Schools lack safe sanitation and many teachers use lecture methods.
+Goal: Girls in Kilifi County complete primary and secondary education.
+Objective 1: Increase retention of girls in school by making schools safer, including building gender-separated latrines in 30 schools.
+Objective 2: Improve learning by training 240 teachers in gender-responsive, learner-centred teaching.
+Activities include school sanitation assessments, latrine construction, WASH clubs, teacher training modules and coaching.
+Monitoring: school records, learning assessments, classroom observation and county education statistics will be used.
+"""
+d=docx.Document(); d.add_heading('Kilifi Girls Education Project',1)
+for para in CN.strip().split('\n'): d.add_paragraph(para)
+t=d.add_table(rows=2,cols=2); t.cell(0,0).text='Budget line'; t.cell(0,1).text='Amount'; t.cell(1,0).text='Latrines'; t.cell(1,1).text='KES 9,000,000'
+d.save(D+'concept.docx')
+open(D+'concept.txt','w').write(CN*3)
+open(D+'long.txt','w').write((CN+' ')*400 + ' FINAL-SECTION-MARKER results framework at the end.')
+open(D+'fail.txt','w').write(CN*3 + ' FAILTEST')
+try:
+    from reportlab.pdfgen import canvas
+    from reportlab.lib.pagesizes import A4
+    c=canvas.Canvas(D+'concept.pdf',pagesize=A4); y=800
+    for page in range(2):
+        for line in (CN*2).split('\n'):
+            while line:
+                c.drawString(40,y,line[:95]); line=line[95:]; y-=14
+                if y<60: c.showPage(); y=800
+        c.showPage(); y=800
+    c.save()
+    c=canvas.Canvas(D+'scanned.pdf',pagesize=A4); c.rect(50,50,400,600,fill=1); c.showPage(); c.save()
+except ImportError:
+    print('reportlab missing: PDF fixtures not made')

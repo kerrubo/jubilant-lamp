@@ -529,5 +529,30 @@ function guessSector(text, lib) {
   return best;
 }
 
-return {parse, guessSector, levelOf, items, LIMITS, ImportError};
+// Plain text of a .docx (paragraphs and tables, in order), for AI drafting. Same safety limits as parse().
+async function docxText(file) {
+  if (!file || file.size > LIMITS.fileBytes * 4) fail('That Word file is too large. The limit is 20 MB.');
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  sniff(bytes, file.name);
+  const entries = zipEntries(bytes), doc = entries.find(e => e.name === 'word/document.xml');
+  if (!doc) fail('This is not a Word document (.docx).');
+  const xml = new TextDecoder().decode(await unzip(bytes, doc));
+  if (/<!DOCTYPE|<!ENTITY/i.test(xml)) fail('This Word file contains unsupported content and was not opened.');
+  const dom = new DOMParser().parseFromString(xml, 'application/xml');
+  if (dom.getElementsByTagName('parsererror').length) fail('This Word file is damaged and could not be read.');
+  const body = dom.getElementsByTagNameNS(W, 'body')[0]; if (!body) return '';
+  const para = p => { let s = ''; p.querySelectorAll('*').forEach(n => { if (n.namespaceURI !== W) return;
+    if (n.localName === 't') s += n.textContent; else if (n.localName === 'tab') s += ' '; else if (n.localName === 'br' || n.localName === 'cr') s += '\n'; }); return s; };
+  const out = [];
+  const walk = el => { for (const n of el.childNodes) {
+    if (n.namespaceURI !== W) continue;
+    if (n.localName === 'p') out.push(para(n));
+    else if (n.localName === 'tbl') [...n.childNodes].filter(r => r.localName === 'tr').forEach(tr =>
+      out.push([...tr.childNodes].filter(c => c.localName === 'tc').map(tc => [...tc.childNodes].filter(x => x.localName === 'p').map(para).join(' ').trim()).join(' | ')));
+    else if (n.localName === 'sdt' || n.localName === 'sdtContent') walk(n);
+  } };
+  walk(body);
+  return out.join('\n');
+}
+return {parse, guessSector, levelOf, items, docxText, LIMITS, ImportError};
 })();

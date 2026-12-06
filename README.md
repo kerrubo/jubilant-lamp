@@ -24,6 +24,11 @@ Hosted on Netlify from the GitHub repository `kerrubo/jubilant-lamp` (branch `ma
 | `assets/export-pirs.js` | PIRS downloads: Word and PDF, one indicator per page |
 | `assets/risks.js` | **Risk register.** Assumptions from the logframe plus extra risks, with likelihood, impact, rating, category, mitigation and owner; stored in `project.risks` |
 | `assets/export-risks.js` | Risk register downloads: Excel and Word |
+| `assets/ai-extract.js` | **AI drafting, step 1:** reads PDF (pdf.js), Word or text in the browser and trims to about 18,000 words |
+| `assets/ai-ui.js` | **AI drafting, steps 2–3:** upload window with privacy notice, progress, "Review the AI draft" editor, save as a new project |
+| `netlify/functions/generate-from-report.mjs` | Starts an AI draft: checks the Pro key, refund list and fair-use limit, then hands the text to the background worker |
+| `netlify/functions/ai-worker-background.mjs`, `ai-result.mjs`, `ai-usage.mjs` | Background AI call; the browser collects the draft once; usage count |
+| `netlify/lib/ai.mjs` | AI prompt, JSON schema, Anthropic/OpenAI calls and validation of the answer |
 | `assets/toc.js` | Draws the theory of change diagrams and exports PNG/SVG |
 | `assets/license.js` | Checks licence keys in the browser with the site's public key; `LF.paid()` is true only for a genuine, unexpired key |
 | `assets/pro.js` | The "Unlock Pro" window (buy, "I have a key", "Recover my key") and the header badge |
@@ -58,6 +63,7 @@ Only permissive licences (MIT, OFL). See [THIRD-PARTY-LICENSES.md](THIRD-PARTY-L
 | Plan the work plan on screen | Work plan downloads (Excel, Word) |
 | Fill in indicator sheets (PIRS) on screen | PIRS downloads (Word, PDF) |
 | Rate risks on screen | Risk register downloads (Excel, Word) |
+| Read a document for AI drafting | AI drafts of a logframe and theory of change (10 per pass or month) |
 
 Prices live in `netlify/lib/plans.mjs` (amounts in cents/kobo-style subunits: KES 500 = 50000). The shown prices on the home page and in `assets/pro.js` must match.
 The paywall runs in the browser: a determined technical person could bypass it with developer tools. Signed keys stop the easy tricks (editing saved settings, sharing made-up keys); that is the normal trade-off for a tool that keeps users' data on their own device.

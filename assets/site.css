@@ -175,3 +175,43 @@ dialog.imp::backdrop{background:rgb(0 0 0 / .45)}
 .rk-rate.r1{background:#d9f2e6;border-color:#7fd3a8;color:#0b5d38}
 .rk-rate.r2{background:#fff2cc;border-color:#e0b84a;color:#6b4e00}
 .rk-rate.r3{background:#f8d7d5;border-color:#e06666;color:#7a1f1a}
+
+/* AI draft from a report */
+.aibox{border:1px dashed var(--g);border-radius:12px;padding:12px 14px;display:grid;gap:6px;background:var(--mist)}
+.aibox .hint{margin:0}
+.ai-btn{justify-self:start;font-weight:600}
+.ai-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--bg);background:var(--gd);border-radius:5px;padding:1px 6px;vertical-align:2px}
+dialog.ai{border:1px solid var(--line);border-radius:14px;padding:0;width:min(900px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--bg);color:var(--ink)}
+dialog.ai::backdrop{background:rgb(0 0 0 / .45)}
+.ai-in{padding:20px;display:grid;gap:12px}
+.ai-in p{margin:0}
+.ai-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ai-head h2{margin:0;font:600 21px "Space Grotesk",sans-serif}
+.ai-x{min-height:40px;padding:0 12px}
+.ai-privacy{border:1px solid var(--line);border-left:4px solid var(--g);border-radius:8px;padding:10px 12px;font-size:14px;background:var(--mist)}
+.ai-drop{display:grid;gap:8px;font-weight:600;border:2px dashed var(--line);border-radius:10px;padding:14px}
+.ai-drop input{min-height:0}
+.ai-paste summary{cursor:pointer;font-weight:600}
+.ai-paste{display:grid;gap:8px}.ai-paste textarea{margin:8px 0}
+.ai-docbox{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:6px;font-size:14px}
+.ai-peek{color:var(--mute);font-size:13px;max-height:5.5em;overflow:hidden}
+.ai-msg{min-height:1.2em;font-weight:500}.ai-msg.bad{color:#c0392b}
+.ai-spin{width:36px;height:36px;border:3px solid var(--line);border-top-color:var(--g);border-radius:50%;animation:aispin 1s linear infinite}
+@keyframes aispin{to{transform:rotate(360deg)}}
+.ai-notes{border:1px solid #c98a00;background:light-dark(#fff7e0,#2a2108);border-radius:8px;padding:10px 12px;font-size:14px}
+.ai-notes ul{margin:6px 0 0;padding-left:1.2em}
+.ai-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.ai-grid label,.ai-sec label{display:grid;gap:6px;font-weight:600}
+.ai-sec{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;gap:8px}
+.ai-sec.lto{border-left:4px solid var(--gd)}.ai-sec.oc{border-left:4px solid var(--g)}
+.ai-sec h3,.ai-out h4{margin:0;font-size:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ai-sec h3 select{width:auto;min-height:32px;font-size:13px}
+.ai-out{border-top:1px solid var(--line);padding-top:8px;margin-left:10px;display:grid;gap:6px}
+.ai-out h4{font-size:15px}
+.ai-del{min-height:30px;padding:0 10px;font-size:13px;margin-left:auto}
+.ai-inds{margin:0;padding-left:1.2em;font-size:13px;display:grid;gap:3px}
+.ai-none{font-size:13px}.ai-warn{color:#b26a00}
+.ai-two{gap:8px;font-weight:600}.ai-two input{width:auto;min-height:0}
+.ai-acts{font-size:14px}
+.ai-foot{position:sticky;bottom:-20px;background:var(--bg);padding:10px 0}
+.tocnarr{display:grid;gap:6px;font-weight:400;color:var(--mute);font-size:14px}

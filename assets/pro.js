@@ -10,7 +10,8 @@ const REASONS = {
   projects: 'The free plan keeps one project in this browser. Pro lets you keep as many as you need.',
   format: 'EU, FCDO and USAID formats are part of Pro. The standard format stays free.',
   credit: 'Removing the "Made with LogframeKit" credit is part of Pro.',
-  import: 'Importing logframes from Excel and Word is part of Pro. The preview you just saw is free.'
+  import: 'Importing logframes from Excel and Word is part of Pro. The preview you just saw is free.',
+  ai: 'Drafting a logframe and theory of change from a report with AI is part of Pro (up to 10 drafts with each pass or month).'
 };
 const fmtMoney = (cur, n) => cur === 'KES' ? 'KSh ' + Number(n).toLocaleString('en-KE') : '$' + n;
 const fmtDate = ts => new Date(ts * 1000).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
@@ -75,8 +76,8 @@ function draw(keepInputs) {
       body = `<div class="pro-cur" role="group" aria-label="Currency"><button type="button" data-pro-act="cur" data-cur="KES" aria-pressed="${cur === 'KES'}">KES (M-Pesa or card)</button><button type="button" data-pro-act="cur" data-cur="USD" aria-pressed="${cur === 'USD'}">USD (card)</button></div>
         <p class="pro-early">Early bird launch prices: half the regular price.</p>
         <div class="pro-plans">
-        ${planCard('pass', '30-Day Proposal Pass', ' once', ['Word, Excel and PDF downloads', 'Import logframes from Excel and Word', 'Work plan (Gantt), PIRS and risk register downloads', 'Keep many projects; EU, FCDO and USAID formats', 'Remove the LogframeKit credit', 'One payment, no renewal'])}
-        ${planCard('monthly', 'Early Bird Monthly', ' / month', ['Everything in the pass', 'Keeps the early bird price while you stay subscribed', 'For consultants with proposals every month'], mm)}
+        ${planCard('pass', '30-Day Proposal Pass', ' once', ['Word, Excel and PDF downloads', 'AI drafts from a concept note or report (10 per pass)', 'Import logframes from Excel and Word', 'Work plan (Gantt), PIRS and risk register downloads', 'Keep many projects; EU, FCDO and USAID formats', 'Remove the LogframeKit credit', 'One payment, no renewal'])}
+        ${planCard('monthly', 'Early Bird Monthly', ' / month', ['Everything in the pass, with 10 AI drafts each month', 'Keeps the early bird price while you stay subscribed', 'For consultants with proposals every month'], mm)}
         </div>
         <label>Email for your key and receipt<input type="email" id="pro-email" autocomplete="email" placeholder="you@example.org" value="${esc(saved.email || '')}"></label>
         <p class="note">Payments are handled by Paystack (M-Pesa and cards). LogframeKit never sees your card or M-Pesa PIN. By paying you agree to the <a href="terms.html" target="_blank">terms</a> and <a href="refund-policy.html" target="_blank">refund policy</a>.</p>`;

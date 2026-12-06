@@ -59,3 +59,25 @@ Edit `tools/site_config.json` (contact email, business or legal name), run `pyth
 - Refund from the Paystack dashboard: the key is switched off automatically by the webhook.
 - To switch off a key manually: `curl -X POST https://YOUR-SITE/api/admin/revoke -H "Authorization: Bearer YOUR_ADMIN_TOKEN" -H "content-type: application/json" -d '{"reference":"lfk_…"}'`
 - A customer who lost their key: they use **Recover my key** with the Paystack reference from their receipt. You can find it in Paystack → Transactions by searching their email.
+
+## AI drafting from a report (optional, Pro feature)
+
+The "Draft from a report" button sends the document's text to an AI model. It stays switched off until you add a key.
+
+1. Create an account at console.anthropic.com, add billing, and create an API key.
+2. In the Anthropic console, set a **monthly spend limit** for the workspace (for example USD 20) as a safety net.
+3. In Netlify → Environment variables add:
+
+| Name | Value |
+|---|---|
+| `ANTHROPIC_API_KEY` | The key from step 1 (mark as secret) |
+| `AI_MODEL` | Optional. Default `claude-haiku-5-5` (fast and cheapest) |
+| `AI_MAX_RUNS` | Optional. Drafts per pass or month, default `10` |
+| `AI_DAILY_CAP` | Optional. Drafts per day for the whole site, default `300` |
+| `AI_PROVIDER` / `OPENAI_API_KEY` | Optional alternative: set `AI_PROVIDER=openai`, `OPENAI_API_KEY` and an `AI_MODEL` such as `gpt-4o-mini` |
+
+4. Redeploy. Each draft is checked against the buyer's licence and counted in Netlify Blobs; failed drafts are not counted.
+
+Rough cost with Claude Haiku 5.5 (from USD 0.10 per million input tokens and 0.50 per million output tokens): a 15,000-word document is about 20,000 input tokens and a draft about 4,000 output tokens, so roughly USD 0.004 (under KES 1) per draft. Ten drafts cost under KES 10 against a KES 500 pass. Check current prices at platform.claude.com/docs/en/about-claude/pricing.
+
+The AI work runs in a background function (`ai-worker-background`), so drafts that take longer than a normal function's time limit still finish.

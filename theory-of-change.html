@@ -109,6 +109,7 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
       <input type="file" id="pfile" accept=".json,application/json" hidden>
     </div>
   </div>
+  <div class="aibox"><button type="button" id="aidraft" class="ai-btn">Draft from a report <span class="ai-tag">AI</span> <span class="lock">Pro</span></button><p class="hint">Upload a concept note, proposal or report (PDF, Word or text) and get a draft logframe and theory of change to review.</p></div>
   <div class="row"><button type="button" id="sample">Open the sample project</button><button type="button" id="clear">Clear form</button></div>
   <label>Project title<input id="title"></label>
   <label>Organisation<input id="org"></label>
@@ -191,6 +192,8 @@ td ol{margin:0;padding-left:1.2em}td ol li+li{margin-top:6px}
     <p class="note" id="creditnote">Removing the credit is part of <a href="#" data-unlock="credit">LogframeKit Pro</a>.</p>
 
     <p class="note">PNG is ready to insert in Word, PowerPoint or Canva. SVG stays sharp at any size and can be edited in Illustrator, Inkscape or PowerPoint (Insert → Pictures, then "Convert to shape").</p>
+    <h2>Theory of change narrative</h2>
+    <label class="tocnarr">Optional: describe how change happens, in your own words. It is added to downloads above the statement.<textarea id="tocnarr" rows="5" placeholder="e.g. Communities in Witu face recurring conflict over land and water. If dialogue forums bring groups together and local structures can resolve disputes early, then trust grows and violence falls, because…"></textarea></label>
     <h2>Theory of change statement</h2>
     <div class="tocn" id="tocn"></div>
     <div class="row"><button type="button" id="cpys">Copy statement</button></div>

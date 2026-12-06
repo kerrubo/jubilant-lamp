@@ -150,6 +150,7 @@ function setForm() {
   if (!FMT[$('#fmt').value]) { $('#fmt').value = 'std'; P.fmt = 'std'; }
   if ($('#olv').value !== 'one' && $('#olv').value !== 'two') { $('#olv').value = 'one'; P.olv = 'one'; }
   syncOlv();
+  if ($('#tocnarr')) $('#tocnarr').value = P.tocn || '';
   drawStructure(); gen();
 }
 const mv = (act, label) => `<span class="mv"><button type="button" data-act="${act}-up" aria-label="Move ${label} up" title="Move up">↑</button><button type="button" data-act="${act}-down" aria-label="Move ${label} down" title="Move down">↓</button><button type="button" class="x" data-act="${act}-del" aria-label="Remove ${label}">Remove</button></span>`;
@@ -547,7 +548,7 @@ async function buildModel() {
     cols: X.cols,
     rows: [...mx.tBodies[0].rows].map(r => ({cls: r.className, cells: [...r.cells].map(cellOf)})),
     tt: {cols: [...tt.tHead.rows[0].cells].map(c => c.textContent.trim()), rows: [...tt.tBodies[0].rows].map(r => [...r.cells].map(c => textOf(c).join(' ')))},
-    toc: {png, w, h, statement: $$('#tocn p').map(p => p.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean)},
+    toc: {png, w, h, statement: [...String(P.tocn || '').split('\n').map(x => x.trim()).filter(Boolean), ...$$('#tocn p').map(p => p.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean)]},
     credit: credit(), file: slug() + '-logframe'
   };
 }
@@ -627,6 +628,18 @@ if (window.LFRISK && $('#riskbox')) {
   riskMounted = true;
   on('#b-risk', 'click', () => LFRISK.render());
 }
+// Theory of change narrative (free text, also filled by AI drafts).
+on('#tocnarr', 'input', e => { P.tocn = e.target.value.slice(0, 6000); touch(); });
+// AI draft from a report (assets/ai-extract.js, assets/ai-ui.js; server: netlify/functions/generate-from-report.mjs).
+on('#aidraft', 'click', async () => {
+  try {
+    await Promise.all([LF.load('assets/importer.js'), LF.load('assets/ai-extract.js'), LF.load('assets/ai-ui.js')]);
+    LFAI.start({onSave: async p => {
+      await createProject(p);
+      toast(MODE === 'toc' ? 'AI draft saved as a new project. Your other projects are unchanged.' : 'AI draft saved as a new project. Check the Theory of change tab for the narrative.');
+    }});
+  } catch (err) { toast('The AI drafting window could not load. Check your connection and try again.'); }
+});
 let ft; function flash(m) { const el = $('#msg'); if (!el) return toast(m); el.textContent = m; clearTimeout(ft); ft = setTimeout(() => el.textContent = '', 4000); }
 
 /* ---------- tabs ---------- */

@@ -14,6 +14,7 @@ python3 tests/phase4_import.py   # Excel/Word importer
 python3 tests/phase5_wp.py       # work plan (Gantt)
 python3 tests/phase6_pirs.py     # PIRS
 python3 tests/phase7_risk.py     # risk register
+python3 tests/phase8_ai.py       # AI drafting (Claude simulated; fair-use limit set to 3 in the test server)
 python3 tests/verify.py          # layout checks, footer pages, placeholder text
 ```
 

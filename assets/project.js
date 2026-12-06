@@ -12,6 +12,7 @@
 //                                                       and assumptions. Used instead of the suggested indicators for that row.
 //   plan: {unit, start, months, acts: {outputId: [{t, s, e}]}}  activity work plan (assets/workplan.js); s, e = months, 0 = not scheduled
 //   pirs: {"rowId|indicatorId": {field: text}}      indicator reference sheet fields the user changed (assets/pirs.js)
+//   tocn: ''                                         theory of change narrative (optional, e.g. from an AI draft)
 //   risks: {rows: {rowId: [{t, l, i, cat, mit, own}]}, extra: [{id, t, l, i, cat, mit, own}]}
 //                                                       risk register (assets/risks.js); l, i = 0 not rated, 1 low, 2 medium, 3 high
 //   note: ''                                           one-off message after a migration }
@@ -109,6 +110,7 @@ function normalize(x) {
       if (Object.keys(f).length) p.pirs[k] = f;
     });
   }
+  p.tocn = str(x.tocn, 6000);
   if (x.risks && typeof x.risks === 'object') {
     const rowsLive = new Set(['goal', ...p.ltos.map(l => l.id), ...p.ocs.map(o => o.id), ...p.ocs.flatMap(o => o.outs.flatMap(q => [q.id, q.id + ':acts']))]);
     const CATS = ['', 'Contextual', 'Programmatic', 'Institutional', 'Financial', 'Safeguarding'];
